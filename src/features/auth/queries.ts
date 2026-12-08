@@ -1,0 +1,181 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+import { useCompanyStore } from '@/features/company/companyStore';
+import { selectIsAuthenticated, useSessionStore } from '@/shared/auth/sessionStore';
+import { tokenManager } from '@/shared/auth/tokenManager';
+import type { PermissionName } from '@/shared/domain/permissions';
+import { accountApi } from './api';
+import type {
+  ApplicationConfiguration,
+  ChangePasswordInput,
+  PasswordResetToken,
+  RegisterInput,
+  ResetPasswordInput,
+  SendPasswordResetCodeInput,
+  UpdateProfileInput,
+} from './types';
+
+export const authKeys = {
+  applicationConfiguration: (scope: 'user' | 'anonymous', tenantId: string | null = null) =>
+    ['application-configuration', scope, tenantId ?? 'personal'] as const,
+  profile: () => ['account', 'profile'] as const,
+  passwordResetToken: (token: PasswordResetToken) =>
+    ['account', 'password-reset-token', token.userId, token.resetToken] as const,
+};
+
+export const useIsAuthenticated = () => useSessionStore(selectIsAuthenticated);
+
+export const applicationConfigurationQuery = (authenticated: boolean, tenantId: string | null = null) => ({
+  queryKey: authKeys.applicationConfiguration(authenticated ? 'user' : 'anonymous', tenantId),
+  queryFn: () => accountApi.getApplicationConfiguration(tenantId),
+  staleTime: 5 * 60_000,
+});
+
+/** The personal configuration: who is signed in and the personal career permissions. */
+export const useApplicationConfiguration = () => {
+  const authenticated = useIsAuthenticated();
+  return useQuery(applicationConfigurationQuery(authenticated));
+};
+
+/** The configuration inside the selected company (its role permissions); idle without a company. */
+export const useCompanyConfiguration = () => {
+  const authenticated = useIsAuthenticated();
+  const tenantId = useCompanyStore((s) => s.tenantId);
+  return useQuery({
+    ...applicationConfigurationQuery(authenticated, tenantId),
+    enabled: authenticated && !!tenantId,
+  });
+};
+
+export const useCurrentUser = () => {
+  const { data } = useApplicationConfiguration();
+  return data?.currentUser.isAuthenticated ? data.currentUser : null;
+};
+
+/** "Name Surname", or the user name when neither is set. */
+export const useCurrentUserName = () => {
+  const user = useCurrentUser();
+  return [user?.name, user?.surName].filter(Boolean).join(' ') || user?.userName || '';
+};
+
+const permissionChecks = (granted: Record<string, boolean> | undefined) => {
+  const has = (permission: PermissionName) => !!granted?.[permission];
+  return {
+    granted: granted ?? {},
+    has,
+    hasAll: (...permissions: PermissionName[]) => permissions.every(has),
+    hasAny: (...permissions: PermissionName[]) => permissions.some(has),
+  };
+};
+
+export type PermissionChecks = ReturnType<typeof permissionChecks>;
+
+/** Personal permission checks against auth.grantedPolicies. */
+export const usePermissions = (): PermissionChecks => {
+  const { data } = useApplicationConfiguration();
+  const granted = data?.auth.grantedPolicies;
+  return useMemo(() => permissionChecks(granted), [granted]);
+};
+
+/** Permission checks inside the selected company. */
+export const useCompanyPermissions = (): PermissionChecks => {
+  const { data } = useCompanyConfiguration();
+  const granted = data?.auth.grantedPolicies;
+  return useMemo(() => permissionChecks(granted), [granted]);
+};
+
+const displayName = (configuration: ApplicationConfiguration) =>
+  configuration.currentUser.name || configuration.currentUser.userName || '';
+
+/**
+ * Signs in, then loads the user's permissions before protected pages render. The guest guard redirects as soon
+ * as the session exists, so feedback lives here (hook-level callbacks survive the page unmounting).
+ */
+export const useLogin = () => {
+  const queryClient = useQueryClient();
+  const { t } = useTranslation();
+  return useMutation({
+    mutationFn: async ({ userName, password }: { userName: string; password: string }) => {
+      await tokenManager.signIn(userName, password);
+      queryClient.removeQueries();
+      return queryClient.fetchQuery(applicationConfigurationQuery(true));
+    },
+    onSuccess: (configuration) => toast.success(t('auth.welcome', { name: displayName(configuration) })),
+    meta: { silentError: true },
+  });
+};
+
+/** Creates the account and signs straight in (the API does not require a confirmed address to sign in). */
+export const useRegister = () => {
+  const queryClient = useQueryClient();
+  const { t } = useTranslation();
+  return useMutation({
+    mutationFn: async (input: RegisterInput) => {
+      await accountApi.register(input);
+      await tokenManager.signIn(input.userName, input.password);
+      queryClient.removeQueries();
+      return queryClient.fetchQuery(applicationConfigurationQuery(true));
+    },
+    onSuccess: () => toast.success(t('auth.registered')),
+    meta: { silentError: true },
+  });
+};
+
+export const useLogout = () => {
+  const queryClient = useQueryClient();
+  const clearCompany = useCompanyStore((s) => s.clear);
+  return useCallback(async () => {
+    await tokenManager.signOut();
+    clearCompany();
+    queryClient.clear();
+  }, [queryClient, clearCompany]);
+};
+
+export const useProfile = () => useQuery({ queryKey: authKeys.profile(), queryFn: accountApi.getProfile });
+
+export const useUpdateProfile = () => {
+  const queryClient = useQueryClient();
+  const { t } = useTranslation();
+  return useMutation({
+    mutationFn: (input: UpdateProfileInput) => accountApi.updateProfile(input),
+    onSuccess: (profile) => {
+      queryClient.setQueryData(authKeys.profile(), profile);
+      void queryClient.invalidateQueries({ queryKey: ['application-configuration'] });
+    },
+    meta: { successMessage: t('account.updated') },
+  });
+};
+
+export const useChangePassword = () => {
+  const { t } = useTranslation();
+  return useMutation({
+    mutationFn: (input: ChangePasswordInput) => accountApi.changePassword(input),
+    meta: { successMessage: t('account.passwordChanged') },
+  });
+};
+
+export const useSendPasswordResetCode = () =>
+  useMutation({
+    mutationFn: (input: SendPasswordResetCodeInput) => accountApi.sendPasswordResetCode(input),
+    meta: { silentError: true },
+  });
+
+/** Checks the emailed link once per visit; a used or expired token answers false. */
+export const usePasswordResetTokenCheck = (token: PasswordResetToken | null) =>
+  useQuery({
+    queryKey: authKeys.passwordResetToken(token ?? { userId: '', resetToken: '' }),
+    queryFn: () => accountApi.verifyPasswordResetToken(token!),
+    enabled: !!token,
+    staleTime: Infinity,
+    gcTime: 0,
+  });
+
+export const useResetPassword = () => {
+  const { t } = useTranslation();
+  return useMutation({
+    mutationFn: (input: ResetPasswordInput) => accountApi.resetPassword(input),
+    meta: { successMessage: t('auth.passwordResetDone'), silentError: true },
+  });
+};

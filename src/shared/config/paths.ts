@@ -1,0 +1,38 @@
+export const paths = {
+  home: '/',
+  login: '/login',
+  register: '/register',
+  forgotPassword: '/forgot-password',
+  resetPassword: '/reset-password',
+  account: '/account',
+  profile: '/profile',
+  resumes: '/resumes',
+  resume: (id: string) => `/resumes/${id}`,
+  jobs: '/jobs',
+  job: (id: string) => `/jobs/${id}`,
+  match: (id: string) => `/matches/${id}`,
+  applications: '/applications',
+  notes: '/notes',
+  assistant: '/assistant',
+  interviews: '/interviews',
+  interview: (id: string) => `/interviews/${id}`,
+  acceptInvitation: '/company/join',
+  company: '/company',
+  companyJobs: '/company/jobs',
+  companyJob: (id: string) => `/company/jobs/${id}`,
+  candidates: '/company/candidates',
+  candidate: (id: string) => `/company/candidates/${id}`,
+  talentSearch: '/company/search',
+  companyMembers: '/company/members',
+} as const;
+
+/** Builds /login?returnUrl=… so the user comes back to where they were. */
+export const loginWithReturn = (returnUrl: string, page: 'login' | 'register' = 'login') =>
+  `${page === 'login' ? paths.login : paths.register}?returnUrl=${encodeURIComponent(returnUrl)}`;
+
+/**
+ * Only same-app relative paths are accepted as return targets. Browsers read "/\" like "//" (protocol-relative)
+ * and drop tabs/newlines from URLs ("/\t/x" becomes "//x"), so both are rejected after the leading "/".
+ */
+export const safeReturnUrl = (value: string | null) =>
+  value && /^\/(?![/\\])/.test(value) && !/[\t\n\r]/.test(value) ? value : paths.home;

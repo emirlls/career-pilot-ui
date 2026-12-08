@@ -1,0 +1,22 @@
+/** Mirrors TalentConstants in CareerPilot.Domain.Shared. */
+export const TALENT_LIMITS = {
+  fullName: 200,
+  email: 256,
+  phone: 32,
+  location: 200,
+  headline: 300,
+  sourceDetail: 200,
+  maxTags: 20,
+  tag: 50,
+  note: 4000,
+  stageNote: 1000,
+  evaluationSummary: 4000,
+  maxCriteria: 10,
+  criterionName: 100,
+  criterionComment: 1000,
+  minRating: 1,
+  maxRating: 5,
+  searchText: 1000,
+  maxSearchSkills: 30,
+  maxSearchLanguages: 10,
+} as const;
