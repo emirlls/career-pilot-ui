@@ -50,7 +50,9 @@ export default function PlatformJobsPage() {
           className="sm:w-40"
           value={status}
           aria-label={t('platform.jobs.status')}
-          onChange={(e) => resetPage(setStatus)(e.target.value === '' ? '' : (Number(e.target.value) as JobStatus))}
+          onChange={(e) =>
+            resetPage(setStatus)(e.target.value === '' ? '' : (Number(e.target.value) as JobStatus))
+          }
         >
           <option value="">{t('platform.jobs.anyStatus')}</option>
           {Object.values(JobStatus).map((value) => (
@@ -86,7 +88,12 @@ export default function PlatformJobsPage() {
               ))}
             </ul>
           </Card>
-          <Pagination page={page} pageSize={DEFAULT_PAGE_SIZE} totalCount={jobs.data.totalCount} onPageChange={setPage} />
+          <Pagination
+            page={page}
+            pageSize={DEFAULT_PAGE_SIZE}
+            totalCount={jobs.data.totalCount}
+            onPageChange={setPage}
+          />
         </>
       )}
     </div>

@@ -62,9 +62,13 @@ export default function PlatformUsersPage() {
                     </div>
                     <div className="flex flex-wrap justify-end gap-1.5">
                       {!user.isActive && <Badge tone="danger">{t('platform.users.blocked')}</Badge>}
-                      {!user.emailConfirmed && <Badge tone="warning">{t('platform.users.unconfirmed')}</Badge>}
+                      {!user.emailConfirmed && (
+                        <Badge tone="warning">{t('platform.users.unconfirmed')}</Badge>
+                      )}
                     </div>
-                    <p className="hidden w-28 text-right text-xs text-subtle sm:block">{formatDate(user.creationTime)}</p>
+                    <p className="hidden w-28 text-right text-xs text-subtle sm:block">
+                      {formatDate(user.creationTime)}
+                    </p>
                   </Link>
                 </li>
               ))}

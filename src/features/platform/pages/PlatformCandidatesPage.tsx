@@ -74,7 +74,8 @@ export default function PlatformCandidatesPage() {
                       {[candidate.headline, candidate.email].filter(Boolean).join(', ') || '—'}
                     </p>
                     <p className="mt-0.5 text-xs text-subtle">
-                      {candidate.tenantName ?? t('platform.deletedCompany')}, {formatDate(candidate.creationTime)}
+                      {candidate.tenantName ?? t('platform.deletedCompany')},{' '}
+                      {formatDate(candidate.creationTime)}
                     </p>
                   </div>
                   {candidate.status === CandidateStatus.Archived && (

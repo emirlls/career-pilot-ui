@@ -49,8 +49,8 @@ import {
 import { cn } from '@/shared/lib/cn';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from '@/shared/ui/Menu';
-import { Brand } from './Brand';
-import { LanguageSwitch, ThemeToggle } from './Preferences';
+import { Brand } from '@/shared/ui/Brand';
+import { LanguageSwitch, ThemeToggle } from '@/shared/ui/Preferences';
 
 const navItemClass = ({ isActive }: { isActive: boolean }) =>
   cn(

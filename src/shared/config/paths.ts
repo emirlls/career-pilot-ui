@@ -1,5 +1,6 @@
 export const paths = {
   home: '/',
+  welcome: '/welcome',
   login: '/login',
   register: '/register',
   forgotPassword: '/forgot-password',

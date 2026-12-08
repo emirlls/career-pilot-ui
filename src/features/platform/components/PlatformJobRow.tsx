@@ -34,7 +34,9 @@ export function PlatformJobRow({ job }: { job: PlatformJob }) {
           {owner}, {formatDate(job.creationTime)}
         </p>
       </div>
-      <Badge tone={jobStatusTone[job.status]}>{t(`enums.JobStatus.${enumName(JobStatus, job.status)}`)}</Badge>
+      <Badge tone={jobStatusTone[job.status]}>
+        {t(`enums.JobStatus.${enumName(JobStatus, job.status)}`)}
+      </Badge>
       <div className="flex gap-1">
         {job.status === JobStatus.Published && (
           <Can permission={PlatformPermissions.Manage}>

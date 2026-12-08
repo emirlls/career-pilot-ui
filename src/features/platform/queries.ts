@@ -16,15 +16,18 @@ export const platformKeys = {
   all: ['platform'] as const,
   overview: () => [...platformKeys.all, 'overview'] as const,
   companies: () => [...platformKeys.all, 'companies'] as const,
-  companyList: (page: number, filter: PlatformTextFilter) => [...platformKeys.companies(), 'list', page, filter] as const,
+  companyList: (page: number, filter: PlatformTextFilter) =>
+    [...platformKeys.companies(), 'list', page, filter] as const,
   company: (id: string) => [...platformKeys.companies(), id] as const,
   users: () => [...platformKeys.all, 'users'] as const,
-  userList: (page: number, filter: PlatformTextFilter) => [...platformKeys.users(), 'list', page, filter] as const,
+  userList: (page: number, filter: PlatformTextFilter) =>
+    [...platformKeys.users(), 'list', page, filter] as const,
   user: (id: string) => [...platformKeys.users(), id] as const,
   jobs: () => [...platformKeys.all, 'jobs'] as const,
   jobList: (page: number, filter: PlatformJobFilter) => [...platformKeys.jobs(), page, filter] as const,
   candidates: () => [...platformKeys.all, 'candidates'] as const,
-  candidateList: (page: number, filter: PlatformCandidateFilter) => [...platformKeys.candidates(), page, filter] as const,
+  candidateList: (page: number, filter: PlatformCandidateFilter) =>
+    [...platformKeys.candidates(), page, filter] as const,
   candidateResumes: (id: string) => [...platformKeys.candidates(), id, 'resumes'] as const,
 };
 
@@ -85,7 +88,8 @@ export const useSetPlatformUserActivation = () => {
   const invalidate = useInvalidatePlatform();
   const { t } = useTranslation();
   return useMutation({
-    mutationFn: ({ id, isActive }: { id: string; isActive: boolean }) => platformApi.setUserActivation(id, isActive),
+    mutationFn: ({ id, isActive }: { id: string; isActive: boolean }) =>
+      platformApi.setUserActivation(id, isActive),
     onSuccess: invalidate,
     meta: { successMessage: t('platform.users.activationSaved') },
   });

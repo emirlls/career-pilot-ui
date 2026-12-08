@@ -26,7 +26,12 @@ function CreatedCompany({ created, onClose }: { created: PlatformCompanyCreated;
     <div className="space-y-4">
       <div className="flex items-start gap-2.5 rounded-xl border border-success/30 bg-success-soft px-3.5 py-3 text-sm">
         <MailCheck className="mt-0.5 size-4 shrink-0 text-success" />
-        <p>{t('platform.companies.createdText', { name: created.company.name, email: created.ownerInvitation.email })}</p>
+        <p>
+          {t('platform.companies.createdText', {
+            name: created.company.name,
+            email: created.ownerInvitation.email,
+          })}
+        </p>
       </div>
       {token && <CopyLink link={invitationLink(token)} label={t('company.members.link')} />}
       <div className="flex justify-end">
@@ -48,7 +53,9 @@ function CreateCompanyForm({ onClose }: { onClose: () => void }) {
           .trim()
           .min(1, t('validation.required'))
           .max(NAME_MAX, t('validation.maxLength', { count: NAME_MAX })),
-        ownerEmail: z.email(t('validation.email')).max(EMAIL_MAX, t('validation.maxLength', { count: EMAIL_MAX })),
+        ownerEmail: z
+          .email(t('validation.email'))
+          .max(EMAIL_MAX, t('validation.maxLength', { count: EMAIL_MAX })),
       }),
     [t],
   );
@@ -87,11 +94,20 @@ function CreateCompanyForm({ onClose }: { onClose: () => void }) {
   );
 }
 
-export function CreateCompanyDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export function CreateCompanyDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const { t } = useTranslation();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent title={t('platform.companies.createTitle')} description={t('platform.companies.createText')}>
+      <DialogContent
+        title={t('platform.companies.createTitle')}
+        description={t('platform.companies.createText')}
+      >
         {/* Mounted per opening, so a new dialog starts with an empty form. */}
         {open && <CreateCompanyForm onClose={() => onOpenChange(false)} />}
       </DialogContent>

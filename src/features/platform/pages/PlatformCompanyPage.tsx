@@ -64,7 +64,10 @@ export default function PlatformCompanyPage() {
                     requireText: company.name,
                     requireTextLabel: t('platform.typeToConfirm', { text: company.name }),
                   });
-                  if (ok) remove.mutate(company.id, { onSuccess: () => navigate(paths.adminCompanies, { replace: true }) });
+                  if (ok)
+                    remove.mutate(company.id, {
+                      onSuccess: () => navigate(paths.adminCompanies, { replace: true }),
+                    });
                 }}
               >
                 <Trash2 /> {t('platform.companies.delete')}

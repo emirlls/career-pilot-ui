@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router';
-import { Brand } from './Brand';
-import { CareerRoute } from './CareerRoute';
-import { LanguageSwitch, ThemeToggle } from './Preferences';
+import { Brand } from '@/shared/ui/Brand';
+import { CareerRoute } from '@/shared/ui/CareerRoute';
+import { LanguageSwitch, ThemeToggle } from '@/shared/ui/Preferences';
 
 export function AuthLayout() {
   const { t } = useTranslation();

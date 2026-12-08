@@ -44,7 +44,8 @@ export const platformApi = {
 
   getCandidates: (request: PagedRequest & PlatformCandidateFilter) =>
     api.get<PagedResult<PlatformCandidate>>(`${platform}/candidates`, { params: request }),
-  getCandidateResumes: (id: string) => api.get<PlatformCandidateResume[]>(`${platform}/candidates/${id}/resumes`),
+  getCandidateResumes: (id: string) =>
+    api.get<PlatformCandidateResume[]>(`${platform}/candidates/${id}/resumes`),
   downloadCandidateResume: (id: string, resumeId: string) =>
     api.download(`${platform}/candidates/${id}/resumes/${resumeId}/file`),
   deleteCandidate: (id: string) => api.delete(`${platform}/candidates/${id}`),

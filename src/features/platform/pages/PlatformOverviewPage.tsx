@@ -16,10 +16,30 @@ export default function PlatformOverviewPage() {
   const overview = usePlatformOverview();
 
   const sections = [
-    { to: paths.adminCompanies, icon: <Building2 />, title: t('nav.platformCompanies'), text: t('platform.overview.companiesText') },
-    { to: paths.adminUsers, icon: <Users />, title: t('nav.platformUsers'), text: t('platform.overview.usersText') },
-    { to: paths.adminJobs, icon: <Briefcase />, title: t('nav.platformJobs'), text: t('platform.overview.jobsText') },
-    { to: paths.adminCandidates, icon: <UsersRound />, title: t('nav.platformCandidates'), text: t('platform.overview.candidatesText') },
+    {
+      to: paths.adminCompanies,
+      icon: <Building2 />,
+      title: t('nav.platformCompanies'),
+      text: t('platform.overview.companiesText'),
+    },
+    {
+      to: paths.adminUsers,
+      icon: <Users />,
+      title: t('nav.platformUsers'),
+      text: t('platform.overview.usersText'),
+    },
+    {
+      to: paths.adminJobs,
+      icon: <Briefcase />,
+      title: t('nav.platformJobs'),
+      text: t('platform.overview.jobsText'),
+    },
+    {
+      to: paths.adminCandidates,
+      icon: <UsersRound />,
+      title: t('nav.platformCandidates'),
+      text: t('platform.overview.candidatesText'),
+    },
   ];
 
   return (

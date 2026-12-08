@@ -102,6 +102,9 @@
   --animate-scale-in: scale-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
   --animate-slide-up: slide-up 240ms cubic-bezier(0.16, 1, 0.3, 1);
   --animate-draw-route: draw-route 1400ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-rise: rise 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-tick-in: tick-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-drift: drift 9s ease-in-out infinite;
 
   @keyframes fade-in {
     from {
@@ -118,6 +121,24 @@
     from {
       opacity: 0;
       transform: translateY(8px);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes tick-in {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+  }
+  /* The hero's match pass floats a few pixels, like an instrument needle at rest. */
+  @keyframes drift {
+    50% {
+      transform: translateY(-6px);
     }
   }
   @keyframes draw-route {
@@ -195,4 +216,15 @@
     linear-gradient(to right, color-mix(in oklab, var(--route) 9%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in oklab, var(--route) 9%, transparent) 1px, transparent 1px);
   background-size: 44px 44px;
+}
+
+/* Landing backdrop: the chart grid fading out from the hero, with a cobalt horizon behind it. */
+@utility landing-horizon {
+  background:
+    radial-gradient(
+      70% 60% at 75% 10%,
+      color-mix(in oklab, var(--primary) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(40% 40% at 10% 90%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%);
 }

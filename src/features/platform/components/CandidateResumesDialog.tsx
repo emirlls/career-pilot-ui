@@ -35,8 +35,8 @@ export function CandidateResumesDialog({
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{resume.fileName}</p>
                   <p className="text-xs text-muted">
-                    {t('platform.candidates.version', { version: resume.version })}, {formatFileSize(resume.sizeInBytes)},{' '}
-                    {formatDate(resume.uploadedAt)}
+                    {t('platform.candidates.version', { version: resume.version })},{' '}
+                    {formatFileSize(resume.sizeInBytes)}, {formatDate(resume.uploadedAt)}
                   </p>
                 </div>
                 <Button

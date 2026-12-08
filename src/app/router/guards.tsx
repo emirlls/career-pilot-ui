@@ -27,7 +27,10 @@ export function RequireAuth({ children }: { children?: ReactNode }) {
   }, [authenticated, tokenRejected]);
 
   if (!authenticated) {
-    return <Navigate to={loginWithReturn(location.pathname + location.search)} replace />;
+    // Visitors who open the site itself meet the product page; deep links ask for a sign-in and come back.
+    const target =
+      location.pathname === paths.home ? paths.welcome : loginWithReturn(location.pathname + location.search);
+    return <Navigate to={target} replace />;
   }
   if (configuration.isPending || tokenRejected) return <FullScreenLoader />;
   if (configuration.isError) {

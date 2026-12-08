@@ -90,7 +90,10 @@ export default function PlatformUserPage() {
                       requireText: user.userName,
                       requireTextLabel: t('platform.typeToConfirm', { text: user.userName }),
                     });
-                    if (ok) remove.mutate(user.id, { onSuccess: () => navigate(paths.adminUsers, { replace: true }) });
+                    if (ok)
+                      remove.mutate(user.id, {
+                        onSuccess: () => navigate(paths.adminUsers, { replace: true }),
+                      });
                   }}
                 >
                   <Trash2 /> {t('platform.users.delete')}
@@ -128,7 +131,9 @@ export default function PlatformUserPage() {
                     <span className="truncate font-medium text-foreground">
                       {membership.companyName ?? t('platform.deletedCompany')}
                     </span>
-                    <Badge tone="primary">{t(`enums.CompanyRole.${enumName(CompanyRole, membership.role)}`)}</Badge>
+                    <Badge tone="primary">
+                      {t(`enums.CompanyRole.${enumName(CompanyRole, membership.role)}`)}
+                    </Badge>
                   </ButtonLink>
                 </li>
               ))}
