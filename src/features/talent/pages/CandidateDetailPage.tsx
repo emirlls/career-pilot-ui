@@ -1,4 +1,4 @@
-import { Archive, ArchiveRestore, ArrowLeft, Mail, MapPin, Pencil, Phone, Trash2 } from 'lucide-react';
+import { Archive, ArchiveRestore, Mail, MapPin, Pencil, Phone, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
@@ -12,9 +12,9 @@ import { formatDate } from '@/shared/lib/datetime';
 import { enumName } from '@/shared/lib/enums';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Badge } from '@/shared/ui/Badge';
-import { Button, ButtonLink } from '@/shared/ui/Button';
+import { Button } from '@/shared/ui/Button';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
-import { ErrorState, Skeleton } from '@/shared/ui/States';
+import { BackLink, ErrorState, Skeleton } from '@/shared/ui/States';
 import { CandidateAuditCard } from '../components/CandidateAuditCard';
 import { CandidateFormDialog } from '../components/CandidateFormDialog';
 import { CandidateNotesCard } from '../components/CandidateNotesCard';
@@ -41,10 +41,7 @@ export default function CandidateDetailPage() {
 
   return (
     <div className="space-y-6">
-      <ButtonLink to={paths.candidates} variant="ghost" size="sm" className="-ml-2">
-        <ArrowLeft /> {t('nav.candidates')}
-      </ButtonLink>
-
+      <BackLink to={paths.candidates} label={t('nav.candidates')} />
       <header className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 items-start gap-4">
           <Avatar name={data.fullName} size="lg" />

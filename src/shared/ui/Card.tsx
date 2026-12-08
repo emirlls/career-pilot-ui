@@ -2,7 +2,10 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
 
 export const Card = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('rounded-2xl border border-border bg-surface shadow-card', className)} {...props} />
+  <div
+    className={cn('rounded-[1.25rem] border border-border bg-surface shadow-card', className)}
+    {...props}
+  />
 );
 
 interface CardHeaderProps {
@@ -22,7 +25,7 @@ export const CardHeader = ({ title, description, icon, actions, className }: Car
         </div>
       )}
       <div className="min-w-0">
-        <h3 className="font-semibold text-foreground">{title}</h3>
+        <h3 className="font-display text-[1.05rem] font-semibold text-foreground">{title}</h3>
         {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
       </div>
     </div>

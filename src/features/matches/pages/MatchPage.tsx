@@ -1,11 +1,11 @@
-import { ArrowLeft, Trash2, TriangleAlert } from 'lucide-react';
+import { Trash2, TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { useJob } from '@/features/jobs/queries';
 import { paths } from '@/shared/config/paths';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { formatDateTime } from '@/shared/lib/datetime';
-import { Button, ButtonLink } from '@/shared/ui/Button';
+import { Button } from '@/shared/ui/Button';
 import { Card, CardContent } from '@/shared/ui/Card';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { Spinner } from '@/shared/ui/Spinner';
@@ -31,10 +31,9 @@ export default function MatchPage() {
 
   return (
     <div className="space-y-6">
-      <ButtonLink to={backTo} variant="ghost" size="sm" className="-ml-2">
-        <ArrowLeft /> {job.data?.title ?? t('nav.jobs')}
-      </ButtonLink>
       <PageHeader
+        hero
+        back={{ to: backTo, label: job.data?.title ?? t('nav.jobs') }}
         title={t('matches.title')}
         description={
           job.data

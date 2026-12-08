@@ -44,7 +44,9 @@ export default function ForgotPasswordPage() {
             <MailCheck className="mt-0.5 size-4 shrink-0 text-primary" />
             <div>
               <p className="font-semibold">{t('auth.resetLinkSentTitle')}</p>
-              <p className="mt-1 text-muted">{t('auth.resetLinkSentText', { email: sendCode.variables.email })}</p>
+              <p className="mt-1 text-muted">
+                {t('auth.resetLinkSentText', { email: sendCode.variables.email })}
+              </p>
             </div>
           </div>
           <Button variant="secondary" size="lg" className="w-full" onClick={() => sendCode.reset()}>

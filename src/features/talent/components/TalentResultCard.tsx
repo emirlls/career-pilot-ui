@@ -33,7 +33,7 @@ export function TalentResultCard({
   const match = item.match;
 
   return (
-    <Card className="p-5">
+    <Card className="p-5 transition-[border-color,box-shadow] duration-200 hover:border-border-strong hover:shadow-pop">
       <div className="flex gap-4">
         <div className="flex flex-col items-center gap-1">
           <ScoreDial

@@ -48,7 +48,10 @@ export default function ResetPasswordPage() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { password: '', confirmPassword: '' } });
+  } = useForm<Values>({
+    resolver: zodResolver(schema),
+    defaultValues: { password: '', confirmPassword: '' },
+  });
 
   const returnUrl = params.get('returnUrl');
   const loginHref = returnUrl ? loginWithReturn(returnUrl) : paths.login;
@@ -58,7 +61,8 @@ export default function ResetPasswordPage() {
 
   if (token && check.isPending) return <PageLoader label={t('auth.checkingResetLink')} />;
 
-  if (check.isError && !linkRejected) return <ErrorState error={check.error} onRetry={() => check.refetch()} />;
+  if (check.isError && !linkRejected)
+    return <ErrorState error={check.error} onRetry={() => check.refetch()} />;
 
   if (!token || linkRejected || check.data === false) {
     return (
@@ -84,11 +88,18 @@ export default function ResetPasswordPage() {
         className="mt-7 space-y-4"
         noValidate
         onSubmit={handleSubmit(({ password }) =>
-          resetPassword.mutate({ ...token, password }, { onSuccess: () => navigate(loginHref, { replace: true }) }),
+          resetPassword.mutate(
+            { ...token, password },
+            { onSuccess: () => navigate(loginHref, { replace: true }) },
+          ),
         )}
       >
         <FormError message={resetPassword.error?.message} />
-        <Field label={t('account.password.new')} error={errors.password?.message} hint={t('auth.passwordHint')}>
+        <Field
+          label={t('account.password.new')}
+          error={errors.password?.message}
+          hint={t('auth.passwordHint')}
+        >
           <PasswordInput autoComplete="new-password" autoFocus {...register('password')} />
         </Field>
         <Field label={t('auth.confirmPassword')} error={errors.confirmPassword?.message}>

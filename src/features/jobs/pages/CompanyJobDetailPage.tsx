@@ -1,4 +1,4 @@
-import { ArrowLeft, Lock, Pencil, Send } from 'lucide-react';
+import { Lock, Pencil, Send } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
@@ -12,7 +12,7 @@ import { CandidatePermissions, JobPermissions } from '@/shared/domain/permission
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { enumName } from '@/shared/lib/enums';
 import { Badge } from '@/shared/ui/Badge';
-import { Button, ButtonLink } from '@/shared/ui/Button';
+import { Button } from '@/shared/ui/Button';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { Segmented } from '@/shared/ui/Segmented';
@@ -48,10 +48,9 @@ export default function CompanyJobDetailPage() {
 
   return (
     <div className="space-y-6">
-      <ButtonLink to={paths.companyJobs} variant="ghost" size="sm" className="-ml-2">
-        <ArrowLeft /> {t('nav.companyJobs')}
-      </ButtonLink>
       <PageHeader
+        hero
+        back={{ to: paths.companyJobs, label: t('nav.companyJobs') }}
         eyebrow={
           <Badge tone={jobStatusTone[data.status]}>
             {t(`enums.JobStatus.${enumName(JobStatus, data.status)}`)}
@@ -93,8 +92,9 @@ export default function CompanyJobDetailPage() {
             </Can>
           </>
         }
-      />
-      <JobMeta job={data} />
+      >
+        <JobMeta job={data} />
+      </PageHeader>
 
       <Segmented
         ariaLabel={t('jobs.company.sections')}

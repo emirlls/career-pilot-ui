@@ -1,4 +1,4 @@
-import { Info, ScanSearch, SearchCheck } from 'lucide-react';
+import { Info, ScanSearch, Search, SearchCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DEFAULT_PAGE_SIZE } from '@/shared/api/types';
@@ -68,7 +68,11 @@ export default function TalentSearchPage() {
 
   return (
     <div>
-      <PageHeader title={t('talent.search.title')} description={t('talent.search.subtitle')} />
+      <PageHeader
+        icon={<Search />}
+        title={t('talent.search.title')}
+        description={t('talent.search.subtitle')}
+      />
       <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
         <Card className="h-fit lg:sticky lg:top-6">
           <CardContent>

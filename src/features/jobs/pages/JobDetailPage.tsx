@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink, KanbanSquare, Pencil, Trash2 } from 'lucide-react';
+import { ExternalLink, KanbanSquare, Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
@@ -7,7 +7,7 @@ import { Can } from '@/features/auth/components/Can';
 import { paths } from '@/shared/config/paths';
 import { JobApplicationPermissions, JobPermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
-import { Button, ButtonLink } from '@/shared/ui/Button';
+import { Button } from '@/shared/ui/Button';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
@@ -40,10 +40,9 @@ export default function JobDetailPage() {
 
   return (
     <div className="space-y-6">
-      <ButtonLink to={paths.jobs} variant="ghost" size="sm" className="-ml-2">
-        <ArrowLeft /> {t('nav.jobs')}
-      </ButtonLink>
       <PageHeader
+        hero
+        back={{ to: paths.jobs, label: t('nav.jobs') }}
         eyebrow={data.companyName}
         title={data.title}
         actions={
@@ -77,8 +76,9 @@ export default function JobDetailPage() {
             </Can>
           </>
         }
-      />
-      <JobMeta job={data} />
+      >
+        <JobMeta job={data} />
+      </PageHeader>
 
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">

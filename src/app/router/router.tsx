@@ -11,6 +11,7 @@ import {
   JobMatchPermissions,
   JobPermissions,
   MyAccountPermissions,
+  PlatformPermissions,
   ResumeDocumentPermissions,
 } from '@/shared/domain/permissions';
 import { PageLoader } from '@/shared/ui/Spinner';
@@ -44,13 +45,20 @@ export const router = createBrowserRouter([
       {
         element: <GuestOnly />,
         children: [
+          { path: '/welcome', element: page(() => import('@/features/landing/pages/LandingPage')) },
           {
             element: <AuthLayout />,
             children: [
               { path: '/login', element: page(() => import('@/features/auth/pages/LoginPage')) },
               { path: '/register', element: page(() => import('@/features/auth/pages/RegisterPage')) },
-              { path: '/forgot-password', element: page(() => import('@/features/auth/pages/ForgotPasswordPage')) },
-              { path: '/reset-password', element: page(() => import('@/features/auth/pages/ResetPasswordPage')) },
+              {
+                path: '/forgot-password',
+                element: page(() => import('@/features/auth/pages/ForgotPasswordPage')),
+              },
+              {
+                path: '/reset-password',
+                element: page(() => import('@/features/auth/pages/ResetPasswordPage')),
+              },
             ],
           },
         ],
@@ -58,7 +66,9 @@ export const router = createBrowserRouter([
       {
         // Opened from the emailed link, signed in or not.
         element: <AuthLayout />,
-        children: [{ path: '/confirm-email', element: page(() => import('@/features/auth/pages/ConfirmEmailPage')) }],
+        children: [
+          { path: '/confirm-email', element: page(() => import('@/features/auth/pages/ConfirmEmailPage')) },
+        ],
       },
       {
         element: <RequireAuth />,
@@ -192,6 +202,38 @@ export const router = createBrowserRouter([
                         {page(() => import('@/features/company/pages/MembersPage'))}
                       </RequireCompanyPermission>
                     ),
+                  },
+                ],
+              },
+              // Platform administration: host side, whatever company is selected.
+              {
+                path: '/admin',
+                element: <RequirePermission permission={PlatformPermissions.Default} />,
+                children: [
+                  {
+                    index: true,
+                    element: page(() => import('@/features/platform/pages/PlatformOverviewPage')),
+                  },
+                  {
+                    path: 'companies',
+                    element: page(() => import('@/features/platform/pages/PlatformCompaniesPage')),
+                  },
+                  {
+                    path: 'companies/:id',
+                    element: page(() => import('@/features/platform/pages/PlatformCompanyPage')),
+                  },
+                  {
+                    path: 'users',
+                    element: page(() => import('@/features/platform/pages/PlatformUsersPage')),
+                  },
+                  {
+                    path: 'users/:id',
+                    element: page(() => import('@/features/platform/pages/PlatformUserPage')),
+                  },
+                  { path: 'jobs', element: page(() => import('@/features/platform/pages/PlatformJobsPage')) },
+                  {
+                    path: 'candidates',
+                    element: page(() => import('@/features/platform/pages/PlatformCandidatesPage')),
                   },
                 ],
               },

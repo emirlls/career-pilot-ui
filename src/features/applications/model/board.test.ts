@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { ApplicationStage } from '@/shared/domain/enums';
 import type { JobApplication } from '../types';
-import { groupByStage, isClosedStage } from './board';
+import { enumValues } from '@/shared/lib/enums';
+import { groupByStage, isClosedStage, stageMarker } from './board';
 
 const app = (id: string, stage: ApplicationStage, creationTime: string): JobApplication => ({
   id,
@@ -33,5 +34,11 @@ describe('application board', () => {
   it('treats rejected and withdrawn as closed', () => {
     expect(isClosedStage(ApplicationStage.Rejected)).toBe(true);
     expect(isClosedStage(ApplicationStage.Interview)).toBe(false);
+  });
+});
+
+describe('stageMarker', () => {
+  it('gives every stage a marker colour', () => {
+    for (const stage of enumValues(ApplicationStage)) expect(stageMarker[stage]).toMatch(/^bg-/);
   });
 });

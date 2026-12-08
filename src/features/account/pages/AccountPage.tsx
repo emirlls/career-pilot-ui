@@ -1,3 +1,4 @@
+import { Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { usePermissions } from '@/features/auth/queries';
 import { MyAccountPermissions } from '@/shared/domain/permissions';
@@ -15,7 +16,7 @@ export default function AccountPage() {
 
   return (
     <div>
-      <PageHeader title={t('account.title')} description={t('account.subtitle')} />
+      <PageHeader icon={<Settings />} title={t('account.title')} description={t('account.subtitle')} />
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6">
           <AccountProfileCard />

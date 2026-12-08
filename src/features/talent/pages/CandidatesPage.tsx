@@ -1,7 +1,7 @@
-import { Plus, Search, Users } from 'lucide-react';
+import { Plus, Users, UsersRound } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Can } from '@/features/auth/components/Can';
 import { DEFAULT_PAGE_SIZE } from '@/shared/api/types';
 import { paths } from '@/shared/config/paths';
@@ -14,8 +14,10 @@ import { enumName } from '@/shared/lib/enums';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
-import { Card } from '@/shared/ui/Card';
+import { ListCard, ListRowLink } from '@/shared/ui/ListCard';
 import { Input } from '@/shared/ui/Form';
+import { SearchField } from '@/shared/ui/SearchField';
+import { Toolbar } from '@/shared/ui/Toolbar';
 import { Pagination } from '@/shared/ui/Pagination';
 import { Segmented } from '@/shared/ui/Segmented';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
@@ -57,23 +59,18 @@ export default function CandidatesPage() {
   return (
     <div>
       <PageHeader
+        icon={<UsersRound />}
         title={t('talent.candidates.title')}
         description={t('talent.candidates.subtitle')}
         actions={addButton}
       />
 
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-subtle" />
-          <Input
-            type="search"
-            className="pl-9"
-            value={search}
-            onChange={(e) => resetPage(setSearch)(e.target.value)}
-            placeholder={t('talent.candidates.searchPlaceholder')}
-            aria-label={t('talent.candidates.searchPlaceholder')}
-          />
-        </div>
+      <Toolbar>
+        <SearchField
+          value={search}
+          onChange={resetPage(setSearch)}
+          placeholder={t('talent.candidates.searchPlaceholder')}
+        />
         <Input
           className="sm:w-44"
           value={tag}
@@ -90,7 +87,7 @@ export default function CandidatesPage() {
             { value: CandidateStatus.Archived, label: t('enums.CandidateStatus.Archived') },
           ]}
         />
-      </div>
+      </Toolbar>
 
       {candidates.isPending ? (
         <Skeleton className="h-72" />
@@ -107,45 +104,40 @@ export default function CandidatesPage() {
         />
       ) : (
         <>
-          <Card>
-            <ul className="divide-y divide-border">
-              {candidates.data.items.map((candidate) => (
-                <li key={candidate.id}>
-                  <Link
-                    to={paths.candidate(candidate.id)}
-                    className="group flex items-center gap-4 px-5 py-4 transition hover:bg-surface-2/60"
-                  >
-                    <Avatar name={candidate.fullName} />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium group-hover:text-primary">{candidate.fullName}</p>
-                      <p className="truncate text-sm text-muted">
-                        {[candidate.headline, candidate.location].filter(Boolean).join(', ') ||
-                          t('talent.candidates.noHeadline')}
-                      </p>
-                    </div>
-                    <div className="hidden flex-wrap justify-end gap-1.5 md:flex">
-                      {candidate.tags.slice(0, 3).map((item) => (
-                        <Badge key={item} tone="outline">
-                          {item}
-                        </Badge>
-                      ))}
-                    </div>
-                    <div className="hidden w-36 text-right sm:block">
-                      <p className="text-sm">
-                        {t(`enums.CandidateSource.${enumName(CandidateSource, candidate.source)}`)}
-                      </p>
-                      <p className="text-xs text-subtle">{formatRelative(candidate.creationTime)}</p>
-                    </div>
-                    {!candidate.currentResumeId && (
-                      <Badge tone="warning" className="shrink-0">
-                        {t('talent.candidates.noResume')}
+          <ListCard>
+            {candidates.data.items.map((candidate) => (
+              <ListRowLink key={candidate.id} to={paths.candidate(candidate.id)}>
+                <div className="flex items-center gap-4">
+                  <Avatar name={candidate.fullName} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium group-hover:text-primary">{candidate.fullName}</p>
+                    <p className="truncate text-sm text-muted">
+                      {[candidate.headline, candidate.location].filter(Boolean).join(', ') ||
+                        t('talent.candidates.noHeadline')}
+                    </p>
+                  </div>
+                  <div className="hidden flex-wrap justify-end gap-1.5 md:flex">
+                    {candidate.tags.slice(0, 3).map((item) => (
+                      <Badge key={item} tone="outline">
+                        {item}
                       </Badge>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Card>
+                    ))}
+                  </div>
+                  <div className="hidden w-36 text-right sm:block">
+                    <p className="text-sm">
+                      {t(`enums.CandidateSource.${enumName(CandidateSource, candidate.source)}`)}
+                    </p>
+                    <p className="text-xs text-subtle">{formatRelative(candidate.creationTime)}</p>
+                  </div>
+                  {!candidate.currentResumeId && (
+                    <Badge tone="warning" className="shrink-0">
+                      {t('talent.candidates.noResume')}
+                    </Badge>
+                  )}
+                </div>
+              </ListRowLink>
+            ))}
+          </ListCard>
           <Pagination
             page={page}
             pageSize={DEFAULT_PAGE_SIZE}

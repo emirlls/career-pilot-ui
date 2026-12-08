@@ -1,7 +1,7 @@
 import { Mic, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Can } from '@/features/auth/components/Can';
 import { DEFAULT_PAGE_SIZE } from '@/shared/api/types';
 import { paths } from '@/shared/config/paths';
@@ -12,7 +12,8 @@ import { formatRelative } from '@/shared/lib/datetime';
 import { enumName } from '@/shared/lib/enums';
 import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
-import { Card } from '@/shared/ui/Card';
+import { CardLink } from '@/shared/ui/CardLink';
+import { ProgressBar } from '@/shared/ui/ProgressBar';
 import { Pagination } from '@/shared/ui/Pagination';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { CreatePracticeDialog } from '../components/CreatePracticeDialog';
@@ -37,7 +38,12 @@ export default function InterviewsPage() {
 
   return (
     <div>
-      <PageHeader title={t('interviews.title')} description={t('interviews.subtitle')} actions={addButton} />
+      <PageHeader
+        icon={<Mic />}
+        title={t('interviews.title')}
+        description={t('interviews.subtitle')}
+        actions={addButton}
+      />
       {practices.isPending ? (
         <Skeleton className="h-64" />
       ) : practices.isError ? (
@@ -56,45 +62,38 @@ export default function InterviewsPage() {
               const answered = answeredCount(practice);
               const total = practice.questions.length;
               return (
-                <Link key={practice.id} to={paths.interview(practice.id)} className="group">
-                  <Card className="h-full p-5 transition group-hover:border-primary/50">
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="font-display text-lg font-semibold group-hover:text-primary">
-                        {practice.targetRole}
-                      </p>
-                      <Badge
-                        tone={
-                          practice.status === InterviewPracticeStatus.Failed
-                            ? 'danger'
-                            : practice.status === InterviewPracticeStatus.Ready
-                              ? 'success'
-                              : 'info'
-                        }
-                      >
-                        {t(
-                          `enums.InterviewPracticeStatus.${enumName(InterviewPracticeStatus, practice.status)}`,
-                        )}
-                      </Badge>
-                    </div>
-                    <p className="mt-1 text-sm text-muted">
-                      {t(`enums.InterviewLanguage.${enumName(InterviewLanguage, practice.language)}`)},{' '}
-                      {formatRelative(practice.creationTime)}
+                <CardLink key={practice.id} to={paths.interview(practice.id)} className="h-full p-5">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="font-display text-lg font-semibold group-hover:text-primary">
+                      {practice.targetRole}
                     </p>
-                    {total > 0 && (
-                      <div className="mt-4">
-                        <div className="flex justify-between text-xs text-muted">
-                          <span>{t('interviews.progress', { answered, total })}</span>
-                        </div>
-                        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-3">
-                          <div
-                            className="h-full rounded-full bg-primary"
-                            style={{ width: `${(answered / total) * 100}%` }}
-                          />
-                        </div>
+                    <Badge
+                      tone={
+                        practice.status === InterviewPracticeStatus.Failed
+                          ? 'danger'
+                          : practice.status === InterviewPracticeStatus.Ready
+                            ? 'success'
+                            : 'info'
+                      }
+                    >
+                      {t(
+                        `enums.InterviewPracticeStatus.${enumName(InterviewPracticeStatus, practice.status)}`,
+                      )}
+                    </Badge>
+                  </div>
+                  <p className="mt-1 text-sm text-muted">
+                    {t(`enums.InterviewLanguage.${enumName(InterviewLanguage, practice.language)}`)},{' '}
+                    {formatRelative(practice.creationTime)}
+                  </p>
+                  {total > 0 && (
+                    <div className="mt-4">
+                      <div className="flex justify-between text-xs text-muted">
+                        <span>{t('interviews.progress', { answered, total })}</span>
                       </div>
-                    )}
-                  </Card>
-                </Link>
+                      <ProgressBar value={answered} max={total} className="mt-1.5" />
+                    </div>
+                  )}
+                </CardLink>
               );
             })}
           </div>

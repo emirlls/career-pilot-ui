@@ -261,7 +261,7 @@ export function DetailsCard({ profile }: { profile: IndividualProfile }) {
           </fieldset>
 
           {canEdit && (
-            <div className="sticky bottom-4 z-10 flex justify-end">
+            <div className="sticky bottom-24 z-10 flex justify-end lg:bottom-4">
               <Button
                 type="submit"
                 size="lg"
