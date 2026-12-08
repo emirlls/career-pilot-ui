@@ -83,7 +83,7 @@ export const en: Translation = {
     invalidCredentials: 'The user name or password is wrong.',
     lockedOut: 'Too many failed attempts. The account is locked for a while; try again later.',
     sessionExpired: 'Your session has expired. Sign in again to continue.',
-    registered: 'Your account is ready.',
+    registered: 'Your account is ready. We sent a confirmation link to your email.',
     welcome: 'Welcome, {{name}}',
     forgotPassword: 'Forgot password?',
     forgotTitle: 'Forgot your password?',
@@ -104,6 +104,23 @@ export const en: Translation = {
     resetPassword: 'Reset password',
     resettingPassword: 'Resetting…',
     passwordResetDone: 'Your password has been reset. Sign in with your new password.',
+    confirmEmailTitle: 'Confirm your email',
+    confirmingEmail: 'Confirming your email…',
+    emailConfirmedTitle: 'Your email is confirmed',
+    emailConfirmedText: 'Sign in to continue.',
+    emailConfirmedSignedInText: 'You can now join companies that invite you.',
+    continue: 'Continue',
+    confirmLinkInvalidTitle: 'This link is not valid',
+    confirmLinkInvalidText:
+      'The confirmation link has expired or is incomplete. Enter your user name or email to get a new one.',
+    confirmedAlready: 'Already confirmed?',
+    confirmBannerTitle: 'Confirm your email address',
+    confirmBannerText:
+      'We need to confirm {{email}} before you can join a company. Open the link we emailed you, or ask for a new one.',
+    sendConfirmation: 'Send confirmation link',
+    resendConfirmationIn: 'Send again in {{count}} s',
+    confirmationSent:
+      'If the address still needs confirming, a link is on its way. It is valid for 24 hours; check your spam folder too.',
   },
   validation: {
     required: 'This field is required.',

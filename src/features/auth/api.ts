@@ -3,10 +3,12 @@ import { env } from '@/shared/config/env';
 import type {
   ApplicationConfiguration,
   ChangePasswordInput,
+  ConfirmEmailInput,
   PasswordResetToken,
   Profile,
   RegisterInput,
   ResetPasswordInput,
+  SendEmailConfirmationInput,
   SendPasswordResetCodeInput,
   UpdateProfileInput,
 } from './types';
@@ -40,4 +42,11 @@ export const accountApi = {
     api.post<boolean>('/api/account/verify-password-reset-token', input),
 
   resetPassword: (input: ResetPasswordInput) => api.post<void>('/api/account/reset-password', input),
+
+  /** Emails a confirmation link. Unknown, already confirmed and rate-limited accounts get the same answer. */
+  sendEmailConfirmation: (input: SendEmailConfirmationInput) =>
+    api.post<void>('/api/account/send-email-confirmation', input),
+
+  /** Also succeeds when the address is already confirmed; an invalid or expired link answers 410. */
+  confirmEmail: (input: ConfirmEmailInput) => api.post<void>('/api/account/confirm-email', input),
 };

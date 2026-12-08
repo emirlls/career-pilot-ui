@@ -13,3 +13,10 @@ export const classifyLoginError = (error: ApiError): LoginFailure => {
   if (/locked out/i.test(error.message)) return { kind: 'lockedOut' };
   return { kind: 'other' };
 };
+
+/** ExceptionCodes.Account.InvalidEmailConfirmationLink, answered with 410 Gone. */
+const INVALID_CONFIRMATION_LINK = 'CareerPilot:Account:001';
+
+/** The confirmation link is unknown, expired or malformed: only a fresh link helps, not a retry. */
+export const isConfirmationLinkRejected = (error: ApiError) =>
+  error.status === 410 && error.code === INVALID_CONFIRMATION_LINK;

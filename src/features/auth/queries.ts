@@ -10,9 +10,11 @@ import { accountApi } from './api';
 import type {
   ApplicationConfiguration,
   ChangePasswordInput,
+  ConfirmEmailInput,
   PasswordResetToken,
   RegisterInput,
   ResetPasswordInput,
+  SendEmailConfirmationInput,
   SendPasswordResetCodeInput,
   UpdateProfileInput,
 } from './types';
@@ -107,13 +109,20 @@ export const useLogin = () => {
   });
 };
 
-/** Creates the account and signs straight in (the API does not require a confirmed address to sign in). */
+/**
+ * Creates the account and signs straight in (the API does not require a confirmed address to sign in), then asks
+ * for the confirmation mail, which leads back to `returnUrl`. A refused mail does not fail the sign-up: the
+ * reminder in the app can ask again.
+ */
 export const useRegister = () => {
   const queryClient = useQueryClient();
   const { t } = useTranslation();
   return useMutation({
-    mutationFn: async (input: RegisterInput) => {
+    mutationFn: async ({ returnUrl, ...input }: RegisterInput & { returnUrl?: string }) => {
       await accountApi.register(input);
+      await accountApi
+        .sendEmailConfirmation({ userNameOrEmail: input.emailAddress, returnUrl })
+        .catch(() => undefined);
       await tokenManager.signIn(input.userName, input.password);
       queryClient.removeQueries();
       return queryClient.fetchQuery(applicationConfigurationQuery(true));
@@ -177,5 +186,24 @@ export const useResetPassword = () => {
   return useMutation({
     mutationFn: (input: ResetPasswordInput) => accountApi.resetPassword(input),
     meta: { successMessage: t('auth.passwordResetDone'), silentError: true },
+  });
+};
+
+/** The answer never tells whether the account exists or still needs confirming, so the toast stays neutral. */
+export const useSendEmailConfirmation = () => {
+  const { t } = useTranslation();
+  return useMutation({
+    mutationFn: (input: SendEmailConfirmationInput) => accountApi.sendEmailConfirmation(input),
+    meta: { successMessage: t('auth.confirmationSent') },
+  });
+};
+
+/** A signed-in user's configuration is reloaded, so the confirmation reminder goes away. */
+export const useConfirmEmail = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: ConfirmEmailInput) => accountApi.confirmEmail(input),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['application-configuration'] }),
+    meta: { silentError: true },
   });
 };

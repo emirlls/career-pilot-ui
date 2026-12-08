@@ -65,3 +65,15 @@ export interface PasswordResetToken {
 export interface ResetPasswordInput extends PasswordResetToken {
   password: string;
 }
+
+export interface SendEmailConfirmationInput {
+  userNameOrEmail: string;
+  /** Path of this app to open after confirming (e.g. a company invitation); the API drops anything else. */
+  returnUrl?: string;
+}
+
+/** The userId / token pair from the emailed confirmation link. */
+export interface ConfirmEmailInput {
+  userId: string;
+  token: string;
+}

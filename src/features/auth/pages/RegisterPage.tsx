@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 import { z } from 'zod';
-import { paths } from '@/shared/config/paths';
+import { paths, safeReturnUrl } from '@/shared/config/paths';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { Button } from '@/shared/ui/Button';
 import { Field, FormError, Input } from '@/shared/ui/Form';
@@ -61,7 +61,12 @@ export default function RegisterPage() {
         className="mt-7 space-y-4"
         noValidate
         onSubmit={handleSubmit(({ userName, emailAddress, password }) =>
-          registerAccount.mutate({ userName, emailAddress, password }),
+          registerAccount.mutate({
+            userName,
+            emailAddress,
+            password,
+            returnUrl: returnUrl ? safeReturnUrl(returnUrl) : undefined,
+          }),
         )}
       >
         <FormError message={registerAccount.error?.message} />

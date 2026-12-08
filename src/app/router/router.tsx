@@ -56,6 +56,11 @@ export const router = createBrowserRouter([
         ],
       },
       {
+        // Opened from the emailed link, signed in or not.
+        element: <AuthLayout />,
+        children: [{ path: '/confirm-email', element: page(() => import('@/features/auth/pages/ConfirmEmailPage')) }],
+      },
+      {
         element: <RequireAuth />,
         children: [
           {

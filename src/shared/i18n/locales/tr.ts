@@ -81,7 +81,7 @@ export const tr = {
     invalidCredentials: 'Kullanıcı adı ya da parola hatalı.',
     lockedOut: 'Çok sayıda hatalı deneme yapıldı. Hesap bir süreliğine kilitlendi, biraz sonra tekrar dene.',
     sessionExpired: 'Oturumun sona erdi. Devam etmek için tekrar giriş yap.',
-    registered: 'Hesabın oluşturuldu.',
+    registered: 'Hesabın oluşturuldu. E-posta adresine bir doğrulama bağlantısı gönderdik.',
     welcome: 'Hoş geldin, {{name}}',
     forgotPassword: 'Parolamı unuttum',
     forgotTitle: 'Parolanı mı unuttun?',
@@ -102,6 +102,23 @@ export const tr = {
     resetPassword: 'Parolayı yenile',
     resettingPassword: 'Yenileniyor…',
     passwordResetDone: 'Parolan yenilendi. Yeni parolanla giriş yapabilirsin.',
+    confirmEmailTitle: 'E-postanı doğrula',
+    confirmingEmail: 'E-postan doğrulanıyor…',
+    emailConfirmedTitle: 'E-postan doğrulandı',
+    emailConfirmedText: 'Devam etmek için giriş yap.',
+    emailConfirmedSignedInText: 'Artık seni davet eden şirketlere katılabilirsin.',
+    continue: 'Devam et',
+    confirmLinkInvalidTitle: 'Bu bağlantı geçerli değil',
+    confirmLinkInvalidText:
+      'Doğrulama bağlantısının süresi dolmuş ya da bağlantı eksik. Yenisini almak için kullanıcı adını veya e-postanı gir.',
+    confirmedAlready: 'Zaten doğruladın mı?',
+    confirmBannerTitle: 'E-posta adresini doğrula',
+    confirmBannerText:
+      'Bir şirkete katılabilmen için {{email}} adresini doğrulamamız gerekiyor. Sana gönderdiğimiz bağlantıyı aç ya da yenisini iste.',
+    sendConfirmation: 'Doğrulama bağlantısı gönder',
+    resendConfirmationIn: '{{count}} sn sonra tekrar gönder',
+    confirmationSent:
+      'Adresin hâlâ doğrulanmayı bekliyorsa bağlantı yolda. Bağlantı 24 saat geçerlidir; istenmeyen klasörünü de kontrol et.',
   },
   validation: {
     required: 'Bu alan zorunlu.',
