@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Check, Copy, Link2, MailPlus, ShieldCheck, Undo2 } from 'lucide-react';
+import { Check, Copy, Link2, MailPlus, ShieldCheck, Undo2, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -130,7 +130,11 @@ export default function MembersPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t('company.members.title')} description={t('company.members.subtitle')} />
+      <PageHeader
+        icon={<Users />}
+        title={t('company.members.title')}
+        description={t('company.members.subtitle')}
+      />
 
       {membership && (
         <Card>

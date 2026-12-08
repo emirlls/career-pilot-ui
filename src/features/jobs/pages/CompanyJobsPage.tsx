@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react';
+import { BriefcaseBusiness, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
@@ -35,6 +35,7 @@ export default function CompanyJobsPage() {
   return (
     <div>
       <PageHeader
+        icon={<BriefcaseBusiness />}
         title={t('jobs.company.title')}
         description={t('jobs.company.subtitle')}
         actions={addButton}

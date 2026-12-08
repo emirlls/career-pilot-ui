@@ -59,6 +59,7 @@ export default function AssistantPage() {
   return (
     <div className="flex min-h-[calc(100dvh-8rem)] flex-col">
       <PageHeader
+        icon={<MessagesSquare />}
         title={t('assistant.title')}
         description={t('assistant.subtitle')}
         actions={
@@ -84,7 +85,7 @@ export default function AssistantPage() {
                   key={suggestion}
                   type="button"
                   onClick={() => send(suggestion)}
-                  className="rounded-xl border border-border bg-surface px-4 py-3 text-left text-sm transition hover:border-primary hover:bg-primary-soft"
+                  className="rounded-xl border border-border bg-surface px-4 py-3 text-left text-sm shadow-card transition hover:-translate-y-0.5 hover:border-primary hover:bg-primary-soft"
                 >
                   {suggestion}
                 </button>
@@ -93,7 +94,7 @@ export default function AssistantPage() {
           </div>
         ) : (
           exchanges.map((exchange) => (
-            <div key={exchange.id} className="space-y-4">
+            <div key={exchange.id} className="animate-rise space-y-4">
               <div className="flex justify-end gap-3">
                 <p className="max-w-[80%] rounded-2xl rounded-tr-md bg-primary px-4 py-2.5 whitespace-pre-wrap text-primary-foreground">
                   {exchange.question}
@@ -118,7 +119,7 @@ export default function AssistantPage() {
 
       <form
         onSubmit={onSubmit}
-        className="sticky bottom-4 rounded-2xl border border-border bg-surface p-2 shadow-pop"
+        className="glass sticky bottom-24 rounded-[1.25rem] border border-border p-2 shadow-pop lg:bottom-4"
       >
         <div className="flex items-end gap-2">
           <Textarea

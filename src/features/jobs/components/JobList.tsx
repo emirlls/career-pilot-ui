@@ -1,18 +1,21 @@
 import { Briefcase } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 import { JobStatus } from '@/shared/domain/enums';
 import { formatRelative } from '@/shared/lib/datetime';
 import { enumName } from '@/shared/lib/enums';
 import { Badge } from '@/shared/ui/Badge';
-import { Card } from '@/shared/ui/Card';
+import { initials } from '@/shared/lib/color';
+import { ListCard, ListRowLink, RowTile } from '@/shared/ui/ListCard';
 import { Pagination } from '@/shared/ui/Pagination';
 import { EmptyState, ErrorState, Skeleton } from '@/shared/ui/States';
 import { DEFAULT_PAGE_SIZE, type PagedResult } from '@/shared/api/types';
 import { jobStatusTone } from '../model/jobStatus';
 import type { Job } from '../types';
 import { JobMeta } from './JobMeta';
+
+/** Skills shown on a row before the rest collapse into a count. */
+const SKILL_PREVIEW = 6;
 
 export function JobList({
   query,
@@ -52,15 +55,18 @@ export function JobList({
 
   return (
     <div>
-      <Card>
-        <ul className="divide-y divide-border">
-          {query.data.items.map((job) => (
-            <li key={job.id}>
-              <Link to={linkTo(job)} className="group block px-5 py-4 transition hover:bg-surface-2/60">
-                <div className="flex flex-wrap items-start justify-between gap-2">
+      <ListCard>
+        {query.data.items.map((job) => (
+          <ListRowLink key={job.id} to={linkTo(job)} className="items-start">
+            <div className="flex items-start gap-4">
+              <RowTile>{initials(job.companyName)}</RowTile>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                   <div className="min-w-0">
-                    <p className="font-display text-lg font-semibold group-hover:text-primary">{job.title}</p>
-                    <p className="text-sm">{job.companyName}</p>
+                    <p className="font-display text-lg leading-snug font-semibold group-hover:text-primary">
+                      {job.title}
+                    </p>
+                    <p className="text-sm text-muted">{job.companyName}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     {showStatus && (
@@ -75,15 +81,24 @@ export function JobList({
                   <JobMeta job={job} />
                 </div>
                 {job.requiredSkills.length > 0 && (
-                  <p className="mt-2 truncate text-sm text-muted">
-                    {job.requiredSkills.slice(0, 8).join(', ')}
-                  </p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {job.requiredSkills.slice(0, SKILL_PREVIEW).map((skill) => (
+                      <span key={skill} className="rounded-md bg-surface-2 px-2 py-0.5 text-xs text-muted">
+                        {skill}
+                      </span>
+                    ))}
+                    {job.requiredSkills.length > SKILL_PREVIEW && (
+                      <span className="px-1 py-0.5 text-xs text-subtle">
+                        +{job.requiredSkills.length - SKILL_PREVIEW}
+                      </span>
+                    )}
+                  </div>
                 )}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Card>
+              </div>
+            </div>
+          </ListRowLink>
+        ))}
+      </ListCard>
       <Pagination
         page={page}
         pageSize={DEFAULT_PAGE_SIZE}

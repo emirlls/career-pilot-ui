@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react';
+import { Briefcase, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
@@ -33,7 +33,12 @@ export default function JobsPage() {
 
   return (
     <div>
-      <PageHeader title={t('jobs.title')} description={t('jobs.subtitle')} actions={addButton} />
+      <PageHeader
+        icon={<Briefcase />}
+        title={t('jobs.title')}
+        description={t('jobs.subtitle')}
+        actions={addButton}
+      />
       <JobList
         query={jobs}
         page={page}

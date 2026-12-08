@@ -12,12 +12,13 @@ import { formatDate } from '@/shared/lib/datetime';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
-import { Card } from '@/shared/ui/Card';
+import { ListCard } from '@/shared/ui/ListCard';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { Pagination } from '@/shared/ui/Pagination';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { CandidateResumesDialog } from '../components/CandidateResumesDialog';
-import { SearchField } from '../components/SearchField';
+import { SearchField } from '@/shared/ui/SearchField';
+import { Toolbar } from '@/shared/ui/Toolbar';
 import { useDeletePlatformCandidate, usePlatformCandidates } from '../queries';
 import type { PlatformCandidate } from '../types';
 
@@ -37,9 +38,13 @@ export default function PlatformCandidatesPage() {
 
   return (
     <div>
-      <PageHeader title={t('platform.candidates.title')} description={t('platform.candidates.subtitle')} />
+      <PageHeader
+        icon={<UsersRound />}
+        title={t('platform.candidates.title')}
+        description={t('platform.candidates.subtitle')}
+      />
 
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <Toolbar>
         <SearchField
           value={search}
           onChange={(value) => {
@@ -53,7 +58,7 @@ export default function PlatformCandidatesPage() {
             <X /> {companyName ?? t('platform.candidates.oneCompany')}
           </Button>
         )}
-      </div>
+      </Toolbar>
 
       {candidates.isPending ? (
         <Skeleton className="h-72" />
@@ -63,52 +68,50 @@ export default function PlatformCandidatesPage() {
         <EmptyState icon={<UsersRound />} title={t('platform.noResults')} />
       ) : (
         <>
-          <Card>
-            <ul className="divide-y divide-border">
-              {candidates.data.items.map((candidate) => (
-                <li key={candidate.id} className="flex flex-wrap items-center gap-4 px-5 py-4">
-                  <Avatar name={candidate.fullName} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">{candidate.fullName}</p>
-                    <p className="truncate text-sm text-muted">
-                      {[candidate.headline, candidate.email].filter(Boolean).join(', ') || '—'}
-                    </p>
-                    <p className="mt-0.5 text-xs text-subtle">
-                      {candidate.tenantName ?? t('platform.deletedCompany')},{' '}
-                      {formatDate(candidate.creationTime)}
-                    </p>
-                  </div>
-                  {candidate.status === CandidateStatus.Archived && (
-                    <Badge tone="outline">{t('enums.CandidateStatus.Archived')}</Badge>
-                  )}
-                  <div className="flex gap-1">
-                    <Button variant="ghost" size="sm" onClick={() => setViewing(candidate)}>
-                      <FileText /> {t('platform.candidates.resumes')}
+          <ListCard>
+            {candidates.data.items.map((candidate) => (
+              <li key={candidate.id} className="flex flex-wrap items-center gap-4 px-5 py-4">
+                <Avatar name={candidate.fullName} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-medium">{candidate.fullName}</p>
+                  <p className="truncate text-sm text-muted">
+                    {[candidate.headline, candidate.email].filter(Boolean).join(', ') || '—'}
+                  </p>
+                  <p className="mt-0.5 text-xs text-subtle">
+                    {candidate.tenantName ?? t('platform.deletedCompany')},{' '}
+                    {formatDate(candidate.creationTime)}
+                  </p>
+                </div>
+                {candidate.status === CandidateStatus.Archived && (
+                  <Badge tone="outline">{t('enums.CandidateStatus.Archived')}</Badge>
+                )}
+                <div className="flex gap-1">
+                  <Button variant="ghost" size="sm" onClick={() => setViewing(candidate)}>
+                    <FileText /> {t('platform.candidates.resumes')}
+                  </Button>
+                  <Can permission={PlatformPermissions.Delete}>
+                    <Button
+                      variant="danger-ghost"
+                      size="sm"
+                      aria-label={t('common.delete')}
+                      loading={remove.isPending && remove.variables === candidate.id}
+                      onClick={async () => {
+                        const ok = await confirm({
+                          title: t('platform.candidates.deleteTitle'),
+                          description: t('platform.candidates.deleteText', { name: candidate.fullName }),
+                          confirmLabel: t('common.delete'),
+                          tone: 'danger',
+                        });
+                        if (ok) remove.mutate(candidate.id);
+                      }}
+                    >
+                      <Trash2 />
                     </Button>
-                    <Can permission={PlatformPermissions.Delete}>
-                      <Button
-                        variant="danger-ghost"
-                        size="sm"
-                        aria-label={t('common.delete')}
-                        loading={remove.isPending && remove.variables === candidate.id}
-                        onClick={async () => {
-                          const ok = await confirm({
-                            title: t('platform.candidates.deleteTitle'),
-                            description: t('platform.candidates.deleteText', { name: candidate.fullName }),
-                            confirmLabel: t('common.delete'),
-                            tone: 'danger',
-                          });
-                          if (ok) remove.mutate(candidate.id);
-                        }}
-                      >
-                        <Trash2 />
-                      </Button>
-                    </Can>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Card>
+                  </Can>
+                </div>
+              </li>
+            ))}
+          </ListCard>
           <Pagination
             page={page}
             pageSize={DEFAULT_PAGE_SIZE}

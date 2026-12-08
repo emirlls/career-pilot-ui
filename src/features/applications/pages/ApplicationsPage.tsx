@@ -25,7 +25,7 @@ import { Switch } from '@/shared/ui/Switch';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { ApplicationFormDialog } from '../components/ApplicationFormDialog';
 import { StageChangeDialog } from '../components/StageChangeDialog';
-import { groupByStage, isClosedStage } from '../model/board';
+import { groupByStage, isClosedStage, stageMarker } from '../model/board';
 import { useApplications, useDeleteApplication } from '../queries';
 import type { JobApplication } from '../types';
 
@@ -45,7 +45,7 @@ function ApplicationCard({
     !!application.followUpAt && isPast(application.followUpAt) && !isClosedStage(application.stage);
 
   return (
-    <li className="rounded-xl border border-border bg-surface p-3.5 shadow-card">
+    <li className="rounded-xl border border-border bg-surface p-3.5 shadow-card transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-pop">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="font-medium break-words">{application.position}</p>
@@ -137,6 +137,7 @@ export default function ApplicationsPage() {
   return (
     <div>
       <PageHeader
+        icon={<KanbanSquare />}
         title={t('applications.title')}
         description={t('applications.subtitle')}
         actions={addButton}
@@ -166,13 +167,19 @@ export default function ApplicationsPage() {
               <section
                 key={column.stage}
                 className={cn(
-                  'flex w-72 shrink-0 snap-start flex-col rounded-2xl bg-surface-2/70 p-3',
+                  'flex w-[min(18rem,82vw)] shrink-0 snap-start flex-col rounded-[1.25rem] border border-border/60 bg-surface-2/70 p-3',
                   isClosedStage(column.stage) && 'opacity-80',
                 )}
               >
-                <h2 className="mb-3 flex items-center justify-between px-1 text-sm font-semibold">
-                  {t(`enums.ApplicationStage.${enumName(ApplicationStage, column.stage)}`)}
-                  <span className="rounded-md bg-surface px-1.5 text-xs text-muted tabular">
+                <h2 className="mb-3 flex items-center justify-between gap-2 px-1 text-sm font-semibold">
+                  <span className="flex items-center gap-2">
+                    <span
+                      className={cn('size-2 rounded-full', stageMarker[column.stage])}
+                      aria-hidden="true"
+                    />
+                    {t(`enums.ApplicationStage.${enumName(ApplicationStage, column.stage)}`)}
+                  </span>
+                  <span className="rounded-full bg-surface px-2 py-0.5 text-xs text-muted tabular shadow-card">
                     {column.items.length}
                   </span>
                 </h2>

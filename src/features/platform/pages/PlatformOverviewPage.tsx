@@ -1,9 +1,17 @@
-import { Briefcase, Building2, FileText, KanbanSquare, UserCheck, Users, UsersRound } from 'lucide-react';
+import {
+  Briefcase,
+  Building2,
+  FileText,
+  Gauge,
+  KanbanSquare,
+  UserCheck,
+  Users,
+  UsersRound,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 import { paths } from '@/shared/config/paths';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
-import { Card } from '@/shared/ui/Card';
+import { CardLink } from '@/shared/ui/CardLink';
 import { StatTile } from '@/shared/ui/StatTile';
 import { ErrorState, PageHeader, SectionTitle, Skeleton } from '@/shared/ui/States';
 import { usePlatformOverview } from '../queries';
@@ -44,7 +52,11 @@ export default function PlatformOverviewPage() {
 
   return (
     <div>
-      <PageHeader title={t('platform.overview.title')} description={t('platform.overview.subtitle')} />
+      <PageHeader
+        icon={<Gauge />}
+        title={t('platform.overview.title')}
+        description={t('platform.overview.subtitle')}
+      />
 
       {overview.isPending ? (
         <Skeleton className="h-64" />
@@ -104,17 +116,15 @@ export default function PlatformOverviewPage() {
         <SectionTitle>{t('platform.overview.manage')}</SectionTitle>
         <div className="grid gap-3 sm:grid-cols-2">
           {sections.map((section) => (
-            <Link key={section.to} to={section.to} className="group">
-              <Card className="flex h-full items-start gap-3 p-5 transition group-hover:border-primary/40">
-                <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary [&_svg]:size-5">
-                  {section.icon}
-                </div>
-                <div>
-                  <p className="font-semibold group-hover:text-primary">{section.title}</p>
-                  <p className="mt-0.5 text-sm text-muted">{section.text}</p>
-                </div>
-              </Card>
-            </Link>
+            <CardLink key={section.to} to={section.to} className="flex h-full items-start gap-3 p-5">
+              <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary [&_svg]:size-5">
+                {section.icon}
+              </div>
+              <div>
+                <p className="font-semibold group-hover:text-primary">{section.title}</p>
+                <p className="mt-0.5 text-sm text-muted">{section.text}</p>
+              </div>
+            </CardLink>
           ))}
         </div>
       </div>

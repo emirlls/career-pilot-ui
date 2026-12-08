@@ -1,4 +1,4 @@
-import { FileText } from 'lucide-react';
+import { FileText, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { paths } from '@/shared/config/paths';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
@@ -16,6 +16,7 @@ export default function ProfilePage() {
   return (
     <div>
       <PageHeader
+        icon={<UserRound />}
         title={t('profile.title')}
         description={t('profile.subtitle')}
         actions={

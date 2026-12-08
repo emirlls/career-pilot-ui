@@ -1,7 +1,6 @@
 import { Building2, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 import { Can } from '@/features/auth/components/Can';
 import { DEFAULT_PAGE_SIZE } from '@/shared/api/types';
 import { paths } from '@/shared/config/paths';
@@ -11,11 +10,12 @@ import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { formatDate } from '@/shared/lib/datetime';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
-import { Card } from '@/shared/ui/Card';
+import { ListCard, ListRowLink } from '@/shared/ui/ListCard';
 import { Pagination } from '@/shared/ui/Pagination';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { CreateCompanyDialog } from '../components/CreateCompanyDialog';
-import { SearchField } from '../components/SearchField';
+import { SearchField } from '@/shared/ui/SearchField';
+import { Toolbar } from '@/shared/ui/Toolbar';
 import { usePlatformCompanies } from '../queries';
 
 export default function PlatformCompaniesPage() {
@@ -38,12 +38,13 @@ export default function PlatformCompaniesPage() {
   return (
     <div>
       <PageHeader
+        icon={<Building2 />}
         title={t('platform.companies.title')}
         description={t('platform.companies.subtitle')}
         actions={createButton}
       />
 
-      <div className="mb-4">
+      <Toolbar>
         <SearchField
           value={search}
           onChange={(value) => {
@@ -52,7 +53,7 @@ export default function PlatformCompaniesPage() {
           }}
           placeholder={t('platform.companies.search')}
         />
-      </div>
+      </Toolbar>
 
       {companies.isPending ? (
         <Skeleton className="h-72" />
@@ -66,40 +67,35 @@ export default function PlatformCompaniesPage() {
         />
       ) : (
         <>
-          <Card>
-            <ul className="divide-y divide-border">
-              {companies.data.items.map((company) => (
-                <li key={company.id}>
-                  <Link
-                    to={paths.adminCompany(company.id)}
-                    className="group flex items-center gap-4 px-5 py-4 transition hover:bg-surface-2/60"
-                  >
-                    <Avatar name={company.name} />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium group-hover:text-primary">{company.name}</p>
-                      <p className="text-sm text-muted">
-                        {t('platform.companies.since', { date: formatDate(company.creationTime) })}
-                      </p>
+          <ListCard>
+            {companies.data.items.map((company) => (
+              <ListRowLink key={company.id} to={paths.adminCompany(company.id)}>
+                <div className="flex items-center gap-4">
+                  <Avatar name={company.name} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium group-hover:text-primary">{company.name}</p>
+                    <p className="text-sm text-muted">
+                      {t('platform.companies.since', { date: formatDate(company.creationTime) })}
+                    </p>
+                  </div>
+                  <dl className="hidden gap-6 text-right text-sm sm:flex">
+                    <div>
+                      <dt className="text-xs text-subtle">{t('platform.companies.members')}</dt>
+                      <dd className="tabular font-medium">{company.activeMembers}</dd>
                     </div>
-                    <dl className="hidden gap-6 text-right text-sm sm:flex">
-                      <div>
-                        <dt className="text-xs text-subtle">{t('platform.companies.members')}</dt>
-                        <dd className="tabular font-medium">{company.activeMembers}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-xs text-subtle">{t('platform.companies.jobs')}</dt>
-                        <dd className="tabular font-medium">{company.jobs}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-xs text-subtle">{t('platform.companies.candidates')}</dt>
-                        <dd className="tabular font-medium">{company.candidates}</dd>
-                      </div>
-                    </dl>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Card>
+                    <div>
+                      <dt className="text-xs text-subtle">{t('platform.companies.jobs')}</dt>
+                      <dd className="tabular font-medium">{company.jobs}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-subtle">{t('platform.companies.candidates')}</dt>
+                      <dd className="tabular font-medium">{company.candidates}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </ListRowLink>
+            ))}
+          </ListCard>
           <Pagination
             page={page}
             pageSize={DEFAULT_PAGE_SIZE}

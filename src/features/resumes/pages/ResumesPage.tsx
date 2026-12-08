@@ -9,7 +9,7 @@ import { formatDate } from '@/shared/lib/datetime';
 import { formatFileSize } from '@/shared/lib/format';
 import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
-import { Card } from '@/shared/ui/Card';
+import { ListCard, ListRow, RowTile } from '@/shared/ui/ListCard';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/shared/ui/Menu';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
@@ -31,10 +31,10 @@ function ResumeRow({ resume }: { resume: ResumeDocument }) {
   const download = useDownloadResume();
 
   return (
-    <li className="flex items-center gap-4 px-5 py-4">
-      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-primary">
-        <FileText className="size-5" />
-      </span>
+    <ListRow>
+      <RowTile className={resume.isDefault ? 'bg-accent-soft text-warning' : undefined}>
+        <FileText />
+      </RowTile>
       <Link to={paths.resume(resume.id)} className="group min-w-0 flex-1">
         <span className="flex items-center gap-2">
           <span className="truncate font-medium group-hover:text-primary">{resume.fileName}</span>
@@ -88,7 +88,7 @@ function ResumeRow({ resume }: { resume: ResumeDocument }) {
           </Can>
         </MenuContent>
       </Menu>
-    </li>
+    </ListRow>
   );
 }
 
@@ -100,7 +100,7 @@ export default function ResumesPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t('resumes.title')} description={t('resumes.subtitle')} />
+      <PageHeader icon={<FileText />} title={t('resumes.title')} description={t('resumes.subtitle')} />
       <Can permission={ResumeDocumentPermissions.Upload}>
         <ResumeDropZone onFile={(file) => upload.mutate(file)} uploading={upload.isPending} />
       </Can>
@@ -115,13 +115,11 @@ export default function ResumesPage() {
           description={t('resumes.emptyText')}
         />
       ) : (
-        <Card>
-          <ul className="divide-y divide-border">
-            {resumes.data.items.map((resume) => (
-              <ResumeRow key={resume.id} resume={resume} />
-            ))}
-          </ul>
-        </Card>
+        <ListCard>
+          {resumes.data.items.map((resume) => (
+            <ResumeRow key={resume.id} resume={resume} />
+          ))}
+        </ListCard>
       )}
     </div>
   );

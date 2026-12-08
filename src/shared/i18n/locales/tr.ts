@@ -87,9 +87,11 @@ export const tr = {
       title: 'Dört durakta hazır ol',
       text: 'Her adım bir öncekinin çıktısını kullanır; aynı bilgiyi iki kez girmezsin.',
       step1: 'Özgeçmişini yükle',
-      step1Text: 'PDF ya da Word dosyanı bırak. Beceri, deneyim ve eğitim bilgilerin yapılandırılır; profilini buradan doldurursun.',
+      step1Text:
+        'PDF ya da Word dosyanı bırak. Beceri, deneyim ve eğitim bilgilerin yapılandırılır; profilini buradan doldurursun.',
       step2: 'İlanı ekle',
-      step2Text: 'İlgilendiğin ilanın metnini yapıştır. Aranan beceriler ve deneyim süresi ilandan ayrıştırılır.',
+      step2Text:
+        'İlgilendiğin ilanın metnini yapıştır. Aranan beceriler ve deneyim süresi ilandan ayrıştırılır.',
       step3: 'Gerekçeli eşleşmeyi gör',
       step3Text: 'Uyum puanını, dayandığı özgeçmiş satırlarını ve eksik kalan noktaları yan yana görürsün.',
       step4: 'Mülakata prova yap',
@@ -119,7 +121,8 @@ export const tr = {
     privacy: {
       title: 'Verin sende kalır',
       local: 'Yerel yapay zekâ',
-      localText: 'Modeller kendi sunucumuzda çalışır. Özgeçmişin üçüncü taraf bir yapay zekâ servisine gönderilmez.',
+      localText:
+        'Modeller kendi sunucumuzda çalışır. Özgeçmişin üçüncü taraf bir yapay zekâ servisine gönderilmez.',
       consent: 'Açık rıza',
       consentText: 'Hangi veriyi hangi amaçla işlediğimizi görür, onaylarını hesabından yönetirsin.',
       erase: 'Silme hakkı',
@@ -1070,7 +1073,8 @@ export const tr = {
       ownerEmail: 'Sahibin e-postası',
       ownerEmailHint: 'Bu adresle doğrulanmış bir hesap daveti kabul edip şirketin sahibi olur.',
       created: 'Şirket oluşturuldu.',
-      createdText: '{{name}} oluşturuldu. Aşağıdaki bağlantıyı {{email}} adresine ilet; bağlantı yalnızca şimdi gösterilir.',
+      createdText:
+        '{{name}} oluşturuldu. Aşağıdaki bağlantıyı {{email}} adresine ilet; bağlantı yalnızca şimdi gösterilir.',
       since: '{{date}} tarihinden beri',
       summary: '{{date}} tarihinde açıldı. {{members}} aktif üye, {{jobs}} ilan, {{candidates}} aday.',
       members: 'Üyeler',
@@ -1143,7 +1147,8 @@ export const tr = {
       noResumes: 'Bu adayın özgeçmişi yok.',
       version: 'Sürüm {{version}}',
       deleteTitle: 'Aday kalıcı olarak silinsin mi?',
-      deleteText: '{{name}}, özgeçmiş dosyaları, notları, değerlendirmeleri ve süreç kayıtlarıyla birlikte silinir.',
+      deleteText:
+        '{{name}}, özgeçmiş dosyaları, notları, değerlendirmeleri ve süreç kayıtlarıyla birlikte silinir.',
       deleted: 'Aday silindi.',
     },
   },

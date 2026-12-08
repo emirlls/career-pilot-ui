@@ -1,4 +1,4 @@
-import { ArrowLeft, Trash2, TriangleAlert } from 'lucide-react';
+import { Trash2, TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { usePermissions } from '@/features/auth/queries';
@@ -8,7 +8,7 @@ import { InterviewPracticePermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { formatDateTime } from '@/shared/lib/datetime';
 import { enumName } from '@/shared/lib/enums';
-import { Button, ButtonLink } from '@/shared/ui/Button';
+import { Button } from '@/shared/ui/Button';
 import { Card, CardContent } from '@/shared/ui/Card';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { Spinner } from '@/shared/ui/Spinner';
@@ -32,10 +32,9 @@ export default function InterviewPage() {
 
   return (
     <div className="space-y-6">
-      <ButtonLink to={paths.interviews} variant="ghost" size="sm" className="-ml-2">
-        <ArrowLeft /> {t('nav.interviews')}
-      </ButtonLink>
       <PageHeader
+        hero
+        back={{ to: paths.interviews, label: t('nav.interviews') }}
         title={data.targetRole}
         description={`${t(`enums.InterviewLanguage.${enumName(InterviewLanguage, data.language)}`)}, ${formatDateTime(data.creationTime)}`}
         actions={

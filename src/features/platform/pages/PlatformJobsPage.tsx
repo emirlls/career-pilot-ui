@@ -1,4 +1,4 @@
-import { Briefcase } from 'lucide-react';
+import { Briefcase, BriefcaseBusiness } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DEFAULT_PAGE_SIZE } from '@/shared/api/types';
@@ -6,13 +6,14 @@ import { JobStatus } from '@/shared/domain/enums';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { enumName } from '@/shared/lib/enums';
-import { Card } from '@/shared/ui/Card';
+import { ListCard } from '@/shared/ui/ListCard';
 import { Select } from '@/shared/ui/Form';
 import { Pagination } from '@/shared/ui/Pagination';
 import { Segmented } from '@/shared/ui/Segmented';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { PlatformJobRow } from '../components/PlatformJobRow';
-import { SearchField } from '../components/SearchField';
+import { SearchField } from '@/shared/ui/SearchField';
+import { Toolbar } from '@/shared/ui/Toolbar';
 import { usePlatformJobs } from '../queries';
 
 type Scope = 'all' | 'company' | 'personal';
@@ -42,9 +43,13 @@ export default function PlatformJobsPage() {
 
   return (
     <div>
-      <PageHeader title={t('platform.jobs.title')} description={t('platform.jobs.subtitle')} />
+      <PageHeader
+        icon={<BriefcaseBusiness />}
+        title={t('platform.jobs.title')}
+        description={t('platform.jobs.subtitle')}
+      />
 
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <Toolbar>
         <SearchField value={search} onChange={resetPage(setSearch)} placeholder={t('platform.jobs.search')} />
         <Select
           className="sm:w-40"
@@ -71,7 +76,7 @@ export default function PlatformJobsPage() {
             { value: 'all', label: t('platform.jobs.all') },
           ]}
         />
-      </div>
+      </Toolbar>
 
       {jobs.isPending ? (
         <Skeleton className="h-72" />
@@ -81,13 +86,11 @@ export default function PlatformJobsPage() {
         <EmptyState icon={<Briefcase />} title={t('platform.noResults')} />
       ) : (
         <>
-          <Card>
-            <ul className="divide-y divide-border">
-              {jobs.data.items.map((job) => (
-                <PlatformJobRow key={job.id} job={job} />
-              ))}
-            </ul>
-          </Card>
+          <ListCard>
+            {jobs.data.items.map((job) => (
+              <PlatformJobRow key={job.id} job={job} />
+            ))}
+          </ListCard>
           <Pagination
             page={page}
             pageSize={DEFAULT_PAGE_SIZE}

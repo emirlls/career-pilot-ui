@@ -1,4 +1,4 @@
-import { ArrowLeft, Briefcase, Building2, Trash2, Users } from 'lucide-react';
+import { Briefcase, Building2, Trash2, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { Can } from '@/features/auth/components/Can';
@@ -34,11 +34,8 @@ export default function PlatformCompanyPage() {
   return (
     <div>
       <PageHeader
-        eyebrow={
-          <ButtonLink to={paths.adminCompanies} variant="link" className="text-muted">
-            <ArrowLeft /> {t('nav.platformCompanies')}
-          </ButtonLink>
-        }
+        hero
+        back={{ to: paths.adminCompanies, label: t('nav.platformCompanies') }}
         title={company.name}
         description={t('platform.companies.summary', {
           date: formatDate(company.creationTime),

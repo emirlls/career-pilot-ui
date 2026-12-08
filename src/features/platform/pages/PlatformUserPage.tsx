@@ -1,4 +1,4 @@
-import { ArrowLeft, Building2, Download, FileText, KanbanSquare, Lock, Trash2, Unlock } from 'lucide-react';
+import { Building2, Download, FileText, KanbanSquare, Lock, Trash2, Unlock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { Can } from '@/features/auth/components/Can';
@@ -44,11 +44,8 @@ export default function PlatformUserPage() {
   return (
     <div>
       <PageHeader
-        eyebrow={
-          <ButtonLink to={paths.adminUsers} variant="link" className="text-muted">
-            <ArrowLeft /> {t('nav.platformUsers')}
-          </ButtonLink>
-        }
+        hero
+        back={{ to: paths.adminUsers, label: t('nav.platformUsers') }}
         title={displayName(user)}
         description={t('platform.users.summary', {
           email: user.email ?? user.userName,
@@ -102,17 +99,17 @@ export default function PlatformUserPage() {
             </>
           )
         }
-      />
-
-      <div className="mb-4 flex flex-wrap gap-1.5">
-        <Badge tone={user.isActive ? 'success' : 'danger'}>
-          {user.isActive ? t('platform.users.active') : t('platform.users.blocked')}
-        </Badge>
-        <Badge tone={user.emailConfirmed ? 'primary' : 'warning'}>
-          {user.emailConfirmed ? t('platform.users.confirmed') : t('platform.users.unconfirmed')}
-        </Badge>
-        <Badge tone="outline">{t('platform.users.personalJobs', { count: personalJobs })}</Badge>
-      </div>
+      >
+        <div className="flex flex-wrap gap-1.5">
+          <Badge tone={user.isActive ? 'success' : 'danger'}>
+            {user.isActive ? t('platform.users.active') : t('platform.users.blocked')}
+          </Badge>
+          <Badge tone={user.emailConfirmed ? 'primary' : 'warning'}>
+            {user.emailConfirmed ? t('platform.users.confirmed') : t('platform.users.unconfirmed')}
+          </Badge>
+          <Badge tone="outline">{t('platform.users.personalJobs', { count: personalJobs })}</Badge>
+        </div>
+      </PageHeader>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>

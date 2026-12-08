@@ -44,7 +44,7 @@ function EntryCard({
   const label = name ?? t('talent.pipeline.loadingName');
 
   return (
-    <li className="rounded-xl border border-border bg-surface p-3 shadow-card">
+    <li className="rounded-xl border border-border bg-surface p-3 shadow-card transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-pop">
       <div className="flex items-start gap-2.5">
         <Avatar name={label} size="sm" />
         <div className="min-w-0 flex-1">
@@ -141,7 +141,7 @@ export function JobPipelineBoard({ jobId, jobTitle }: { jobId: string; jobTitle:
               <div
                 key={stage}
                 className={cn(
-                  'flex w-64 shrink-0 snap-start flex-col rounded-2xl bg-surface-2/60 p-2.5',
+                  'flex w-[min(16rem,80vw)] shrink-0 snap-start flex-col rounded-[1.25rem] border border-border/60 bg-surface-2/60 p-2.5',
                   stage === PipelineStage.Hired && 'bg-success-soft/50',
                 )}
               >
@@ -149,7 +149,9 @@ export function JobPipelineBoard({ jobId, jobTitle }: { jobId: string; jobTitle:
                   <span className="text-sm font-medium">
                     {t(`enums.PipelineStage.${enumName(PipelineStage, stage)}`)}
                   </span>
-                  <span className="text-xs text-subtle tabular">{items.length}</span>
+                  <span className="rounded-full bg-surface px-2 py-0.5 text-xs text-muted tabular shadow-card">
+                    {items.length}
+                  </span>
                 </div>
                 <ul className="space-y-2">
                   {items.map((entry) => (

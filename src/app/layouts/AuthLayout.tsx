@@ -11,10 +11,14 @@ export function AuthLayout() {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1.15fr_1fr]">
       <section className="relative hidden overflow-hidden border-r border-border bg-surface lg:flex lg:flex-col lg:justify-between lg:gap-8 lg:p-12">
-        <div className="chart-grid absolute inset-0 [mask-image:radial-gradient(80%_70%_at_40%_50%,black,transparent)]" />
+        <div className="landing-horizon absolute inset-0" aria-hidden="true" />
+        <div
+          className="chart-grid absolute inset-0 [mask-image:radial-gradient(80%_70%_at_40%_50%,black,transparent)]"
+          aria-hidden="true"
+        />
         <Brand className="relative" />
         <div className="relative max-w-xl">
-          <h1 className="font-display text-5xl leading-[1.02] font-semibold xl:text-6xl">
+          <h1 className="animate-rise font-display text-5xl leading-[1.02] font-semibold xl:text-6xl">
             {t('auth.heroTitle')}
           </h1>
           <p className="mt-5 max-w-md text-lg text-muted">{t('auth.heroText')}</p>
@@ -33,7 +37,8 @@ export function AuthLayout() {
         <p className="relative text-xs text-subtle">© {new Date().getFullYear()} CareerPilot</p>
       </section>
 
-      <section className="flex flex-col">
+      <section className="relative isolate flex flex-col">
+        <div className="landing-horizon absolute inset-x-0 top-0 -z-10 h-72 lg:hidden" aria-hidden="true" />
         <div className="flex items-center justify-between p-4 sm:p-6">
           <Brand className="lg:invisible" />
           <div className="flex items-center gap-1">

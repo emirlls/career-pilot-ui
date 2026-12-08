@@ -89,13 +89,16 @@ export const en: Translation = {
       title: 'Ready in four stops',
       text: 'Each step builds on the one before; you never enter the same information twice.',
       step1: 'Upload your resume',
-      step1Text: 'Drop your PDF or Word file. Your skills, experience and education are structured and fill in your profile.',
+      step1Text:
+        'Drop your PDF or Word file. Your skills, experience and education are structured and fill in your profile.',
       step2: 'Add the posting',
-      step2Text: 'Paste the text of a posting you like. The skills and years of experience it asks for are extracted.',
+      step2Text:
+        'Paste the text of a posting you like. The skills and years of experience it asks for are extracted.',
       step3: 'See a reasoned match',
       step3Text: 'See the fit score, the resume lines it rests on and what is missing, side by side.',
       step4: 'Rehearse the interview',
-      step4Text: 'Answer questions written for that posting; get strengths and improvements for every answer.',
+      step4Text:
+        'Answer questions written for that posting; get strengths and improvements for every answer.',
     },
     seekers: {
       title: 'For job seekers',

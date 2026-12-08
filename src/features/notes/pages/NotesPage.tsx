@@ -1,4 +1,4 @@
-import { NotebookPen, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { NotebookPen, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -12,7 +12,7 @@ import { formatRelative } from '@/shared/lib/datetime';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
-import { Input } from '@/shared/ui/Form';
+import { SearchField } from '@/shared/ui/SearchField';
 import { Pagination } from '@/shared/ui/Pagination';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { NoteDialog } from '../components/NoteDialog';
@@ -41,20 +41,21 @@ export default function NotesPage() {
 
   return (
     <div>
-      <PageHeader title={t('notes.title')} description={t('notes.subtitle')} actions={addButton} />
-      <div className="relative mb-5 max-w-md">
-        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-subtle" />
-        <Input
-          className="pl-9"
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            setPage(1);
-          }}
-          placeholder={t('notes.search')}
-          aria-label={t('notes.search')}
-        />
-      </div>
+      <PageHeader
+        icon={<NotebookPen />}
+        title={t('notes.title')}
+        description={t('notes.subtitle')}
+        actions={addButton}
+      />
+      <SearchField
+        className="mb-5 max-w-md"
+        value={search}
+        onChange={(value) => {
+          setSearch(value);
+          setPage(1);
+        }}
+        placeholder={t('notes.search')}
+      />
       {notes.isPending ? (
         <Skeleton className="h-64" />
       ) : notes.isError ? (
@@ -70,7 +71,10 @@ export default function NotesPage() {
         <>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {notes.data.items.map((note) => (
-              <Card key={note.id} className="flex flex-col p-5">
+              <Card
+                key={note.id}
+                className="flex flex-col p-5 transition-[border-color,box-shadow] duration-200 hover:border-border-strong hover:shadow-pop"
+              >
                 <div className="flex items-start justify-between gap-2">
                   <h2 className="font-display text-lg leading-snug font-semibold">{note.title}</h2>
                   <Can permission={CareerNotePermissions.Manage}>
