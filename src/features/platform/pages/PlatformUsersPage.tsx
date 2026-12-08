@@ -54,13 +54,14 @@ export default function PlatformUsersPage() {
           <ListCard>
             {users.data.items.map((user) => (
               <ListRowLink key={user.id} to={paths.adminUser(user.id)}>
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <Avatar name={displayName(user)} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium group-hover:text-primary">{displayName(user)}</p>
                     <p className="truncate text-sm text-muted">{user.email ?? user.userName}</p>
                   </div>
-                  <div className="flex flex-wrap justify-end gap-1.5">
+                  {/* On phones the badges drop under the name so it is never squeezed. */}
+                  <div className="flex flex-wrap gap-1.5 empty:hidden max-sm:basis-full max-sm:pl-14 sm:justify-end">
                     {!user.isActive && <Badge tone="danger">{t('platform.users.blocked')}</Badge>}
                     {!user.emailConfirmed && <Badge tone="warning">{t('platform.users.unconfirmed')}</Badge>}
                   </div>
