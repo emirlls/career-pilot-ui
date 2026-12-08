@@ -1,0 +1,95 @@
+import { Target, TriangleAlert } from 'lucide-react';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
+import { Can } from '@/features/auth/components/Can';
+import { isMatchRunning, useCreateMatch, useJobMatches } from '@/features/matches/queries';
+import { useResumes } from '@/features/resumes/queries';
+import { paths } from '@/shared/config/paths';
+import { JobMatchStatus } from '@/shared/domain/enums';
+import { JobMatchPermissions } from '@/shared/domain/permissions';
+import { formatRelative } from '@/shared/lib/datetime';
+import { enumName } from '@/shared/lib/enums';
+import { Button } from '@/shared/ui/Button';
+import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
+import { Field, Select } from '@/shared/ui/Form';
+import { ScoreDial } from '@/shared/ui/ScoreDial';
+import { Skeleton } from '@/shared/ui/States';
+
+/** Runs the resume–job match and lists earlier runs; matching needs a resume with an approved analysis. */
+export function JobMatchesCard({ jobId, matchable }: { jobId: string; matchable: boolean }) {
+  const { t } = useTranslation();
+  const matches = useJobMatches(jobId);
+  const resumes = useResumes();
+  const create = useCreateMatch();
+  const [chosenResumeId, setResumeId] = useState('');
+  const preferred = resumes.data?.items.find((r) => r.isDefault) ?? resumes.data?.items[0];
+  const resumeId = chosenResumeId || preferred?.id || '';
+
+  const running = matches.data?.items.some((m) => isMatchRunning(m.status));
+
+  return (
+    <Card>
+      <CardHeader icon={<Target />} title={t('matches.cardTitle')} description={t('matches.cardText')} />
+      <CardContent className="space-y-4">
+        <Can permission={JobMatchPermissions.Create}>
+          {!matchable ? (
+            <p className="flex items-start gap-2 text-sm text-warning">
+              <TriangleAlert className="mt-0.5 size-4 shrink-0" /> {t('matches.needsRequirements')}
+            </p>
+          ) : resumes.data?.items.length === 0 ? (
+            <p className="text-sm text-muted">{t('matches.needsResume')}</p>
+          ) : (
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
+              <Field className="flex-1" label={t('matches.resume')}>
+                <Select value={resumeId} onChange={(e) => setResumeId(e.target.value)}>
+                  {resumes.data?.items.map((resume) => (
+                    <option key={resume.id} value={resume.id}>
+                      {resume.fileName}
+                      {resume.isDefault ? ` (${t('resumes.default')})` : ''}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <Button
+                loading={create.isPending}
+                disabled={!resumeId || running}
+                onClick={() => create.mutate({ jobId, resumeDocumentId: resumeId })}
+              >
+                {t('matches.run')}
+              </Button>
+            </div>
+          )}
+        </Can>
+
+        {matches.isPending ? (
+          <Skeleton className="h-16" />
+        ) : !matches.data?.items.length ? (
+          <p className="text-sm text-muted">{t('matches.none')}</p>
+        ) : (
+          <ul className="-mx-2 space-y-1">
+            {matches.data.items.map((match) => (
+              <li key={match.id}>
+                <Link
+                  to={paths.match(match.id)}
+                  className="flex items-center gap-3 rounded-xl p-2 transition hover:bg-surface-2"
+                >
+                  <ScoreDial
+                    score={match.status === JobMatchStatus.Completed ? match.overallScore : null}
+                    size="sm"
+                  />
+                  <div className="min-w-0 text-sm">
+                    <p className="font-medium">
+                      {t(`enums.JobMatchStatus.${enumName(JobMatchStatus, match.status)}`)}
+                    </p>
+                    <p className="text-muted">{formatRelative(match.creationTime)}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
