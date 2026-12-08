@@ -77,6 +77,13 @@ export const CandidatePermissions = {
   ViewAudit: name('Candidates', 'ViewAudit'),
 } as const;
 
+/** Platform administration; granted on the host side only (the seeded admin). */
+export const PlatformPermissions = {
+  Default: name('Platform', 'Default'),
+  Manage: name('Platform', 'Manage'),
+  Delete: name('Platform', 'Delete'),
+} as const;
+
 type ValuesOf<T> = T[keyof T];
 
 export type PermissionName =
@@ -91,4 +98,5 @@ export type PermissionName =
   | ValuesOf<typeof CareerAssistantPermissions>
   | ValuesOf<typeof InterviewPracticePermissions>
   | ValuesOf<typeof MyAccountPermissions>
-  | ValuesOf<typeof CandidatePermissions>;
+  | ValuesOf<typeof CandidatePermissions>
+  | ValuesOf<typeof PlatformPermissions>;

@@ -11,6 +11,7 @@ import {
   JobMatchPermissions,
   JobPermissions,
   MyAccountPermissions,
+  PlatformPermissions,
   ResumeDocumentPermissions,
 } from '@/shared/domain/permissions';
 import { PageLoader } from '@/shared/ui/Spinner';
@@ -193,6 +194,20 @@ export const router = createBrowserRouter([
                       </RequireCompanyPermission>
                     ),
                   },
+                ],
+              },
+              // Platform administration: host side, whatever company is selected.
+              {
+                path: '/admin',
+                element: <RequirePermission permission={PlatformPermissions.Default} />,
+                children: [
+                  { index: true, element: page(() => import('@/features/platform/pages/PlatformOverviewPage')) },
+                  { path: 'companies', element: page(() => import('@/features/platform/pages/PlatformCompaniesPage')) },
+                  { path: 'companies/:id', element: page(() => import('@/features/platform/pages/PlatformCompanyPage')) },
+                  { path: 'users', element: page(() => import('@/features/platform/pages/PlatformUsersPage')) },
+                  { path: 'users/:id', element: page(() => import('@/features/platform/pages/PlatformUserPage')) },
+                  { path: 'jobs', element: page(() => import('@/features/platform/pages/PlatformJobsPage')) },
+                  { path: 'candidates', element: page(() => import('@/features/platform/pages/PlatformCandidatesPage')) },
                 ],
               },
               { path: '*', element: <NotFoundPage /> },

@@ -2,8 +2,10 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import {
   Briefcase,
   BriefcaseBusiness,
+  Building2,
   ChevronsUpDown,
   FileText,
+  Gauge,
   KanbanSquare,
   LayoutDashboard,
   LogOut,
@@ -41,6 +43,7 @@ import {
   InterviewPracticePermissions,
   JobApplicationPermissions,
   JobPermissions,
+  PlatformPermissions,
   ResumeDocumentPermissions,
 } from '@/shared/domain/permissions';
 import { cn } from '@/shared/lib/cn';
@@ -181,6 +184,13 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       visible: has(CareerNotePermissions.Default),
     },
   ];
+  const platform: NavEntry[] = [
+    { to: paths.admin, label: t('nav.platformOverview'), icon: <Gauge />, visible: true, end: true },
+    { to: paths.adminCompanies, label: t('nav.platformCompanies'), icon: <Building2 />, visible: true },
+    { to: paths.adminUsers, label: t('nav.platformUsers'), icon: <Users />, visible: true },
+    { to: paths.adminJobs, label: t('nav.platformJobs'), icon: <BriefcaseBusiness />, visible: true },
+    { to: paths.adminCandidates, label: t('nav.platformCandidates'), icon: <UsersRound />, visible: true },
+  ];
   const companyLinks: NavEntry[] = tenantId
     ? [
         {
@@ -225,6 +235,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <>
             <NavGroup items={personal} onNavigate={onNavigate} />
             <NavGroup title={t('nav.preparationGroup')} items={preparation} onNavigate={onNavigate} />
+            {has(PlatformPermissions.Default) && (
+              <NavGroup title={t('nav.platformGroup')} items={platform} onNavigate={onNavigate} />
+            )}
           </>
         )}
       </nav>

@@ -25,6 +25,13 @@ export const paths = {
   candidate: (id: string) => `/company/candidates/${id}`,
   talentSearch: '/company/search',
   companyMembers: '/company/members',
+  admin: '/admin',
+  adminCompanies: '/admin/companies',
+  adminCompany: (id: string) => `/admin/companies/${id}`,
+  adminUsers: '/admin/users',
+  adminUser: (id: string) => `/admin/users/${id}`,
+  adminJobs: '/admin/jobs',
+  adminCandidates: '/admin/candidates',
 } as const;
 
 /** Builds /login?returnUrl=… so the user comes back to where they were. */
