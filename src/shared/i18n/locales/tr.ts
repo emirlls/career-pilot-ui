@@ -44,6 +44,8 @@ export const tr = {
     companyMembers: 'Ekip ve davetler',
     account: 'Hesap',
     logout: 'Çıkış yap',
+    more: 'Daha fazla',
+    mobileTabs: 'Ana gezinme',
     openMenu: 'Menüyü aç',
     language: 'Dil',
     lightTheme: 'Açık temaya geç',
@@ -426,6 +428,8 @@ export const tr = {
   dashboard: {
     greeting: 'Merhaba {{name}}',
     subtitle: 'Şu an {{count}} aktif başvurun var.',
+    activeApplications: 'Aktif başvuru',
+    interviewAnswers: 'Yanıtlanan mülakat sorusu',
     routeTitle: 'Başvuru rotan',
     routeDescription: 'Başvurularının hangi aşamada toplandığı; en ileri aşama vurgulanır.',
     allApplications: 'Tüm başvurular ({{count}})',

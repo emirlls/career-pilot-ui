@@ -20,10 +20,14 @@ export const EmptyState = ({
 }) => (
   <div
     className={cn(
-      'flex flex-col items-center justify-center rounded-2xl border border-dashed border-border-strong bg-surface/50 px-6 py-12 text-center',
+      'relative isolate flex flex-col items-center justify-center overflow-hidden rounded-[1.25rem] border border-dashed border-border-strong bg-surface/50 px-6 py-14 text-center',
       className,
     )}
   >
+    <div
+      className="chart-grid absolute inset-0 -z-10 [mask-image:radial-gradient(50%_60%_at_50%_40%,black,transparent)]"
+      aria-hidden="true"
+    />
     {icon && (
       <div className="mb-4 grid size-14 place-items-center rounded-2xl bg-primary-soft text-primary [&_svg]:size-7">
         {icon}
@@ -65,7 +69,12 @@ export const ErrorState = ({
 };
 
 export const Skeleton = ({ className }: { className?: string }) => (
-  <div className={cn('animate-pulse rounded-xl bg-surface-3', className)} />
+  <div
+    className={cn(
+      'animate-shimmer rounded-xl bg-[linear-gradient(90deg,var(--surface-2)_25%,var(--surface-3)_50%,var(--surface-2)_75%)] bg-[length:200%_100%]',
+      className,
+    )}
+  />
 );
 
 export const PageHeader = ({
@@ -82,8 +91,8 @@ export const PageHeader = ({
   <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
     <div className="min-w-0">
       {eyebrow && <div className="mb-1 text-sm font-medium text-muted">{eyebrow}</div>}
-      <h1 className="font-display text-3xl font-semibold sm:text-[2.5rem] sm:leading-tight">{title}</h1>
-      {description && <p className="mt-1 text-sm text-muted">{description}</p>}
+      <h1 className="font-display text-[1.85rem] leading-tight font-semibold sm:text-[2.5rem]">{title}</h1>
+      {description && <p className="mt-1.5 max-w-2xl text-sm text-muted sm:text-[0.95rem]">{description}</p>}
     </div>
     {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
   </div>

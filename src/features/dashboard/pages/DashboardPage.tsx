@@ -1,4 +1,4 @@
-import { BellRing, Briefcase, FileText, Mic, NotebookPen, Sparkles } from 'lucide-react';
+import { BellRing, Briefcase, FileText, KanbanSquare, Mic, NotebookPen, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useCurrentUserName } from '@/features/auth/queries';
@@ -13,7 +13,7 @@ import { ButtonLink } from '@/shared/ui/Button';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { ScoreDial } from '@/shared/ui/ScoreDial';
 import { StatTile } from '@/shared/ui/StatTile';
-import { ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
+import { ErrorState, Skeleton } from '@/shared/ui/States';
 import { ApplicationRoute } from '../components/ApplicationRoute';
 import { OnboardingChecklist } from '../components/OnboardingChecklist';
 import { useDashboard } from '../queries';
@@ -27,7 +27,12 @@ export default function DashboardPage() {
   if (dashboard.isPending) {
     return (
       <div className="space-y-6">
-        <Skeleton className="h-16 w-2/3" />
+        <Skeleton className="h-36" />
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {Array.from({ length: 4 }, (_, i) => (
+            <Skeleton key={i} className="h-28" />
+          ))}
+        </div>
         <Skeleton className="h-44" />
         <div className="grid gap-6 lg:grid-cols-3">
           <Skeleton className="h-64 lg:col-span-2" />
@@ -44,17 +49,54 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title={t('dashboard.greeting', { name })}
-        description={t('dashboard.subtitle', { count: data.applications.active })}
-        actions={
-          data.pendingAiTaskCount > 0 && (
-            <Badge tone="primary" className="py-1">
-              <Sparkles /> {t('dashboard.pendingAi', { count: data.pendingAiTaskCount })}
-            </Badge>
-          )
-        }
-      />
+      <section className="relative isolate overflow-hidden rounded-[1.5rem] border border-border bg-surface px-6 py-7 shadow-card sm:px-8 sm:py-9">
+        <div className="landing-horizon absolute inset-0 -z-10" aria-hidden="true" />
+        <div
+          className="chart-grid absolute inset-0 -z-10 [mask-image:radial-gradient(70%_90%_at_85%_10%,black,transparent)]"
+          aria-hidden="true"
+        />
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="min-w-0">
+            <h1 className="font-display text-[1.85rem] leading-tight font-semibold sm:text-[2.5rem]">
+              {t('dashboard.greeting', { name })}
+            </h1>
+            <p className="mt-1.5 text-muted">
+              {t('dashboard.subtitle', { count: data.applications.active })}
+            </p>
+            {data.pendingAiTaskCount > 0 && (
+              <Badge tone="primary" className="mt-4 rounded-xl py-1 whitespace-normal">
+                <Sparkles className="animate-pulse" />{' '}
+                {t('dashboard.pendingAi', { count: data.pendingAiTaskCount })}
+              </Badge>
+            )}
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <ButtonLink to={paths.jobs}>
+              <Briefcase /> {t('dashboard.goToJobs')}
+            </ButtonLink>
+            <ButtonLink to={paths.resumes} variant="secondary">
+              <FileText /> {t('dashboard.uploadResume')}
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <StatTile
+          label={t('dashboard.activeApplications')}
+          value={data.applications.active}
+          hint={t('dashboard.allApplications', { count: data.applications.total })}
+          icon={<KanbanSquare />}
+        />
+        <StatTile label={t('nav.jobs')} value={data.personalJobCount} icon={<Briefcase />} />
+        <StatTile label={t('nav.notes')} value={data.careerNoteCount} icon={<NotebookPen />} />
+        <StatTile
+          label={t('dashboard.interviewAnswers')}
+          value={`${data.interviews.answeredQuestionCount}/${data.interviews.questionCount}`}
+          hint={t('dashboard.interviewHint', { count: data.interviews.practiceCount })}
+          icon={<Mic />}
+        />
+      </div>
 
       {!data.onboarding.isCompleted && <OnboardingChecklist onboarding={data.onboarding} />}
 
@@ -197,18 +239,6 @@ export default function DashboardPage() {
               )}
             </CardContent>
           </Card>
-
-          <div className="grid grid-cols-2 gap-3">
-            <StatTile label={t('nav.jobs')} value={data.personalJobCount} icon={<Briefcase />} />
-            <StatTile label={t('nav.notes')} value={data.careerNoteCount} icon={<NotebookPen />} />
-            <StatTile
-              className="col-span-2"
-              label={t('nav.interviews')}
-              value={`${data.interviews.answeredQuestionCount}/${data.interviews.questionCount}`}
-              hint={t('dashboard.interviewHint', { count: data.interviews.practiceCount })}
-              icon={<Mic />}
-            />
-          </div>
         </div>
       </div>
     </div>

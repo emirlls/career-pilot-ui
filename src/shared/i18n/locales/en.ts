@@ -46,6 +46,8 @@ export const en: Translation = {
     companyMembers: 'Team and invitations',
     account: 'Account',
     logout: 'Sign out',
+    more: 'More',
+    mobileTabs: 'Main navigation',
     openMenu: 'Open menu',
     language: 'Language',
     lightTheme: 'Switch to light theme',
@@ -427,6 +429,8 @@ export const en: Translation = {
   dashboard: {
     greeting: 'Hello {{name}}',
     subtitle: 'You have {{count}} active applications.',
+    activeApplications: 'Active applications',
+    interviewAnswers: 'Interview questions answered',
     routeTitle: 'Your application route',
     routeDescription: 'Where your applications gather; the furthest stage is highlighted.',
     allApplications: 'All applications ({{count}})',
