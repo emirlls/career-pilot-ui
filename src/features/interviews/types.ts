@@ -36,8 +36,8 @@ export interface InterviewPractice {
 }
 
 export interface InterviewPracticeCreateInput {
-  jobId: string | null;
-  targetRole: string | null;
+  targetRole: string;
+  requirements: string[];
   questionCount: number;
   language: InterviewLanguage;
 }

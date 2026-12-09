@@ -4,15 +4,24 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { EmailConfirmationBanner } from '@/features/auth/components/EmailConfirmationBanner';
-import { useCurrentUser, useCurrentUserName, useLogout } from '@/features/auth/queries';
+import {
+  useConfigurationFollowsToken,
+  useCurrentUser,
+  useCurrentUserName,
+  useLogout,
+} from '@/features/auth/queries';
 import { CompanySwitcher } from '@/features/company/components/CompanySwitcher';
 import { paths } from '@/shared/config/paths';
 import { cn } from '@/shared/lib/cn';
+import { useUserPhoto } from '@/shared/lib/photoVersions';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Brand } from '@/shared/ui/Brand';
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from '@/shared/ui/Menu';
 import { LanguageSwitch, ThemeToggle } from '@/shared/ui/Preferences';
 import { useNavigation, type NavEntry, type NavSection } from './navigation';
+import { useLiveUpdates } from '@/app/live/useLiveUpdates';
+import { NotificationBell } from '@/features/notifications/components/NotificationBell';
+import { useWorkFinishedToast } from '@/features/notifications/useWorkFinishedToast';
 
 const navItemClass = ({ isActive }: { isActive: boolean }) =>
   cn(
@@ -39,13 +48,14 @@ function UserMenu({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
   const user = useCurrentUser();
   const name = useCurrentUserName();
+  const photo = useUserPhoto(user?.id);
   const logout = useLogout();
   const navigate = useNavigate();
 
   return (
     <Menu>
       <MenuTrigger className="flex w-full items-center gap-3 rounded-xl p-2 text-left transition outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-primary-soft">
-        <Avatar name={name || '?'} size="sm" />
+        <Avatar name={name || '?'} src={photo} size="sm" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-semibold">{name}</span>
           <span className="block truncate text-xs text-muted">{user?.email}</span>
@@ -100,6 +110,7 @@ function SidebarContent({ sections, onNavigate }: { sections: NavSection[]; onNa
       </nav>
       <div className="space-y-2 border-t border-border p-3">
         <div className="flex items-center justify-end px-1">
+          <NotificationBell />
           <LanguageSwitch />
           <ThemeToggle />
         </div>
@@ -152,6 +163,8 @@ export function AppShell() {
   const { t } = useTranslation();
   const location = useLocation();
   const sections = useNavigation();
+  useConfigurationFollowsToken();
+  useLiveUpdates(useWorkFinishedToast());
   const [drawerOpen, setDrawerOpen] = useState(false);
   const closeDrawer = () => setDrawerOpen(false);
   // Phones get the marked destinations as tabs; everything else stays one tap away in the drawer.
@@ -166,6 +179,7 @@ export function AppShell() {
       <header className="glass sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border px-4 lg:hidden">
         <Brand />
         <div className="flex items-center gap-1">
+          <NotificationBell />
           <ThemeToggle />
           <DialogPrimitive.Root open={drawerOpen} onOpenChange={setDrawerOpen}>
             <DialogPrimitive.Trigger

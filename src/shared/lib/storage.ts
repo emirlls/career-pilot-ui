@@ -29,4 +29,5 @@ export const storageKeys = {
   theme: 'careerpilot.theme',
   staleBuildReload: 'careerpilot.staleBuildReload',
   company: 'careerpilot.company',
+  photoVersions: 'careerpilot.photoVersions',
 } as const;

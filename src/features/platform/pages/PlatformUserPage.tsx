@@ -1,15 +1,19 @@
-import { Building2, Download, FileText, KanbanSquare, Lock, Trash2, Unlock } from 'lucide-react';
+import { Building2, Download, FileText, ImageOff, KanbanSquare, Lock, Trash2, Unlock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { Can } from '@/features/auth/components/Can';
 import { useCurrentUser } from '@/features/auth/queries';
+import { useRemoveUserPhotoAsAdmin } from '@/features/photos/queries';
 import { paths } from '@/shared/config/paths';
 import { ApplicationStage, CompanyRole } from '@/shared/domain/enums';
 import { PlatformPermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
+import { usePhotoShown } from '@/shared/hooks/usePhotoShown';
 import { formatDate } from '@/shared/lib/datetime';
 import { enumName } from '@/shared/lib/enums';
 import { formatFileSize } from '@/shared/lib/format';
+import { useUserPhoto } from '@/shared/lib/photoVersions';
+import { Avatar } from '@/shared/ui/Avatar';
 import { Badge } from '@/shared/ui/Badge';
 import { Button, ButtonLink } from '@/shared/ui/Button';
 import { Card, CardHeader } from '@/shared/ui/Card';
@@ -33,6 +37,9 @@ export default function PlatformUserPage() {
   const activation = useSetPlatformUserActivation();
   const remove = useDeletePlatformUser();
   const download = useDownloadPlatformResume();
+  const removePhoto = useRemoveUserPhotoAsAdmin();
+  const photo = useUserPhoto(id);
+  const [hasPhoto, onPhotoShown] = usePhotoShown(photo);
   useDocumentTitle(detail.data ? displayName(detail.data.user) : t('nav.platformUsers'));
 
   if (detail.isPending) return <Skeleton className="h-96" />;
@@ -46,6 +53,15 @@ export default function PlatformUserPage() {
       <PageHeader
         hero
         back={{ to: paths.adminUsers, label: t('nav.platformUsers') }}
+        icon={
+          <Avatar
+            name={displayName(user)}
+            src={photo}
+            size="lg"
+            className="size-12 rounded-2xl"
+            onPhotoShown={onPhotoShown}
+          />
+        }
         title={displayName(user)}
         description={t('platform.users.summary', {
           email: user.email ?? user.userName,
@@ -54,6 +70,25 @@ export default function PlatformUserPage() {
         actions={
           !isSelf && (
             <>
+              {hasPhoto && (
+                <Can permission={PlatformPermissions.Manage}>
+                  <Button
+                    variant="secondary"
+                    loading={removePhoto.isPending}
+                    onClick={async () => {
+                      const ok = await confirm({
+                        title: t('photos.removeConfirm'),
+                        description: t('photos.removeText'),
+                        confirmLabel: t('photos.remove'),
+                        tone: 'danger',
+                      });
+                      if (ok) removePhoto.mutate(user.id);
+                    }}
+                  >
+                    {!removePhoto.isPending && <ImageOff />} {t('photos.removePhoto')}
+                  </Button>
+                </Can>
+              )}
               <Can permission={PlatformPermissions.Manage}>
                 <Button
                   variant="secondary"

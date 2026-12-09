@@ -6,7 +6,7 @@ import { paths } from '@/shared/config/paths';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { formatDate } from '@/shared/lib/datetime';
-import { Avatar } from '@/shared/ui/Avatar';
+import { UserAvatar } from '@/shared/ui/UserAvatar';
 import { Badge } from '@/shared/ui/Badge';
 import { ListCard, ListRowLink } from '@/shared/ui/ListCard';
 import { Pagination } from '@/shared/ui/Pagination';
@@ -55,7 +55,7 @@ export default function PlatformUsersPage() {
             {users.data.items.map((user) => (
               <ListRowLink key={user.id} to={paths.adminUser(user.id)}>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <Avatar name={displayName(user)} />
+                  <UserAvatar userId={user.id} name={displayName(user)} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium group-hover:text-primary">{displayName(user)}</p>
                     <p className="truncate text-sm text-muted">{user.email ?? user.userName}</p>

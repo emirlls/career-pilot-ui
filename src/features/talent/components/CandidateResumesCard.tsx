@@ -21,9 +21,11 @@ import {
   useUploadCandidateResume,
 } from '../queries';
 import type { CandidateResume } from '../types';
+import { useFailureReason } from '@/shared/localization/useFailureReason';
 
 function ResumeRow({ candidateId, resume }: { candidateId: string; resume: CandidateResume }) {
   const { t } = useTranslation();
+  const reason = useFailureReason();
   const action = useCandidateResumeAction(candidateId);
   const download = useDownloadCandidateResume(candidateId);
   const busy = action.isPending ? action.variables?.action : null;
@@ -108,7 +110,7 @@ function ResumeRow({ candidateId, resume }: { candidateId: string; resume: Candi
       </div>
       {(resume.failureCode || resume.indexFailureCode) && (
         <p className="text-sm text-danger">
-          {t('talent.resumes.failure', { code: resume.failureCode ?? resume.indexFailureCode })}
+          {t('talent.resumes.failure', { reason: reason(resume.failureCode ?? resume.indexFailureCode) })}
         </p>
       )}
       {canApprove && <p className="text-sm text-muted">{t('talent.resumes.approveHint')}</p>}

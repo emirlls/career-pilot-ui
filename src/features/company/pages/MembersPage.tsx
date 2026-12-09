@@ -17,7 +17,9 @@ import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { Field, Input, Select } from '@/shared/ui/Form';
 import { PageHeader } from '@/shared/ui/States';
-import { useCurrentCompany, useInviteMember, useRevokeInvitation } from '../queries';
+import { CompanyLogoCard } from '../components/CompanyLogoCard';
+import { companyLabel } from '../model/companyLabel';
+import { useCompanyNames, useCurrentCompany, useInviteMember, useRevokeInvitation } from '../queries';
 import type { CompanyInvitation } from '../types';
 
 /** CompanyInvitationConstants in Domain.Shared. */
@@ -99,6 +101,7 @@ export default function MembersPage() {
   const { t } = useTranslation();
   useDocumentTitle(t('nav.companyMembers'));
   const { membership } = useCurrentCompany();
+  const names = useCompanyNames();
   const canInvite = useCompanyPermissions().has(CompanyMembershipPermissions.Invite);
   const invite = useInviteMember();
   const [sent, setSent] = useState<CompanyInvitation[]>([]);
@@ -147,6 +150,13 @@ export default function MembersPage() {
           />
           <CardContent className="pt-3 text-sm text-muted">{t('company.members.rolesHint')}</CardContent>
         </Card>
+      )}
+
+      {membership?.role === CompanyRole.Owner && (
+        <CompanyLogoCard
+          tenantId={membership.tenantId}
+          name={companyLabel(membership.tenantId, names[membership.tenantId])}
+        />
       )}
 
       {canInvite && (

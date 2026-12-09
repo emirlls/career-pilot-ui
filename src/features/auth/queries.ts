@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { useCompanyStore } from '@/features/company/companyStore';
-import { selectIsAuthenticated, useSessionStore } from '@/shared/auth/sessionStore';
+import { onTokenRenewed, selectIsAuthenticated, useSessionStore } from '@/shared/auth/sessionStore';
 import { tokenManager } from '@/shared/auth/tokenManager';
 import type { PermissionName } from '@/shared/domain/permissions';
 import { accountApi } from './api';
@@ -198,12 +198,32 @@ export const useSendEmailConfirmation = () => {
   });
 };
 
-/** A signed-in user's configuration is reloaded, so the confirmation reminder goes away. */
+/**
+ * The server reads the confirmed claim from the user, so the configuration is read again. A signed-in session also
+ * renews its token: the token issued at sign-in still says unconfirmed, and the renewal tells the other tabs (the
+ * mailed link usually opens a new one) to read their configuration again too.
+ */
 export const useConfirmEmail = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: ConfirmEmailInput) => accountApi.confirmEmail(input),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['application-configuration'] }),
+    onSuccess: async () => {
+      if (tokenManager.hasRefreshToken()) await tokenManager.refresh().catch(() => undefined);
+      await queryClient.invalidateQueries({ queryKey: ['application-configuration'] });
+    },
     meta: { silentError: true },
   });
+};
+
+/**
+ * Reads the configuration again whenever the access token is renewed, in this tab or another: the current user in
+ * it comes from the token's claims, e.g. a confirmation made in the tab the mailed link opened.
+ */
+export const useConfigurationFollowsToken = () => {
+  const queryClient = useQueryClient();
+  useEffect(
+    () =>
+      onTokenRenewed(() => void queryClient.invalidateQueries({ queryKey: ['application-configuration'] })),
+    [queryClient],
+  );
 };

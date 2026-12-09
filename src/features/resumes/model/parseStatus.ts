@@ -4,6 +4,9 @@ import type { BadgeTone } from '@/shared/ui/Badge';
 export const isParseRunning = (status: ResumeParseStatus) =>
   status === ResumeParseStatus.Pending || status === ResumeParseStatus.Processing;
 
+/** Waiting in the queue: the model is busy with earlier work. */
+export const isParseQueued = (status: ResumeParseStatus) => status === ResumeParseStatus.Pending;
+
 export const parseStatusTone: Record<ResumeParseStatus, BadgeTone> = {
   [ResumeParseStatus.Pending]: 'neutral',
   [ResumeParseStatus.Processing]: 'info',

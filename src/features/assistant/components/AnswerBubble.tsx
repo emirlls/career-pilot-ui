@@ -8,6 +8,7 @@ import { AiTaskStatus, AssistantRetrievalMode, AssistantSourceType } from '@/sha
 import { enumName } from '@/shared/lib/enums';
 import { Spinner } from '@/shared/ui/Spinner';
 import { splitCitations } from '../model/conversation';
+import { useFailureReason } from '@/shared/localization/useFailureReason';
 
 const sourceIcon = {
   [AssistantSourceType.Resume]: <FileText />,
@@ -24,6 +25,7 @@ export function AnswerBubble({
   onAnswered: (answer: string) => void;
 }) {
   const { t } = useTranslation();
+  const reason = useFailureReason();
   const task = useAiTask(taskId);
   const answer = task.data?.status === AiTaskStatus.Completed ? task.data.assistantAnswer : null;
 
@@ -41,7 +43,8 @@ export function AnswerBubble({
   if (!answer) {
     return (
       <p className="flex items-center gap-2 text-sm text-danger">
-        <TriangleAlert className="size-4" /> {t('assistant.failed', { code: task.data.failureCode ?? '–' })}
+        <TriangleAlert className="size-4" />{' '}
+        {t('assistant.failed', { reason: reason(task.data.failureCode) })}
       </p>
     );
   }

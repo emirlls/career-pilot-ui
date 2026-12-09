@@ -50,3 +50,14 @@ if (typeof window !== 'undefined') {
 }
 
 export const selectIsAuthenticated = (state: SessionState) => state.session !== null;
+
+/**
+ * Calls `listener` whenever a running session gets a new access token: a refresh here or in another tab. The token
+ * carries the user's claims (e.g. a just-confirmed email), so whatever is derived from them should be read again.
+ */
+export const onTokenRenewed = (listener: () => void) =>
+  useSessionStore.subscribe((state, previous) => {
+    const next = state.session?.accessToken;
+    const before = previous.session?.accessToken;
+    if (next && before && next !== before) listener();
+  });

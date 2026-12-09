@@ -11,10 +11,12 @@ import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { Spinner } from '@/shared/ui/Spinner';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { MatchReportView } from '../components/MatchReportView';
-import { isMatchRunning, useDeleteMatch, useJobMatch } from '../queries';
+import { isMatchQueued, isMatchRunning, useDeleteMatch, useJobMatch } from '../queries';
+import { useFailureReason } from '@/shared/localization/useFailureReason';
 
 export default function MatchPage() {
   const { t } = useTranslation();
+  const reason = useFailureReason();
   const { matchId = '' } = useParams();
   const navigate = useNavigate();
   const confirm = useConfirm();
@@ -66,14 +68,16 @@ export default function MatchPage() {
           <CardContent className="flex flex-col items-center gap-3 py-14 text-center">
             <Spinner className="size-7 text-primary" />
             <p className="font-display text-xl font-semibold">{t('matches.running')}</p>
-            <p className="max-w-md text-sm text-muted">{t('matches.runningText')}</p>
+            <p className="max-w-md text-sm text-muted">
+              {isMatchQueued(data.status) ? t('common.queued') : t('matches.runningText')}
+            </p>
           </CardContent>
         </Card>
       ) : !data.report ? (
         <EmptyState
           icon={<TriangleAlert />}
           title={t('matches.failed')}
-          description={t('matches.failedText', { code: data.failureCode ?? '–' })}
+          description={t('matches.failedText', { reason: reason(data.failureCode) })}
         />
       ) : (
         <Card>

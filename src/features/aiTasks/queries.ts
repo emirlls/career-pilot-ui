@@ -6,6 +6,9 @@ import { aiTaskApi } from './api';
 export const isAiTaskRunning = (status: AiTaskStatus) =>
   status === AiTaskStatus.Pending || status === AiTaskStatus.Processing;
 
+/** Waiting in the queue: the model is busy with earlier work. */
+export const isAiTaskQueued = (status: AiTaskStatus) => status === AiTaskStatus.Pending;
+
 export const aiTaskKeys = {
   detail: (id: string) => ['ai-tasks', id] as const,
 };
