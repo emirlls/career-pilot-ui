@@ -55,13 +55,3 @@ export const useApplyToJob = (jobId: string) => {
     meta: { successMessage: t('jobs.openings.apply.done') },
   });
 };
-
-export const useDeleteApplication = () => {
-  const changed = useApplicationsChanged();
-  const { t } = useTranslation();
-  return useMutation({
-    mutationFn: (id: string) => applicationApi.delete(id),
-    onSuccess: changed,
-    meta: { successMessage: t('applications.deleted') },
-  });
-};

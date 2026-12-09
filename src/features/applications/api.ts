@@ -12,7 +12,6 @@ export const applicationApi = {
   update: (id: string, input: JobApplicationSaveInput) => api.put<JobApplication>(`${base}/${id}`, input),
   changeStage: (id: string, stage: ApplicationStage, note: string | null) =>
     api.post<JobApplication>(`${base}/${id}/stage`, { stage, note }),
-  delete: (id: string) => api.delete(`${base}/${id}`),
   /** Applies to a company's published posting with a copy of one of the user's approved resumes. */
   apply: (jobId: string, input: JobApplyInput) =>
     api.post<JobApplication>(`${CAREER_PILOT}/jobs/published/${jobId}/application`, input),
