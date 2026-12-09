@@ -114,6 +114,14 @@ export const router = createBrowserRouter([
                 ],
               },
               {
+                path: '/openings',
+                element: <RequirePermission permission={JobPermissions.Default} />,
+                children: [
+                  { index: true, element: page(() => import('@/features/jobs/pages/OpeningsPage')) },
+                  { path: ':jobId', element: page(() => import('@/features/jobs/pages/OpeningDetailPage')) },
+                ],
+              },
+              {
                 path: '/matches/:matchId',
                 element: (
                   <RequirePermission permission={JobMatchPermissions.Default}>

@@ -9,6 +9,7 @@ import {
   MessagesSquare,
   Mic,
   NotebookPen,
+  Radar,
   Search,
   UserRound,
   Users,
@@ -130,6 +131,12 @@ export function useNavigation(): NavSection[] {
           icon: <Briefcase />,
           visible: has(JobPermissions.Default),
           mobile: true,
+        },
+        {
+          to: paths.openings,
+          label: t('nav.openings'),
+          icon: <Radar />,
+          visible: has(JobPermissions.Default),
         },
         {
           to: paths.applications,

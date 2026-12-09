@@ -14,6 +14,10 @@ export const jobApi = {
     api.post<Job>(base(scope), input, { tenantId: tenant(scope) }),
   update: (scope: JobScope, id: string, input: JobSaveInput) =>
     api.put<Job>(`${base(scope)}/${id}`, input, { tenantId: tenant(scope) }),
+  /** Open postings of every company; read-only, whatever company is selected. */
+  getPublishedList: (request: PagedRequest) =>
+    api.get<PagedResult<Job>>(`${CAREER_PILOT}/jobs/published`, { params: request }),
+  getPublished: (id: string) => api.get<Job>(`${CAREER_PILOT}/jobs/published/${id}`),
   /** Personal jobs only; company postings are closed instead. */
   delete: (id: string) => api.delete(`${CAREER_PILOT}/jobs/personal/${id}`),
   publish: (tenantId: string, id: string) =>

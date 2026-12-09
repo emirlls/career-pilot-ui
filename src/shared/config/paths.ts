@@ -12,6 +12,8 @@ export const paths = {
   resume: (id: string) => `/resumes/${id}`,
   jobs: '/jobs',
   job: (id: string) => `/jobs/${id}`,
+  openings: '/openings',
+  opening: (id: string) => `/openings/${id}`,
   match: (id: string) => `/matches/${id}`,
   applications: '/applications',
   notes: '/notes',
