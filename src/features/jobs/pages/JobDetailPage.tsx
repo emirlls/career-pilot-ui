@@ -11,6 +11,7 @@ import { Button } from '@/shared/ui/Button';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
+import { CopyToCompanyButton } from '../components/CopyToCompanyButton';
 import { JobFormDialog } from '../components/JobFormDialog';
 import { JobMatchesCard } from '../components/JobMatchesCard';
 import { JobMeta } from '../components/JobMeta';
@@ -47,6 +48,7 @@ export default function JobDetailPage() {
         title={data.title}
         actions={
           <>
+            <CopyToCompanyButton jobId={data.id} />
             <Can permission={JobApplicationPermissions.Manage}>
               <Button variant="secondary" onClick={() => setApplying(true)}>
                 <KanbanSquare /> {t('jobs.trackApplication')}

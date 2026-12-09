@@ -95,5 +95,17 @@ export const useCloseJob = (tenantId: string) => {
   });
 };
 
+export const useCopyJobToCompany = () => {
+  const queryClient = useQueryClient();
+  const { t } = useTranslation();
+  return useMutation({
+    mutationFn: ({ tenantId, jobId }: { tenantId: string; jobId: string }) =>
+      jobApi.copyToCompany(tenantId, jobId),
+    onSuccess: (_, { tenantId }) =>
+      void queryClient.invalidateQueries({ queryKey: jobKeys.all({ kind: 'company', tenantId }) }),
+    meta: { successMessage: t('jobs.copyToCompany.done') },
+  });
+};
+
 export const useExtractRequirements = (scope: JobScope) =>
   useMutation({ mutationFn: (id: string) => jobApi.extractRequirements(scope, id) });
