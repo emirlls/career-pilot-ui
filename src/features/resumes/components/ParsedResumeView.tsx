@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { ParsedResume } from '@/shared/domain/resume';
 import { cn } from '@/shared/lib/cn';
 import { formatRatio } from '@/shared/lib/format';
+import { Spinner } from '@/shared/ui/Spinner';
 import { Tooltip } from '@/shared/ui/Tooltip';
 
 const period = (start: string | null, end: string | null, current: boolean, presentLabel: string) =>
@@ -31,8 +32,27 @@ function Evidence({ text }: { text: string | null }) {
   );
 }
 
-/** Read-only view of an AI resume analysis with the evidence behind each value. */
-export function ParsedResumeView({ result }: { result: ParsedResume }) {
+/** Shown in place of experiences and education while the second stage of the analysis still reads them. */
+function HistoryPending() {
+  const { t } = useTranslation();
+  return (
+    <p className="flex items-center gap-2 text-sm text-muted">
+      <Spinner className="size-4 text-primary" /> {t('resumes.historyPending')}
+    </p>
+  );
+}
+
+/**
+ * Read-only view of an AI resume analysis with the evidence behind each value. With `historyPending`, experiences
+ * and education are still being read and show a progress line instead of being empty.
+ */
+export function ParsedResumeView({
+  result,
+  historyPending = false,
+}: {
+  result: ParsedResume;
+  historyPending?: boolean;
+}) {
   const { t } = useTranslation();
   const present = t('common.present');
 
@@ -85,7 +105,9 @@ export function ParsedResumeView({ result }: { result: ParsedResume }) {
       </Section>
 
       <Section icon={<BriefcaseBusiness />} title={t('profile.details.experiences')}>
-        {result.experiences.length === 0 ? (
+        {historyPending ? (
+          <HistoryPending />
+        ) : result.experiences.length === 0 ? (
           <p className="text-sm text-muted">{t('resumes.noneFound')}</p>
         ) : (
           <ol className="relative space-y-5 border-l border-border pl-5">
@@ -111,7 +133,9 @@ export function ParsedResumeView({ result }: { result: ParsedResume }) {
 
       <div className="grid gap-8 lg:grid-cols-2">
         <Section icon={<GraduationCap />} title={t('profile.details.education')}>
-          {result.education.length === 0 ? (
+          {historyPending ? (
+            <HistoryPending />
+          ) : result.education.length === 0 ? (
             <p className="text-sm text-muted">{t('resumes.noneFound')}</p>
           ) : (
             <ul className="space-y-4">

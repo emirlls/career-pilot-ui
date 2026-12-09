@@ -605,6 +605,9 @@ export const en: Translation = {
     analysingText:
       'A local model is reading your resume. This can take a few minutes; you can leave the page.',
     analysisQueued: 'Analysis queued.',
+    firstResultTitle: 'First results are ready',
+    firstResultText: 'Your experience and education are still being read. You can review and approve once the analysis finishes.',
+    historyPending: 'Reading…',
     analysisFailed: 'The analysis could not finish',
     analysisFailedText: '{{reason}} You can try analysing again.',
     notAnalysedTitle: 'Not analysed yet',

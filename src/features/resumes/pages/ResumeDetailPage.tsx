@@ -18,7 +18,13 @@ import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States
 import { ApproveParseDialog } from '../components/ApproveParseDialog';
 import { ParsedResumeView } from '../components/ParsedResumeView';
 import { describeAppliedFields } from '../model/appliedFields';
-import { isParseQueued, isParseRunning, latestParse, parseStatusTone } from '../model/parseStatus';
+import {
+  hasFirstResult,
+  isParseQueued,
+  isParseRunning,
+  latestParse,
+  parseStatusTone,
+} from '../model/parseStatus';
 import { useAnalyseResume, useDownloadResume, useResume, useResumeParse, useResumeParses } from '../queries';
 import { useFailureReason } from '@/shared/localization/useFailureReason';
 
@@ -32,6 +38,24 @@ function ParsePanel({ parseId }: { parseId: string }) {
   if (parse.isError) return <ErrorState error={parse.error} onRetry={() => parse.refetch()} />;
 
   const data = parse.data;
+  if (hasFirstResult(data) && data.result) {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-start gap-3 rounded-2xl border border-primary/25 bg-primary-soft px-4 py-3 text-sm">
+          <Spinner className="mt-0.5 size-4 shrink-0 text-primary" />
+          <div>
+            <p className="font-medium">{t('resumes.firstResultTitle')}</p>
+            <p className="text-muted">{t('resumes.firstResultText')}</p>
+          </div>
+        </div>
+        <Card>
+          <CardContent className="p-6">
+            <ParsedResumeView result={data.result} historyPending />
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
   if (isParseRunning(data.status)) {
     return (
       <Card>
