@@ -139,6 +139,21 @@ export interface TextRelevance {
   evidenceLabel: string | null;
 }
 
+/** The stored AI comparison of a pipeline candidate with the posting; computed once, replaced when its inputs change. */
+export interface CandidateFitScore {
+  pipelineEntryId: string;
+  candidateId: string;
+  jobId: string;
+  candidateResumeId: string;
+  overallScore: number | null;
+  semanticMatchingUsed: boolean;
+  scoredAt: string;
+  /** False once the approved resume or the posting's requirements changed after scoring. */
+  isCurrent: boolean;
+  match: MatchReport;
+  uncertainties: string[];
+}
+
 export interface TalentSearchItem {
   candidateId: string;
   fullName: string;
