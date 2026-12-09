@@ -15,9 +15,11 @@ import { Spinner } from '@/shared/ui/Spinner';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { QuestionCard } from '../components/QuestionCard';
 import { useDeletePractice, useInterviewPractice } from '../queries';
+import { useFailureReason } from '@/shared/localization/useFailureReason';
 
 export default function InterviewPage() {
   const { t } = useTranslation();
+  const reason = useFailureReason();
   const { practiceId = '' } = useParams();
   const navigate = useNavigate();
   const confirm = useConfirm();
@@ -69,7 +71,7 @@ export default function InterviewPage() {
         <EmptyState
           icon={<TriangleAlert />}
           title={t('interviews.failed')}
-          description={t('interviews.failedText', { code: data.failureCode ?? '–' })}
+          description={t('interviews.failedText', { reason: reason(data.failureCode) })}
         />
       ) : (
         <>

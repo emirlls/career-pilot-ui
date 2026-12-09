@@ -4,6 +4,7 @@ import { usePermissions } from '@/features/auth/queries';
 import { MyAccountPermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { PageHeader } from '@/shared/ui/States';
+import { AccountPhotoCard } from '../components/AccountPhotoCard';
 import { AccountProfileCard } from '../components/AccountProfileCard';
 import { ChangePasswordCard } from '../components/ChangePasswordCard';
 import { ConsentCard } from '../components/ConsentCard';
@@ -23,6 +24,7 @@ export default function AccountPage() {
           {has(MyAccountPermissions.Default) && <ConsentCard />}
         </div>
         <div className="space-y-6">
+          <AccountPhotoCard />
           <ChangePasswordCard />
           {has(MyAccountPermissions.Manage) && <DangerZoneCard />}
         </div>

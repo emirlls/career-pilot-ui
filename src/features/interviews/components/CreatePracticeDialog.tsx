@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useJobs } from '@/features/jobs/queries';
 import { InterviewLanguage } from '@/shared/domain/enums';
 import { Button } from '@/shared/ui/Button';
 import { Dialog, DialogContent } from '@/shared/ui/Dialog';
-import { Field, Input, Select } from '@/shared/ui/Form';
+import { Field, Input } from '@/shared/ui/Form';
 import { Segmented } from '@/shared/ui/Segmented';
+import { TagInput } from '@/shared/ui/TagInput';
 import { useCreatePractice } from '../queries';
 import type { InterviewPractice } from '../types';
 
@@ -14,7 +14,7 @@ const MIN_QUESTIONS = 3;
 const MAX_QUESTIONS = 10;
 const DEFAULT_QUESTIONS = 5;
 
-/** Questions come from a saved job (its title is the role) or from a role the user types. */
+/** Questions come from the role and the requirements the user types, as on a job posting. */
 interface CreatePracticeProps {
   onOpenChange: (open: boolean) => void;
   onCreated: (practice: InterviewPractice) => void;
@@ -32,15 +32,14 @@ export function CreatePracticeDialog({ open, ...props }: CreatePracticeProps & {
 function CreatePracticeForm({ onOpenChange, onCreated }: CreatePracticeProps) {
   const { t, i18n } = useTranslation();
   const create = useCreatePractice();
-  const jobs = useJobs({ kind: 'personal' }, 1);
-  const [jobId, setJobId] = useState('');
   const [targetRole, setTargetRole] = useState('');
+  const [requirements, setRequirements] = useState<string[]>([]);
   const [count, setCount] = useState(DEFAULT_QUESTIONS);
   const [language, setLanguage] = useState<InterviewLanguage>(
     i18n.resolvedLanguage === 'en' ? InterviewLanguage.English : InterviewLanguage.Turkish,
   );
 
-  const valid = !!jobId || targetRole.trim().length > 0;
+  const valid = targetRole.trim().length > 0;
 
   return (
     <DialogContent
@@ -58,8 +57,8 @@ function CreatePracticeForm({ onOpenChange, onCreated }: CreatePracticeProps) {
             onClick={() =>
               create.mutate(
                 {
-                  jobId: jobId || null,
-                  targetRole: targetRole.trim() || null,
+                  targetRole: targetRole.trim(),
+                  requirements,
                   questionCount: count,
                   language,
                 },
@@ -78,21 +77,15 @@ function CreatePracticeForm({ onOpenChange, onCreated }: CreatePracticeProps) {
       }
     >
       <div className="space-y-4">
-        <Field label={t('interviews.fields.job')} hint={t('interviews.fields.jobHint')}>
-          <Select value={jobId} onChange={(e) => setJobId(e.target.value)}>
-            <option value="">{t('interviews.fields.noJob')}</option>
-            {jobs.data?.items.map((job) => (
-              <option key={job.id} value={job.id}>
-                {job.title}, {job.companyName}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        <Field
-          label={t('interviews.fields.role')}
-          hint={jobId ? t('interviews.fields.roleOptional') : undefined}
-        >
+        <Field label={t('interviews.fields.role')}>
           <Input value={targetRole} maxLength={200} onChange={(e) => setTargetRole(e.target.value)} />
+        </Field>
+        <Field label={t('interviews.fields.requirements')} hint={t('interviews.fields.requirementsHint')}>
+          <TagInput
+            value={requirements}
+            onChange={setRequirements}
+            removeLabel={(tag) => t('common.removeItem', { item: tag })}
+          />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('interviews.fields.count', { count })}>

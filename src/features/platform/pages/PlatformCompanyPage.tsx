@@ -1,19 +1,23 @@
-import { Briefcase, Building2, Trash2, Users } from 'lucide-react';
+import { Briefcase, Building2, ImageOff, Trash2, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { Can } from '@/features/auth/components/Can';
+import { useRemoveCompanyPhotoAsAdmin } from '@/features/photos/queries';
 import { paths } from '@/shared/config/paths';
 import { CompanyRole } from '@/shared/domain/enums';
 import { PlatformPermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
+import { usePhotoShown } from '@/shared/hooks/usePhotoShown';
 import { formatDate } from '@/shared/lib/datetime';
 import { enumName } from '@/shared/lib/enums';
+import { useCompanyPhoto } from '@/shared/lib/photoVersions';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Badge } from '@/shared/ui/Badge';
 import { Button, ButtonLink } from '@/shared/ui/Button';
 import { Card, CardHeader } from '@/shared/ui/Card';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
+import { UserAvatar } from '@/shared/ui/UserAvatar';
 import { PlatformJobRow } from '../components/PlatformJobRow';
 import { useDeletePlatformCompany, usePlatformCompany } from '../queries';
 
@@ -24,6 +28,9 @@ export default function PlatformCompanyPage() {
   const confirm = useConfirm();
   const detail = usePlatformCompany(id);
   const remove = useDeletePlatformCompany();
+  const removeLogo = useRemoveCompanyPhotoAsAdmin();
+  const logo = useCompanyPhoto(id);
+  const [hasLogo, onLogoShown] = usePhotoShown(logo);
   useDocumentTitle(detail.data?.company.name ?? t('nav.platformCompanies'));
 
   if (detail.isPending) return <Skeleton className="h-96" />;
@@ -36,6 +43,15 @@ export default function PlatformCompanyPage() {
       <PageHeader
         hero
         back={{ to: paths.adminCompanies, label: t('nav.platformCompanies') }}
+        icon={
+          <Avatar
+            name={company.name}
+            src={logo}
+            size="lg"
+            className="size-12 rounded-2xl"
+            onPhotoShown={onLogoShown}
+          />
+        }
         title={company.name}
         description={t('platform.companies.summary', {
           date: formatDate(company.creationTime),
@@ -48,6 +64,25 @@ export default function PlatformCompanyPage() {
             <ButtonLink variant="secondary" to={`${paths.adminCandidates}?tenantId=${company.id}`}>
               <Users /> {t('platform.companies.viewCandidates')}
             </ButtonLink>
+            {hasLogo && (
+              <Can permission={PlatformPermissions.Manage}>
+                <Button
+                  variant="secondary"
+                  loading={removeLogo.isPending}
+                  onClick={async () => {
+                    const ok = await confirm({
+                      title: t('photos.removeConfirm'),
+                      description: t('photos.removeText'),
+                      confirmLabel: t('photos.remove'),
+                      tone: 'danger',
+                    });
+                    if (ok) removeLogo.mutate(company.id);
+                  }}
+                >
+                  {!removeLogo.isPending && <ImageOff />} {t('photos.removeLogo')}
+                </Button>
+              </Can>
+            )}
             <Can permission={PlatformPermissions.Delete}>
               <Button
                 variant="danger"
@@ -88,7 +123,7 @@ export default function PlatformCompanyPage() {
                     variant="ghost"
                     className="h-auto w-full justify-start gap-3 rounded-none px-5 py-3 text-left font-normal"
                   >
-                    <Avatar name={member.fullName ?? member.userName ?? '?'} />
+                    <UserAvatar userId={member.userId} name={member.fullName ?? member.userName ?? '?'} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-medium text-foreground">
                         {member.fullName ?? member.userName ?? t('platform.unknownUser')}

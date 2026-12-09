@@ -17,11 +17,13 @@ import { Spinner } from '@/shared/ui/Spinner';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { ApproveParseDialog } from '../components/ApproveParseDialog';
 import { ParsedResumeView } from '../components/ParsedResumeView';
-import { isParseRunning, latestParse, parseStatusTone } from '../model/parseStatus';
+import { isParseQueued, isParseRunning, latestParse, parseStatusTone } from '../model/parseStatus';
 import { useAnalyseResume, useDownloadResume, useResume, useResumeParse, useResumeParses } from '../queries';
+import { useFailureReason } from '@/shared/localization/useFailureReason';
 
 function ParsePanel({ parseId }: { parseId: string }) {
   const { t } = useTranslation();
+  const reason = useFailureReason();
   const parse = useResumeParse(parseId);
   const [approving, setApproving] = useState(false);
 
@@ -35,7 +37,9 @@ function ParsePanel({ parseId }: { parseId: string }) {
         <CardContent className="flex flex-col items-center gap-3 py-14 text-center">
           <Spinner className="size-7 text-primary" />
           <p className="font-display text-xl font-semibold">{t('resumes.analysing')}</p>
-          <p className="max-w-md text-sm text-muted">{t('resumes.analysingText')}</p>
+          <p className="max-w-md text-sm text-muted">
+            {isParseQueued(data.status) ? t('common.queued') : t('resumes.analysingText')}
+          </p>
         </CardContent>
       </Card>
     );
@@ -45,7 +49,7 @@ function ParsePanel({ parseId }: { parseId: string }) {
       <EmptyState
         icon={<TriangleAlert />}
         title={t('resumes.analysisFailed')}
-        description={t('resumes.analysisFailedText', { code: data.failureCode ?? '–' })}
+        description={t('resumes.analysisFailedText', { reason: reason(data.failureCode) })}
       />
     );
   }

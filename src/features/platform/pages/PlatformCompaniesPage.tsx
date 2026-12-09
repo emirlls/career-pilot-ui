@@ -2,13 +2,13 @@ import { Building2, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Can } from '@/features/auth/components/Can';
+import { CompanyLogo } from '@/features/company/components/CompanyLogo';
 import { DEFAULT_PAGE_SIZE } from '@/shared/api/types';
 import { paths } from '@/shared/config/paths';
 import { PlatformPermissions } from '@/shared/domain/permissions';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { formatDate } from '@/shared/lib/datetime';
-import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
 import { ListCard, ListRowLink } from '@/shared/ui/ListCard';
 import { Pagination } from '@/shared/ui/Pagination';
@@ -71,7 +71,7 @@ export default function PlatformCompaniesPage() {
             {companies.data.items.map((company) => (
               <ListRowLink key={company.id} to={paths.adminCompany(company.id)}>
                 <div className="flex items-center gap-4">
-                  <Avatar name={company.name} />
+                  <CompanyLogo tenantId={company.id} name={company.name} size="md" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium group-hover:text-primary">{company.name}</p>
                     <p className="text-sm text-muted">

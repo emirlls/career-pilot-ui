@@ -83,6 +83,17 @@ export const InterviewQuestionCategory = {
 } as const;
 export type InterviewQuestionCategory = ValueOf<typeof InterviewQuestionCategory>;
 
+export const LiveEventKind = {
+  ResumeAnalysis: 0,
+  JobMatch: 1,
+  RequirementExtraction: 2,
+  InterviewQuestions: 3,
+  InterviewFeedback: 4,
+  AssistantAnswer: 5,
+  CandidateResume: 6,
+} as const;
+export type LiveEventKind = ValueOf<typeof LiveEventKind>;
+
 export const JobMatchStatus = { Pending: 0, Processing: 1, Completed: 2, Failed: 3 } as const;
 export type JobMatchStatus = ValueOf<typeof JobMatchStatus>;
 

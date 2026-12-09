@@ -7,6 +7,9 @@ import { matchApi } from './api';
 export const isMatchRunning = (status: JobMatchStatus) =>
   status === JobMatchStatus.Pending || status === JobMatchStatus.Processing;
 
+/** Waiting in the queue: earlier work is still running. */
+export const isMatchQueued = (status: JobMatchStatus) => status === JobMatchStatus.Pending;
+
 export const matchKeys = {
   all: () => ['job-matches'] as const,
   forJob: (jobId: string) => ['job-matches', 'job', jobId] as const,

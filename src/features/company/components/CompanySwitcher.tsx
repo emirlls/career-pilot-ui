@@ -1,4 +1,4 @@
-import { Building2, Check, ChevronsUpDown, UserRound } from 'lucide-react';
+import { Check, ChevronsUpDown, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { paths } from '@/shared/config/paths';
@@ -8,6 +8,7 @@ import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } fr
 import { useCompanyStore } from '../companyStore';
 import { useCompanyNames, useCurrentCompany } from '../queries';
 import { companyLabel } from '../model/companyLabel';
+import { CompanyLogo } from './CompanyLogo';
 
 /** Switches between the personal workspace and the companies the user is a member of. */
 export function CompanySwitcher({ onNavigate }: { onNavigate?: () => void }) {
@@ -28,9 +29,16 @@ export function CompanySwitcher({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <Menu>
       <MenuTrigger className="flex w-full items-center gap-3 rounded-xl border border-border bg-surface-2 px-3 py-2 text-left transition outline-none hover:border-border-strong focus-visible:ring-4 focus-visible:ring-primary-soft">
-        <span className="grid size-8 place-items-center rounded-lg bg-surface text-primary [&_svg]:size-4">
-          {membership ? <Building2 /> : <UserRound />}
-        </span>
+        {membership ? (
+          <CompanyLogo
+            tenantId={membership.tenantId}
+            name={companyLabel(membership.tenantId, names[membership.tenantId])}
+          />
+        ) : (
+          <span className="grid size-8 place-items-center rounded-lg bg-surface text-primary [&_svg]:size-4">
+            <UserRound />
+          </span>
+        )}
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-semibold">
             {membership
@@ -53,7 +61,17 @@ export function CompanySwitcher({ onNavigate }: { onNavigate?: () => void }) {
         <MenuSeparator />
         <MenuLabel>{t('company.companies')}</MenuLabel>
         {memberships.data.map((item) => (
-          <MenuItem key={item.tenantId} icon={<Building2 />} onSelect={() => choose(item.tenantId)}>
+          <MenuItem
+            key={item.tenantId}
+            icon={
+              <CompanyLogo
+                tenantId={item.tenantId}
+                name={companyLabel(item.tenantId, names[item.tenantId])}
+                size="xs"
+              />
+            }
+            onSelect={() => choose(item.tenantId)}
+          >
             <span className="min-w-0 flex-1 truncate">
               {companyLabel(item.tenantId, names[item.tenantId])}
               <span className="ml-1.5 text-xs text-muted">

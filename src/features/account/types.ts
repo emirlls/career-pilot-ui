@@ -29,4 +29,6 @@ export interface PersonalDataDeletion {
   interviewPractices: number;
   aiTasks: number;
   consents: number;
+  profilePhoto: boolean;
+  notifications: number;
 }
