@@ -62,6 +62,7 @@ export const en: Translation = {
       seekers: 'Job seekers',
       companies: 'Companies',
       privacy: 'Privacy',
+      guide: 'Guide',
       sections: 'Page sections',
     },
     signIn: 'Sign in',
@@ -121,6 +122,68 @@ export const en: Translation = {
         pipeline: 'Candidate pool and a stage-by-stage hiring pipeline',
         search: 'Search candidates by meaning, not only by keywords',
         team: 'Invite team members, with role-based permissions',
+      },
+    },
+    guide: {
+      title: 'User guide',
+      text: 'How to use CareerPilot, step by step. Pick the side that fits you first.',
+      audience: 'Who the guide is for',
+      note: 'Resume details, requirements and fit scores drafted by AI are used once you approve them. Scores are not decisions; they explain a comparison to help you decide.',
+      seekers: {
+        label: 'Job seekers',
+        account: {
+          title: 'Create your account',
+          text: 'Sign up, confirm your address with the link in the e-mail and accept the privacy notice. A confirmed address is also needed to accept company invitations.',
+          where: 'Sign up, then Overview',
+        },
+        resume: {
+          title: 'Upload and approve your resume',
+          text: 'Upload a PDF or Word file. The AI first reads your name, headline and skills, then your experience and education. Check the result, correct it if needed and approve it.',
+          where: 'Menu: Resumes',
+        },
+        jobs: {
+          title: 'Save and compare jobs',
+          text: 'Save jobs you see on other sites and draft their requirements with AI. See your fit score with your approved resume, and the skills that match or are missing.',
+          where: 'Menu: Jobs',
+        },
+        apply: {
+          title: 'Apply to open positions',
+          text: 'Apply with your approved resume to postings companies published on CareerPilot. When you apply, a copy of your resume goes to the company.',
+          where: 'Menu: Open positions',
+        },
+        prepare: {
+          title: 'Prepare and keep track',
+          text: 'Ask the career assistant, practise interviews and follow the stage of every application in one place.',
+          where: 'Menu: Career assistant, Interview practice, Applications',
+        },
+      },
+      companies: {
+        label: 'Companies',
+        join: {
+          title: 'Join your company by invitation',
+          text: 'If you were invited as an owner or team member, open the link in the e-mail. Accept with the confirmed account of the invited address.',
+          where: 'Invitation e-mail',
+        },
+        switch: {
+          title: 'Switch to the company',
+          text: 'Pick your company in the box at the top of the side menu. The menu turns into the company menu; the same box takes you back to your personal space.',
+          where: 'Company switcher, top left',
+        },
+        post: {
+          title: 'Create and publish a job',
+          text: 'Create a job, or copy one you saved in your personal space to the company as a draft. Enter the requirements or draft them with AI, then press Publish.',
+          where: 'Menu: Company jobs',
+        },
+        review: {
+          title: 'Review applicants',
+          text: "Applicants land in the job's pipeline. Approve their resume analysis, see fit scores with Score with AI, move candidates through stages and evaluate them. Scores are stored and computed again only when the resume or the requirements change.",
+          where: 'Company jobs, job page, Pipeline',
+        },
+        team: {
+          title: 'Invite your team',
+          text: 'Invite recruiters, hiring managers or viewers. The invitation link is sent by e-mail.',
+          where: 'Menu: Team',
+        },
       },
     },
     privacy: {
@@ -414,6 +477,8 @@ export const en: Translation = {
       RemovedFromPipeline: 'Removed from a job',
       EvaluationSaved: 'Evaluation saved',
       Searched: 'Shown in a search',
+      Applied: 'Applied to a posting',
+      Scored: 'Pipeline scored with AI',
     },
     TalentTextSearchMode: { None: 'No text search', Semantic: 'semantic', Lexical: 'keyword match' },
   },
@@ -607,7 +672,8 @@ export const en: Translation = {
       'A local model is reading your resume. This can take a few minutes; you can leave the page.',
     analysisQueued: 'Analysis queued.',
     firstResultTitle: 'First results are ready',
-    firstResultText: 'Your experience and education are still being read. You can review and approve once the analysis finishes.',
+    firstResultText:
+      'Your experience and education are still being read. You can review and approve once the analysis finishes.',
     historyPending: 'Reading…',
     analysisFailed: 'The analysis could not finish',
     analysisFailedText: '{{reason}} You can try analysing again.',
@@ -645,9 +711,13 @@ export const en: Translation = {
     modelInfo: 'Model: {{model}}, prompt version: {{prompt}}',
   },
   jobs: {
+    copyToCompany: {
+      action: 'Copy to company as draft',
+      done: 'The job was copied to the company as a draft. Review it and publish it.',
+    },
     companyHint: {
       title: 'Posting a job for your company?',
-      text: 'Jobs you add here are your own notes to track; they are never published and receive no applications. Company jobs are created in the company workspace.',
+      text: 'Jobs you add here are your own notes to track; they are never published and receive no applications. Create company jobs in the company workspace, or copy a job to the company as a draft from its page.',
       switch: 'Switch to {{company}}',
     },
     openings: {
@@ -954,6 +1024,8 @@ export const en: Translation = {
       sentEmpty: 'You have not created any invitations yet.',
       expires: 'Valid until {{date}}',
       link: 'Invitation link',
+      mailed: 'The invitation link was e-mailed.',
+      notMailed: 'The e-mail could not be sent; pass the link on yourself.',
       copy: 'Copy',
       copied: 'Copied',
       revoke: 'Revoke',
@@ -1029,6 +1101,14 @@ export const en: Translation = {
       edited: 'edited',
       deleteTitle: 'Delete this note?',
       deleteText: 'This note is deleted for good.',
+    },
+    fitScores: {
+      label: 'AI fit score',
+      score: 'Score with AI',
+      hint: 'Scores candidates without a score, or whose resume or the posting requirements changed; the others keep their stored score.',
+      done: 'The pipeline was scored.',
+      outdated: 'Outdated, score again',
+      missing: 'Missing: {{skills}}',
     },
     pipeline: {
       title: 'Job pipelines',
@@ -1171,7 +1251,10 @@ export const en: Translation = {
       ownerEmail: "Owner's e-mail",
       ownerEmailHint: 'An account with this confirmed address accepts the invitation and becomes the owner.',
       created: 'Company created.',
-      createdText: '{{name}} is ready. Send the link below to {{email}}; it is shown only now.',
+      createdText:
+        '{{name}} is ready. The invitation e-mail could not be sent; send the link below to {{email}}. It is shown only now.',
+      createdMailedText:
+        '{{name}} is ready. The invitation link was e-mailed to {{email}}. If it does not arrive, send the link below; it is shown only now.',
       since: 'Since {{date}}',
       summary: 'Opened on {{date}}. {{members}} active members, {{jobs}} jobs, {{candidates}} candidates.',
       members: 'Members',
