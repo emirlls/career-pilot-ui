@@ -21,7 +21,9 @@ describe('preferredResumeId', () => {
   });
 
   it('falls back to the newest upload', () => {
-    expect(preferredResumeId([resume('a', '2026-11-01T00:00:00Z'), resume('b', '2026-12-01T00:00:00Z')])).toBe('b');
+    expect(
+      preferredResumeId([resume('a', '2026-11-01T00:00:00Z'), resume('b', '2026-12-01T00:00:00Z')]),
+    ).toBe('b');
   });
 
   it('is empty without resumes', () => {

@@ -6,7 +6,14 @@ import { pageRequest, type PagedRequest } from '@/shared/api/types';
 import type { PipelineStage } from '@/shared/domain/enums';
 import { saveBlob } from '@/shared/lib/download';
 import { pollWhile } from '@/shared/lib/polling';
-import { candidateApi, candidateNoteApi, candidateResumeApi, pipelineApi, talentSearchApi } from './api';
+import {
+  candidateApi,
+  candidateNoteApi,
+  candidateResumeApi,
+  fitScoreApi,
+  pipelineApi,
+  talentSearchApi,
+} from './api';
 import { isIndexRunning } from './model/pipeline';
 import type {
   CandidateEvaluationSaveInput,
@@ -30,6 +37,7 @@ export const talentKeys = {
   audit: (tenantId: string, id: string, page: number) => ['talent', tenantId, 'audit', id, page] as const,
   pipeline: (tenantId: string) => ['talent', tenantId, 'pipeline'] as const,
   jobPipeline: (tenantId: string, jobId: string) => ['talent', tenantId, 'pipeline', 'job', jobId] as const,
+  fitScores: (tenantId: string, jobId: string) => ['talent', tenantId, 'fit-scores', jobId] as const,
   candidatePipeline: (tenantId: string, candidateId: string) =>
     ['talent', tenantId, 'pipeline', 'candidate', candidateId] as const,
   evaluations: (tenantId: string, entryId: string) =>
@@ -189,6 +197,28 @@ export const useJobPipeline = (jobId: string) => {
     queryKey: talentKeys.jobPipeline(tenantId, jobId),
     queryFn: () => pipelineApi.getByJob(tenantId, jobId),
     enabled: !!jobId,
+  });
+};
+
+/** Stored scores only: reading them computes nothing. */
+export const useFitScores = (jobId: string) => {
+  const tenantId = useTenantId();
+  return useQuery({
+    queryKey: talentKeys.fitScores(tenantId, jobId),
+    queryFn: () => fitScoreApi.getList(tenantId, jobId),
+    enabled: !!jobId,
+  });
+};
+
+/** Scores the candidates without a current score; the answer replaces the stored list. */
+export const useScorePipeline = (jobId: string) => {
+  const tenantId = useTenantId();
+  const queryClient = useQueryClient();
+  const { t } = useTranslation();
+  return useMutation({
+    mutationFn: () => fitScoreApi.score(tenantId, jobId),
+    onSuccess: (scores) => queryClient.setQueryData(talentKeys.fitScores(tenantId, jobId), scores),
+    meta: { successMessage: t('talent.fitScores.done') },
   });
 };
 

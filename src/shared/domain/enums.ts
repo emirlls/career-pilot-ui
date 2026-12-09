@@ -167,6 +167,8 @@ export const TalentAuditAction = {
   RemovedFromPipeline: 14,
   EvaluationSaved: 15,
   Searched: 16,
+  Applied: 17,
+  Scored: 18,
 } as const;
 export type TalentAuditAction = ValueOf<typeof TalentAuditAction>;
 

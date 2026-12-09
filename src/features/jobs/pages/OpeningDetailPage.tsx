@@ -7,7 +7,9 @@ import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { ApplyCard } from '../components/ApplyCard';
+import { JobMatchesCard } from '../components/JobMatchesCard';
 import { JobMeta } from '../components/JobMeta';
+import { hasRequirements } from '../model/jobStatus';
 import { RequirementsSummary } from '../components/RequirementsSummary';
 import { usePublishedJob } from '../queries';
 
@@ -44,6 +46,7 @@ export default function OpeningDetailPage() {
           <Can permission={JobApplicationPermissions.Manage}>
             <ApplyCard job={data} />
           </Can>
+          <JobMatchesCard jobId={data.id} matchable={hasRequirements(data)} source="opening" />
           <Card>
             <CardHeader title={t('jobs.requirements')} />
             <CardContent>

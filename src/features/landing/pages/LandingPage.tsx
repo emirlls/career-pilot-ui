@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { AudienceSection } from '../components/AudienceSection';
 import { ClosingSection } from '../components/ClosingSection';
+import { GuideSection } from '../components/GuideSection';
 import { HeroSection } from '../components/HeroSection';
 import { JourneySection } from '../components/JourneySection';
 import { LandingFooter } from '../components/LandingFooter';
@@ -21,6 +22,7 @@ export default function LandingPage() {
         <JourneySection />
         <AudienceSection />
         <PrivacySection />
+        <GuideSection />
         <ClosingSection />
       </main>
       <LandingFooter />

@@ -5,6 +5,7 @@ import type {
   Candidate,
   CandidateEvaluation,
   CandidateEvaluationSaveInput,
+  CandidateFitScore,
   CandidateListFilter,
   CandidateNote,
   CandidateResume,
@@ -83,6 +84,16 @@ export const pipelineApi = {
     api.get<CandidateEvaluation[]>(`${pipeline}/${id}/evaluations`, { tenantId }),
   saveMyEvaluation: (tenantId: string, id: string, input: CandidateEvaluationSaveInput) =>
     api.put<CandidateEvaluation>(`${pipeline}/${id}/evaluations/mine`, input, { tenantId }),
+};
+
+export const fitScoreApi = {
+  getList: (tenantId: string, jobId: string) =>
+    api.get<CandidateFitScore[]>(`${CAREER_PILOT}/jobs/company/${jobId}/fit-scores`, { tenantId }),
+  /** Scores the pipeline's candidates without a current score; returns every stored score. */
+  score: (tenantId: string, jobId: string) =>
+    api.post<CandidateFitScore[]>(`${CAREER_PILOT}/jobs/company/${jobId}/fit-scores`, undefined, {
+      tenantId,
+    }),
 };
 
 export const talentSearchApi = {

@@ -22,6 +22,9 @@ export const jobApi = {
   delete: (id: string) => api.delete(`${CAREER_PILOT}/jobs/personal/${id}`),
   publish: (tenantId: string, id: string) =>
     api.post<Job>(`${CAREER_PILOT}/jobs/company/${id}/publish`, undefined, { tenantId }),
+  /** A draft of the company with the content of one of the user's own saved jobs. */
+  copyToCompany: (tenantId: string, personalJobId: string) =>
+    api.post<Job>(`${CAREER_PILOT}/jobs/company/from-personal/${personalJobId}`, undefined, { tenantId }),
   close: (tenantId: string, id: string) =>
     api.post<Job>(`${CAREER_PILOT}/jobs/company/${id}/close`, undefined, { tenantId }),
   /** Queues an AI task that drafts the requirements from the description; nothing is saved automatically. */

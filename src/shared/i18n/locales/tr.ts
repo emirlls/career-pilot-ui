@@ -60,6 +60,7 @@ export const tr = {
       seekers: 'İş arayanlar',
       companies: 'Şirketler',
       privacy: 'Gizlilik',
+      guide: 'Kılavuz',
       sections: 'Sayfa bölümleri',
     },
     signIn: 'Giriş yap',
@@ -118,6 +119,68 @@ export const tr = {
         pipeline: 'Aday havuzu ve aşama aşama işe alım süreci',
         search: 'Anlamına göre aday arama: anahtar kelime şart değil',
         team: 'Ekip üyelerini davet etme ve rol bazlı yetkiler',
+      },
+    },
+    guide: {
+      title: 'Kullanım kılavuzu',
+      text: "CareerPilot'u nasıl kullanacağını adım adım anlatıyoruz. Önce sana uyan tarafı seç.",
+      audience: 'Kılavuz kimin için',
+      note: 'Yapay zekânın çıkardığı özgeçmiş bilgileri, gereksinimler ve uygunluk skorları senin onayınla kullanılır. Skorlar bir karar değil, karar vermene yardımcı olan bir açıklamadır.',
+      seekers: {
+        label: 'İş arayanlar',
+        account: {
+          title: 'Hesabını aç',
+          text: 'Kayıt ol, gelen e-postadaki bağlantıyla adresini doğrula ve aydınlatma metnini onayla. Doğrulanmış adres, şirket davetlerini kabul etmek için de gerekir.',
+          where: 'Kayıt ol, ardından Genel bakış',
+        },
+        resume: {
+          title: 'Özgeçmişini yükle ve onayla',
+          text: 'PDF ya da Word dosyanı yükle. Yapay zekâ önce adını, unvanını ve yetkinliklerini, ardından deneyim ve eğitimini okur. Sonucu kontrol et, gerekirse düzelt ve onayla.',
+          where: 'Menü: Özgeçmişler',
+        },
+        jobs: {
+          title: 'İlanları kaydet ve karşılaştır',
+          text: 'Başka sitelerde gördüğün ilanları kaydet, gereksinimlerini yapay zekâyla çıkar. Onaylı özgeçmişinle uygunluk skorunu, eşleşen ve eksik yetkinliklerini gör.',
+          where: 'Menü: İlanlar',
+        },
+        apply: {
+          title: 'Uygunluğunu gör ve başvur',
+          text: "Şirketlerin CareerPilot'ta yayınladığı bir ilanda AI ile skorla düğmesiyle uygunluğunu gör. Skor sana özeldir, şirketle paylaşılmaz ve aynı özgeçmiş ve gereksinimler için bir kez hesaplanır. Onaylı özgeçmişinle başvurduğunda özgeçmişinin bir kopyası şirkete gider.",
+          where: 'Menü: Açık ilanlar',
+        },
+        prepare: {
+          title: 'Hazırlan ve takip et',
+          text: 'Kariyer asistanına sorular sor, mülakat provası yap ve başvurularının hangi aşamada olduğunu tek yerden izle.',
+          where: 'Menü: Kariyer asistanı, Mülakat provası, Başvurular',
+        },
+      },
+      companies: {
+        label: 'Şirketler',
+        join: {
+          title: 'Davetle şirkete katıl',
+          text: 'Şirket sahibi ya da ekip üyesi olarak davet edildiysen e-postadaki bağlantıyı aç. Daveti, davet edilen adrese ait doğrulanmış hesabınla kabul et.',
+          where: 'Davet e-postası',
+        },
+        switch: {
+          title: 'Şirket alanına geç',
+          text: 'Sol menünün en üstündeki kutudan şirketini seç. Menü şirket menüsüne döner; kişisel alana aynı kutudan dönersin.',
+          where: 'Sol üstteki şirket seçici',
+        },
+        post: {
+          title: 'İlan oluştur ve yayınla',
+          text: "Yeni ilan oluştur ya da kişisel alanda kaydettiğin bir ilanı şirkete taslak olarak aktar. Gereksinimleri gir veya yapay zekâyla çıkar, sonra Yayınla'ya bas.",
+          where: 'Menü: Şirket ilanları',
+        },
+        review: {
+          title: 'Başvuranları değerlendir',
+          text: 'Başvuranlar ilanın aday hattına düşer. Özgeçmiş analizini onayla, AI ile skorla düğmesiyle uygunluk skorlarını gör, adayları aşamalara taşı ve değerlendir. Skorlar saklanır; yalnızca özgeçmiş ya da gereksinimler değişince yeniden hesaplanır.',
+          where: 'Şirket ilanları, ilan sayfası, Aday hattı',
+        },
+        team: {
+          title: 'Ekibini davet et',
+          text: 'İşe alım uzmanı, işe alım yöneticisi ya da görüntüleyici davet et. Davet bağlantısı e-postayla gider.',
+          where: 'Menü: Ekip',
+        },
       },
     },
     privacy: {
@@ -412,6 +475,8 @@ export const tr = {
       RemovedFromPipeline: 'İlandan çıkarıldı',
       EvaluationSaved: 'Değerlendirme kaydedildi',
       Searched: 'Aramada görüntülendi',
+      Applied: 'İlana başvurdu',
+      Scored: 'Aday hattı AI ile skorlandı',
     },
     TalentTextSearchMode: { None: 'Metin araması yok', Semantic: 'anlamsal', Lexical: 'kelime eşleşmesi' },
   },
@@ -644,9 +709,13 @@ export const tr = {
     modelInfo: 'Model: {{model}}, istem sürümü: {{prompt}}',
   },
   jobs: {
+    copyToCompany: {
+      action: 'Şirkete taslak olarak aktar',
+      done: 'İlan şirkete taslak olarak aktarıldı. Gözden geçirip yayınlayabilirsin.',
+    },
     companyHint: {
       title: 'Şirket adına ilan mı yayınlayacaksın?',
-      text: 'Buraya eklediğin ilanlar yalnızca senin takip notların; yayınlanmaz ve başvuru almaz. Şirket ilanları şirket alanında oluşturulur.',
+      text: 'Buraya eklediğin ilanlar yalnızca senin takip notların; yayınlanmaz ve başvuru almaz. Şirket ilanlarını şirket alanında oluştur ya da bir ilanın sayfasından şirkete taslak olarak aktar.',
       switch: '{{company}} şirketine geç',
     },
     openings: {
@@ -665,7 +734,8 @@ export const tr = {
         submit: 'Başvur',
         done: 'Başvurun gönderildi.',
         appliedTitle: 'Bu ilana başvurdun',
-        appliedText: 'Başvurun {{date}} tarihinde gönderildi. Durumunu Başvurular sayfasından izleyebilirsin.',
+        appliedText:
+          'Başvurun {{date}} tarihinde gönderildi. Durumunu Başvurular sayfasından izleyebilirsin.',
         viewApplications: 'Başvurularıma git',
       },
     },
@@ -734,6 +804,14 @@ export const tr = {
     },
   },
   matches: {
+    opening: {
+      cardTitle: 'Bu ilana uygunluğun',
+      cardText:
+        'Yapay zekâ özgeçmişini bu ilanın gereksinimleriyle karşılaştırıp skorlar. Skor sana aittir, şirketle paylaşılmaz; aynı özgeçmiş ve gereksinimler için bir kez hesaplanır.',
+      run: 'AI ile skorla',
+      needsRequirements: 'Bu ilanda karşılaştırılacak gereksinim yok.',
+      reused: 'Bu özgeçmiş ve gereksinimler için skor zaten hesaplanmıştı; yeniden hesaplanmadı.',
+    },
     title: 'Eşleşme raporu',
     subtitle: '{{job}}, {{company}}, {{date}}',
     cardTitle: 'Özgeçmişinle karşılaştır',
@@ -953,6 +1031,8 @@ export const tr = {
       sentEmpty: 'Henüz davet oluşturmadın.',
       expires: '{{date}} tarihine kadar geçerli',
       link: 'Davet bağlantısı',
+      mailed: 'Davet bağlantısı e-postayla gönderildi.',
+      notMailed: 'E-posta gönderilemedi; bağlantıyı kendin ilet.',
       copy: 'Kopyala',
       copied: 'Kopyalandı',
       revoke: 'İptal et',
@@ -1029,6 +1109,14 @@ export const tr = {
       edited: 'düzenlendi',
       deleteTitle: 'Not silinsin mi?',
       deleteText: 'Bu not kalıcı olarak silinir.',
+    },
+    fitScores: {
+      label: 'AI uygunluk skoru',
+      score: 'AI ile skorla',
+      hint: 'Skoru olmayan ya da özgeçmişi veya ilan gereksinimleri değişen adaylar skorlanır; diğerlerinin kayıtlı skoru kullanılır.',
+      done: 'Aday hattı skorlandı.',
+      outdated: 'Güncel değil, yeniden skorla',
+      missing: 'Eksik: {{skills}}',
     },
     pipeline: {
       title: 'İlan süreçleri',
@@ -1171,7 +1259,9 @@ export const tr = {
       ownerEmailHint: 'Bu adresle doğrulanmış bir hesap daveti kabul edip şirketin sahibi olur.',
       created: 'Şirket oluşturuldu.',
       createdText:
-        '{{name}} oluşturuldu. Aşağıdaki bağlantıyı {{email}} adresine ilet; bağlantı yalnızca şimdi gösterilir.',
+        '{{name}} oluşturuldu. Davet e-postası gönderilemedi; aşağıdaki bağlantıyı {{email}} adresine ilet. Bağlantı yalnızca şimdi gösterilir.',
+      createdMailedText:
+        '{{name}} oluşturuldu. Davet bağlantısı {{email}} adresine e-postayla gönderildi. E-posta ulaşmazsa aşağıdaki bağlantıyı ilet; bağlantı yalnızca şimdi gösterilir.',
       since: '{{date}} tarihinden beri',
       summary: '{{date}} tarihinde açıldı. {{members}} aktif üye, {{jobs}} ilan, {{candidates}} aday.',
       members: 'Üyeler',

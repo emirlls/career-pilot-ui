@@ -1,4 +1,4 @@
-import { ClipboardCheck, MoreHorizontal, Plus, Shuffle, Trash2 } from 'lucide-react';
+import { ClipboardCheck, MoreHorizontal, Plus, Shuffle, Sparkles, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -13,11 +13,19 @@ import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/shared/ui/Menu';
+import { ScoreDial } from '@/shared/ui/ScoreDial';
 import { EmptyState, ErrorState, SectionTitle, Skeleton } from '@/shared/ui/States';
 import { Switch } from '@/shared/ui/Switch';
+import { scoresByEntry, sortByFitScore } from '../model/fitScores';
 import { PIPELINE_EXITS, PIPELINE_FLOW, groupByPipelineStage } from '../model/pipeline';
-import { useCandidate, useJobPipeline, useRemoveFromPipeline } from '../queries';
-import type { PipelineEntry } from '../types';
+import {
+  useCandidate,
+  useFitScores,
+  useJobPipeline,
+  useRemoveFromPipeline,
+  useScorePipeline,
+} from '../queries';
+import type { CandidateFitScore, PipelineEntry } from '../types';
 import { AddToPipelineDialog } from './AddToPipelineDialog';
 import { EvaluationDialog } from './EvaluationDialog';
 import { PipelineStageDialog } from './PipelineStageDialog';
@@ -28,12 +36,38 @@ function useCandidateName(candidateId: string) {
   return candidate.data?.fullName ?? null;
 }
 
+/** The stored AI score of the candidate; an outdated one stays visible, marked, until the pipeline is scored again. */
+function FitScoreBadge({ score }: { score: CandidateFitScore }) {
+  const { t } = useTranslation();
+  const missing = score.match.missingSkills;
+  return (
+    <div
+      className="mt-2 flex items-center gap-2 border-t border-border/60 pt-2"
+      title={missing.length > 0 ? t('talent.fitScores.missing', { skills: missing.join(', ') }) : undefined}
+    >
+      <ScoreDial
+        score={score.overallScore}
+        size="sm"
+        label={t('matches.scoreLabel', { score: score.overallScore ?? '–' })}
+      />
+      <div className="min-w-0 text-xs">
+        <p className="font-medium">{t('talent.fitScores.label')}</p>
+        <p className={cn('truncate', score.isCurrent ? 'text-subtle' : 'text-warning')}>
+          {score.isCurrent ? formatRelative(score.scoredAt) : t('talent.fitScores.outdated')}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function EntryCard({
   entry,
+  score,
   onMove,
   onEvaluate,
 }: {
   entry: PipelineEntry;
+  score: CandidateFitScore | undefined;
   onMove: (name: string) => void;
   onEvaluate: (name: string) => void;
 }) {
@@ -90,14 +124,30 @@ function EntryCard({
           </MenuContent>
         </Menu>
       </div>
+      {score && <FitScoreBadge score={score} />}
     </li>
   );
 }
 
-/** A posting's candidates by stage, as a horizontally scrolling board; closed stages are hidden by default. */
-export function JobPipelineBoard({ jobId, jobTitle }: { jobId: string; jobTitle: string }) {
+/**
+ * A posting's candidates by stage, as a horizontally scrolling board; closed stages are hidden by default. Candidates
+ * carry their stored AI fit score, highest first; scoring computes only the missing or outdated ones.
+ */
+export function JobPipelineBoard({
+  jobId,
+  jobTitle,
+  scorable,
+}: {
+  jobId: string;
+  jobTitle: string;
+  /** Whether the posting has requirements to score against. */
+  scorable: boolean;
+}) {
   const { t } = useTranslation();
   const entries = useJobPipeline(jobId);
+  const fitScores = useFitScores(jobId);
+  const scorePipeline = useScorePipeline(jobId);
+  const scores = scoresByEntry(fitScores.data);
   const [showClosed, setShowClosed] = useState(false);
   const [adding, setAdding] = useState(false);
   const [moving, setMoving] = useState<{ entry: PipelineEntry; name: string } | null>(null);
@@ -116,6 +166,19 @@ export function JobPipelineBoard({ jobId, jobTitle }: { jobId: string; jobTitle:
               onCheckedChange={setShowClosed}
               label={t('talent.pipeline.showClosed')}
             />
+            {scorable && !!entries.data?.length && (
+              <Can scope="company" permission={CandidatePermissions.Search}>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  loading={scorePipeline.isPending}
+                  title={t('talent.fitScores.hint')}
+                  onClick={() => scorePipeline.mutate()}
+                >
+                  <Sparkles /> {t('talent.fitScores.score')}
+                </Button>
+              </Can>
+            )}
             <Can scope="company" permission={CandidatePermissions.ManagePipeline}>
               <Button size="sm" onClick={() => setAdding(true)}>
                 <Plus /> {t('talent.pipeline.addCandidate')}
@@ -136,7 +199,7 @@ export function JobPipelineBoard({ jobId, jobTitle }: { jobId: string; jobTitle:
       ) : (
         <div className="scrollbar-thin -mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-3">
           {stages.map((stage) => {
-            const items = groups.get(stage) ?? [];
+            const items = sortByFitScore(groups.get(stage) ?? [], scores);
             return (
               <div
                 key={stage}
@@ -158,6 +221,7 @@ export function JobPipelineBoard({ jobId, jobTitle }: { jobId: string; jobTitle:
                     <EntryCard
                       key={entry.id}
                       entry={entry}
+                      score={scores.get(entry.id)}
                       onMove={(name) => setMoving({ entry, name })}
                       onEvaluate={(name) => setEvaluating({ entry, name })}
                     />

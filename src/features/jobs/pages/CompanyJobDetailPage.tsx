@@ -113,7 +113,7 @@ export default function CompanyJobDetailPage() {
           permission={CandidatePermissions.Default}
           fallback={<p className="text-sm text-muted">{t('pages.forbiddenText')}</p>}
         >
-          <JobPipelineBoard jobId={data.id} jobTitle={data.title} />
+          <JobPipelineBoard jobId={data.id} jobTitle={data.title} scorable={hasRequirements(data)} />
         </Can>
       )}
       {tab === 'suggestions' && (
