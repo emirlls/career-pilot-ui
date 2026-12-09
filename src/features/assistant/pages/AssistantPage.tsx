@@ -1,7 +1,8 @@
 import { ArrowUp, MessagesSquare, RotateCcw } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useCurrentUserName } from '@/features/auth/queries';
+import { useCurrentUser, useCurrentUserName } from '@/features/auth/queries';
+import { useUserPhoto } from '@/shared/lib/photoVersions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
@@ -15,13 +16,17 @@ export default function AssistantPage() {
   const { t } = useTranslation();
   useDocumentTitle(t('nav.assistant'));
   const name = useCurrentUserName();
+  const photo = useUserPhoto(useCurrentUser()?.id);
   const ask = useAskAssistant();
   const [question, setQuestion] = useState('');
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const endRef = useRef<HTMLDivElement>(null);
   const suggestions = [t('assistant.suggestion1'), t('assistant.suggestion2'), t('assistant.suggestion3')];
 
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }), [exchanges.length]);
+  // A block body: browsers now return a promise from scrollIntoView, and React would take it for a cleanup.
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, [exchanges.length]);
 
   const answered = useCallback(
     (id: string) => (answer: string) =>
@@ -99,7 +104,7 @@ export default function AssistantPage() {
                 <p className="max-w-[80%] rounded-2xl rounded-tr-md bg-primary px-4 py-2.5 whitespace-pre-wrap text-primary-foreground">
                   {exchange.question}
                 </p>
-                <Avatar name={name || '?'} size="sm" />
+                <Avatar name={name || '?'} src={photo} size="sm" />
               </div>
               <div className="flex gap-3">
                 <img src="/favicon.svg" alt="" className="size-8 shrink-0" />

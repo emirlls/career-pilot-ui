@@ -27,7 +27,9 @@ export function DetailsCard({ profile }: { profile: IndividualProfile }) {
     defaultValues: toDetailsForm(profile),
   });
   const currentFlags = useWatch({ control, name: 'experiences' });
-  useEffect(() => reset(toDetailsForm(profile)), [profile, reset]);
+  useEffect(() => {
+    reset(toDetailsForm(profile));
+  }, [profile, reset]);
 
   const experiences = useFieldArray({ control, name: 'experiences' });
   const education = useFieldArray({ control, name: 'education' });
