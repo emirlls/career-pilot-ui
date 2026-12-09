@@ -27,10 +27,15 @@ function CreatedCompany({ created, onClose }: { created: PlatformCompanyCreated;
       <div className="flex items-start gap-2.5 rounded-xl border border-success/30 bg-success-soft px-3.5 py-3 text-sm">
         <MailCheck className="mt-0.5 size-4 shrink-0 text-success" />
         <p>
-          {t('platform.companies.createdText', {
-            name: created.company.name,
-            email: created.ownerInvitation.email,
-          })}
+          {t(
+            created.ownerInvitation.emailSent
+              ? 'platform.companies.createdMailedText'
+              : 'platform.companies.createdText',
+            {
+              name: created.company.name,
+              email: created.ownerInvitation.email,
+            },
+          )}
         </p>
       </div>
       {token && <CopyLink link={invitationLink(token)} label={t('company.members.link')} />}

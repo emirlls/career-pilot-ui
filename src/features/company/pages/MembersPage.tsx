@@ -9,6 +9,7 @@ import { paths } from '@/shared/config/paths';
 import { CompanyRole } from '@/shared/domain/enums';
 import { CompanyMembershipPermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
+import { cn } from '@/shared/lib/cn';
 import { formatDate, formatDateTime } from '@/shared/lib/datetime';
 import { enumName } from '@/shared/lib/enums';
 import { Badge } from '@/shared/ui/Badge';
@@ -51,6 +52,11 @@ function InvitationRow({ invitation, onRevoked }: { invitation: CompanyInvitatio
             {t(`enums.CompanyRole.${enumName(CompanyRole, invitation.role)}`)},{' '}
             {t('company.members.expires', { date: formatDateTime(invitation.expiresAt) })}
           </p>
+          {invitation.emailSent != null && (
+            <p className={cn('text-xs', invitation.emailSent ? 'text-success' : 'text-warning')}>
+              {t(invitation.emailSent ? 'company.members.mailed' : 'company.members.notMailed')}
+            </p>
+          )}
         </div>
         {invitation.isRevoked ? (
           <Badge>{t('company.members.revoked')}</Badge>

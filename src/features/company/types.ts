@@ -16,6 +16,8 @@ export interface CompanyInvitation {
   isRevoked: boolean;
   /** The raw token, returned only when the invitation is created. */
   token: string | null;
+  /** Whether the link was mailed to the invited address; known only when the invitation is created. */
+  emailSent?: boolean | null;
 }
 
 export interface CompanyInvitationCreateInput {
