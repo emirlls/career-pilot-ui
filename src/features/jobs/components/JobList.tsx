@@ -24,6 +24,7 @@ export function JobList({
   linkTo,
   showStatus,
   emptyAction,
+  empty,
 }: {
   query: {
     data?: PagedResult<Job>;
@@ -37,6 +38,8 @@ export function JobList({
   linkTo: (job: Job) => string;
   showStatus?: boolean;
   emptyAction?: ReactNode;
+  /** Replaces the default empty-state texts, which invite the user to add a job. */
+  empty?: { title: string; description: string };
 }) {
   const { t } = useTranslation();
 
@@ -46,8 +49,8 @@ export function JobList({
     return (
       <EmptyState
         icon={<Briefcase />}
-        title={t('jobs.emptyTitle')}
-        description={t('jobs.emptyText')}
+        title={empty?.title ?? t('jobs.emptyTitle')}
+        description={empty?.description ?? t('jobs.emptyText')}
         action={emptyAction}
       />
     );

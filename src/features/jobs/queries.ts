@@ -11,6 +11,8 @@ export const jobKeys = {
   list: (scope: JobScope, page: number) => ['jobs', scopeKey(scope), 'list', page] as const,
   options: (scope: JobScope) => ['jobs', scopeKey(scope), 'options'] as const,
   detail: (scope: JobScope, id: string) => ['jobs', scopeKey(scope), 'detail', id] as const,
+  publishedList: (page: number) => ['jobs', 'published', 'list', page] as const,
+  published: (id: string) => ['jobs', 'published', 'detail', id] as const,
 };
 
 export const useJobs = (scope: JobScope, page: number) =>
@@ -31,11 +33,24 @@ export const useJobOptions = (scope: JobScope) =>
 export const useJob = (scope: JobScope, id: string) =>
   useQuery({ queryKey: jobKeys.detail(scope, id), queryFn: () => jobApi.get(scope, id), enabled: !!id });
 
+/** Open postings of every company. */
+export const usePublishedJobs = (page: number) =>
+  useQuery({
+    queryKey: jobKeys.publishedList(page),
+    queryFn: () => jobApi.getPublishedList(pageRequest(page)),
+    placeholderData: keepPreviousData,
+  });
+
+export const usePublishedJob = (id: string) =>
+  useQuery({ queryKey: jobKeys.published(id), queryFn: () => jobApi.getPublished(id), enabled: !!id });
+
 const useJobsChanged = (scope: JobScope) => {
   const queryClient = useQueryClient();
   return () => {
     void queryClient.invalidateQueries({ queryKey: jobKeys.all(scope) });
     if (scope.kind === 'personal') void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+    // Publishing or closing a posting changes the open postings everyone sees.
+    else void queryClient.invalidateQueries({ queryKey: ['jobs', 'published'] });
   };
 };
 

@@ -28,6 +28,8 @@ describe('return urls', () => {
 describe('feature paths', () => {
   it('match the router', () => {
     expect(paths.resume('r1')).toBe('/resumes/r1');
+    expect(paths.openings).toBe('/openings');
+    expect(paths.opening('j1')).toBe('/openings/j1');
     expect(paths.job('j1')).toBe('/jobs/j1');
     expect(paths.interview('i1')).toBe('/interviews/i1');
     expect(paths.companyJob('c1')).toBe('/company/jobs/c1');

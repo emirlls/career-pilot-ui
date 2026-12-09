@@ -28,6 +28,7 @@ export const en: Translation = {
     profile: 'Profile',
     resumes: 'Resumes',
     jobs: 'Jobs',
+    openings: 'Open positions',
     applications: 'Applications',
     interviews: 'Interview practice',
     assistant: 'Career assistant',
@@ -644,6 +645,26 @@ export const en: Translation = {
     modelInfo: 'Model: {{model}}, prompt version: {{prompt}}',
   },
   jobs: {
+    openings: {
+      title: 'Open positions',
+      subtitle: 'Postings companies published on CareerPilot that are still open.',
+      emptyTitle: 'No open positions right now',
+      emptyText: 'New postings will appear here when companies publish them.',
+      apply: {
+        title: 'Apply to this position',
+        resume: 'Resume to send',
+        noResume: 'To apply, upload a resume and approve its analysis first.',
+        goToResumes: 'Go to resumes',
+        consent: 'I agree that a copy of my resume is shared with {{company}}.',
+        consentHint:
+          'The copy stays with the company: it keeps it even if you delete your account or personal data. Only the link to your account is removed.',
+        submit: 'Apply',
+        done: 'Your application was sent.',
+        appliedTitle: 'You applied to this position',
+        appliedText: 'Your application was sent on {{date}}. Follow it on the Applications page.',
+        viewApplications: 'Go to my applications',
+      },
+    },
     title: 'Jobs',
     subtitle:
       'Save the jobs you are interested in, extract their requirements and compare them with your resume.',

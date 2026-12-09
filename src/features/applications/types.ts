@@ -31,3 +31,9 @@ export interface JobApplicationSaveInput {
   appliedAt: string | null;
   followUpAt: string | null;
 }
+
+/** `shareResume` is the user's agreement that a copy of the resume goes to the company and stays there. */
+export interface JobApplyInput {
+  resumeDocumentId: string;
+  shareResume: boolean;
+}
