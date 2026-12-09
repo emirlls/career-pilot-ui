@@ -20,7 +20,9 @@ const fakeFetch = (statuses: number[]) => {
       close: () => controller.close(),
       aborted: () => !!init?.signal?.aborted,
     });
-    init?.signal?.addEventListener('abort', () => controller.error(new DOMException('aborted', 'AbortError')));
+    init?.signal?.addEventListener('abort', () =>
+      controller.error(new DOMException('aborted', 'AbortError')),
+    );
     return Promise.resolve({ status, body } as Response);
   });
   return { fetch, streams };
@@ -120,6 +122,14 @@ describe('startLiveConnection', () => {
     await settle();
     await vi.advanceTimersByTimeAsync(1000);
     expect(live.fetch).toHaveBeenCalledTimes(2);
+    live.stop();
+  });
+
+  it('marks the request as AJAX so an expired token gets a 401, not a redirect to the login page', async () => {
+    const live = start([200]);
+    await settle();
+    const init = live.fetch.mock.calls[0][1] as RequestInit;
+    expect(new Headers(init.headers).get('X-Requested-With')).toBe('XMLHttpRequest');
     live.stop();
   });
 

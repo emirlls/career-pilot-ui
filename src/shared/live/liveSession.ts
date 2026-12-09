@@ -89,7 +89,12 @@ export function startLiveConnection(options: LiveConnectionOptions): () => void 
     try {
       const token = await options.getToken();
       const response = await fetchStream(options.url, {
-        headers: { Authorization: `Bearer ${token ?? ''}`, Accept: 'text/event-stream' },
+        // Marked as AJAX like every API call, so an expired token gets a 401 instead of a redirect to the login page.
+        headers: {
+          Authorization: `Bearer ${token ?? ''}`,
+          Accept: 'text/event-stream',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
         cache: 'no-store',
         signal: connection.signal,
       });
