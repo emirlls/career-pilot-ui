@@ -17,6 +17,7 @@ import { Spinner } from '@/shared/ui/Spinner';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { ApproveParseDialog } from '../components/ApproveParseDialog';
 import { ParsedResumeView } from '../components/ParsedResumeView';
+import { describeAppliedFields } from '../model/appliedFields';
 import { isParseQueued, isParseRunning, latestParse, parseStatusTone } from '../model/parseStatus';
 import { useAnalyseResume, useDownloadResume, useResume, useResumeParse, useResumeParses } from '../queries';
 import { useFailureReason } from '@/shared/localization/useFailureReason';
@@ -65,7 +66,7 @@ function ParsePanel({ parseId }: { parseId: string }) {
               {data.profileAppliedAt
                 ? t('resumes.appliedAt', {
                     date: formatDateTime(data.profileAppliedAt),
-                    fields: data.profileAppliedFields.join(', ') || '–',
+                    fields: describeAppliedFields(data.profileAppliedFields, t),
                   })
                 : t('resumes.approvedText')}
             </p>
