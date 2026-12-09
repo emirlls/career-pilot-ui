@@ -147,8 +147,8 @@ export const en: Translation = {
           where: 'Menu: Jobs',
         },
         apply: {
-          title: 'Apply to open positions',
-          text: 'Apply with your approved resume to postings companies published on CareerPilot. When you apply, a copy of your resume goes to the company.',
+          title: 'See your fit and apply',
+          text: 'On a posting a company published on CareerPilot, press Score with AI to see your fit. The score is yours, is not shared with the company and is computed once for the same resume and requirements. When you apply with your approved resume, a copy of it goes to the company.',
           where: 'Menu: Open positions',
         },
         prepare: {
@@ -806,6 +806,14 @@ export const en: Translation = {
     },
   },
   matches: {
+    opening: {
+      cardTitle: 'Your fit with this job',
+      cardText:
+        'AI compares your resume with the requirements of this job and scores it. The score is yours and is not shared with the company; it is computed once for the same resume and requirements.',
+      run: 'Score with AI',
+      needsRequirements: 'This job has no requirements to compare with.',
+      reused: 'This resume was already scored against these requirements; the score was not computed again.',
+    },
     title: 'Match report',
     subtitle: '{{job}}, {{company}}, {{date}}',
     cardTitle: 'Compare with your resume',

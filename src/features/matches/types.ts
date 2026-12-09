@@ -5,6 +5,9 @@ import type {
   MatchOutcome,
 } from '@/shared/domain/enums';
 
+/** Which job a match compares with: one of the user's saved jobs, or a company's open posting. */
+export type MatchSource = 'personal' | 'opening';
+
 export interface RequirementMatch {
   criterion: MatchCriterion;
   requirement: string;

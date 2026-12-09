@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { JobMatchStatus } from '@/shared/domain/enums';
 import { pollWhile } from '@/shared/lib/polling';
 import { matchApi } from './api';
+import type { MatchSource } from './types';
 
 export const isMatchRunning = (status: JobMatchStatus) =>
   status === JobMatchStatus.Pending || status === JobMatchStatus.Processing;
@@ -30,12 +31,12 @@ export const useJobMatch = (id: string) =>
     refetchInterval: pollWhile((match) => isMatchRunning(match.status), 3000),
   });
 
-export const useCreateMatch = () => {
+export const useCreateMatch = (source: MatchSource) => {
   const queryClient = useQueryClient();
   const { t } = useTranslation();
   return useMutation({
     mutationFn: ({ jobId, resumeDocumentId }: { jobId: string; resumeDocumentId?: string | null }) =>
-      matchApi.create(jobId, resumeDocumentId),
+      matchApi.create(source, jobId, resumeDocumentId),
     onSuccess: (match) => {
       void queryClient.invalidateQueries({ queryKey: matchKeys.forJob(match.jobId) });
       void queryClient.invalidateQueries({ queryKey: ['dashboard'] });

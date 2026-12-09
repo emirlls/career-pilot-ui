@@ -16,7 +16,11 @@ export default function OpeningsPage() {
 
   return (
     <div>
-      <PageHeader icon={<Radar />} title={t('jobs.openings.title')} description={t('jobs.openings.subtitle')} />
+      <PageHeader
+        icon={<Radar />}
+        title={t('jobs.openings.title')}
+        description={t('jobs.openings.subtitle')}
+      />
       <JobList
         query={jobs}
         page={page}

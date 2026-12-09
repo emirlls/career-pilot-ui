@@ -144,8 +144,8 @@ export const tr = {
           where: 'Menü: İlanlar',
         },
         apply: {
-          title: 'Açık ilanlara başvur',
-          text: "Şirketlerin CareerPilot'ta yayınladığı ilanlara onaylı özgeçmişinle başvur. Başvurduğunda özgeçmişinin bir kopyası şirkete gider.",
+          title: 'Uygunluğunu gör ve başvur',
+          text: "Şirketlerin CareerPilot'ta yayınladığı bir ilanda AI ile skorla düğmesiyle uygunluğunu gör. Skor sana özeldir, şirketle paylaşılmaz ve aynı özgeçmiş ve gereksinimler için bir kez hesaplanır. Onaylı özgeçmişinle başvurduğunda özgeçmişinin bir kopyası şirkete gider.",
           where: 'Menü: Açık ilanlar',
         },
         prepare: {
@@ -804,6 +804,14 @@ export const tr = {
     },
   },
   matches: {
+    opening: {
+      cardTitle: 'Bu ilana uygunluğun',
+      cardText:
+        'Yapay zekâ özgeçmişini bu ilanın gereksinimleriyle karşılaştırıp skorlar. Skor sana aittir, şirketle paylaşılmaz; aynı özgeçmiş ve gereksinimler için bir kez hesaplanır.',
+      run: 'AI ile skorla',
+      needsRequirements: 'Bu ilanda karşılaştırılacak gereksinim yok.',
+      reused: 'Bu özgeçmiş ve gereksinimler için skor zaten hesaplanmıştı; yeniden hesaplanmadı.',
+    },
     title: 'Eşleşme raporu',
     subtitle: '{{job}}, {{company}}, {{date}}',
     cardTitle: 'Özgeçmişinle karşılaştır',

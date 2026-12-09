@@ -14,7 +14,9 @@ export const paths = {
   job: (id: string) => `/jobs/${id}`,
   openings: '/openings',
   opening: (id: string) => `/openings/${id}`,
-  match: (id: string) => `/matches/${id}`,
+  /** A match report; one of an opening links back to the opening rather than to a saved job. */
+  match: (id: string, source: 'personal' | 'opening' = 'personal') =>
+    source === 'opening' ? `/matches/${id}?source=opening` : `/matches/${id}`,
   applications: '/applications',
   notes: '/notes',
   assistant: '/assistant',

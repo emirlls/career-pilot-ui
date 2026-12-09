@@ -1,7 +1,7 @@
 import { Trash2, TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router';
-import { useJob } from '@/features/jobs/queries';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
+import { useJob, usePublishedJob } from '@/features/jobs/queries';
 import { paths } from '@/shared/config/paths';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { formatDateTime } from '@/shared/lib/datetime';
@@ -21,7 +21,15 @@ export default function MatchPage() {
   const navigate = useNavigate();
   const confirm = useConfirm();
   const match = useJobMatch(matchId);
-  const job = useJob({ kind: 'personal' }, match.data?.jobId ?? '');
+  // A match of a company's opening links back to the opening; one reached without the hint (from the dashboard, say)
+  // is looked up among the openings once it is not one of the user's saved jobs.
+  const [search] = useSearchParams();
+  const jobId = match.data?.jobId ?? '';
+  const ofOpening = search.get('source') === 'opening';
+  const personalJob = useJob({ kind: 'personal' }, ofOpening ? '' : jobId);
+  const openingJob = usePublishedJob(ofOpening || personalJob.isError ? jobId : '');
+  const fromOpening = ofOpening || personalJob.isError;
+  const job = fromOpening ? openingJob : personalJob;
   const remove = useDeleteMatch();
   useDocumentTitle(t('matches.title'));
 
@@ -29,7 +37,7 @@ export default function MatchPage() {
   if (match.isError) return <ErrorState error={match.error} onRetry={() => match.refetch()} />;
 
   const data = match.data;
-  const backTo = paths.job(data.jobId);
+  const backTo = fromOpening ? paths.opening(data.jobId) : paths.job(data.jobId);
 
   return (
     <div className="space-y-6">
