@@ -1,13 +1,4 @@
-import {
-  BellRing,
-  ExternalLink,
-  KanbanSquare,
-  MoreHorizontal,
-  Pencil,
-  Plus,
-  Shuffle,
-  Trash2,
-} from 'lucide-react';
+import { BellRing, ExternalLink, KanbanSquare, MoreHorizontal, Pencil, Plus, Shuffle } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Can } from '@/features/auth/components/Can';
@@ -19,14 +10,13 @@ import { formatDate, isPast } from '@/shared/lib/datetime';
 import { enumName } from '@/shared/lib/enums';
 import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
-import { useConfirm } from '@/shared/ui/ConfirmDialog';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/shared/ui/Menu';
 import { Switch } from '@/shared/ui/Switch';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { ApplicationFormDialog } from '../components/ApplicationFormDialog';
 import { StageChangeDialog } from '../components/StageChangeDialog';
 import { groupByStage, isClosedStage, stageMarker } from '../model/board';
-import { useApplications, useDeleteApplication } from '../queries';
+import { useApplications } from '../queries';
 import type { JobApplication } from '../types';
 
 function ApplicationCard({
@@ -39,8 +29,6 @@ function ApplicationCard({
   onMove: () => void;
 }) {
   const { t } = useTranslation();
-  const confirm = useConfirm();
-  const remove = useDeleteApplication();
   const overdue =
     !!application.followUpAt && isPast(application.followUpAt) && !isClosedStage(application.stage);
 
@@ -69,21 +57,6 @@ function ApplicationCard({
               </MenuItem>
               <MenuItem icon={<Pencil />} onSelect={onEdit}>
                 {t('common.edit')}
-              </MenuItem>
-              <MenuItem
-                icon={<Trash2 />}
-                tone="danger"
-                onSelect={async () => {
-                  const ok = await confirm({
-                    title: t('applications.deleteTitle'),
-                    description: t('applications.deleteText', { position: application.position }),
-                    confirmLabel: t('common.delete'),
-                    tone: 'danger',
-                  });
-                  if (ok) remove.mutate(application.id);
-                }}
-              >
-                {t('common.delete')}
               </MenuItem>
             </MenuContent>
           </Menu>
