@@ -8,6 +8,7 @@ import { JobPermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { Button } from '@/shared/ui/Button';
 import { PageHeader } from '@/shared/ui/States';
+import { CompanyJobsHint } from '../components/CompanyJobsHint';
 import { JobFormDialog } from '../components/JobFormDialog';
 import { JobList } from '../components/JobList';
 import { useJobs } from '../queries';
@@ -39,6 +40,7 @@ export default function JobsPage() {
         description={t('jobs.subtitle')}
         actions={addButton}
       />
+      <CompanyJobsHint />
       <JobList
         query={jobs}
         page={page}

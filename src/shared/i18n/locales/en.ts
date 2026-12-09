@@ -645,6 +645,11 @@ export const en: Translation = {
     modelInfo: 'Model: {{model}}, prompt version: {{prompt}}',
   },
   jobs: {
+    companyHint: {
+      title: 'Posting a job for your company?',
+      text: 'Jobs you add here are your own notes to track; they are never published and receive no applications. Company jobs are created in the company workspace.',
+      switch: 'Switch to {{company}}',
+    },
     openings: {
       title: 'Open positions',
       subtitle: 'Postings companies published on CareerPilot that are still open.',

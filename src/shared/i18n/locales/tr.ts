@@ -644,6 +644,11 @@ export const tr = {
     modelInfo: 'Model: {{model}}, istem sürümü: {{prompt}}',
   },
   jobs: {
+    companyHint: {
+      title: 'Şirket adına ilan mı yayınlayacaksın?',
+      text: 'Buraya eklediğin ilanlar yalnızca senin takip notların; yayınlanmaz ve başvuru almaz. Şirket ilanları şirket alanında oluşturulur.',
+      switch: '{{company}} şirketine geç',
+    },
     openings: {
       title: 'Açık ilanlar',
       subtitle: 'Şirketlerin CareerPilot üzerinden yayınladığı ve başvurusu süren ilanlar.',
