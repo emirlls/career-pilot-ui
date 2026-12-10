@@ -88,9 +88,20 @@ export const api = {
     (await http.delete<T>(url, toConfig(options))).data,
   upload: async <T>(url: string, form: FormData, options?: RequestOptions) =>
     (await http.post<T>(url, form, { ...toConfig(options), timeout: 120_000 })).data,
-  /** Files (resumes) come back as blobs so they can be saved without exposing the token in a URL. */
-  download: async (url: string, options?: RequestOptions) =>
-    (await http.get<Blob>(url, { ...toConfig(options), responseType: 'blob' })).data,
+  /**
+   * Files (resumes) come back as blobs so they can be saved without exposing the token in a URL. The request asks for
+   * any type: asked for JSON, the API would describe the file in JSON instead of sending it.
+   */
+  download: async (url: string, options?: RequestOptions) => {
+    const config = toConfig(options);
+    return (
+      await http.get<Blob>(url, {
+        ...config,
+        headers: { ...config.headers, Accept: '*/*' },
+        responseType: 'blob',
+      })
+    ).data;
+  },
 };
 
 /** Route prefix of the CareerPilot controllers (CareerPilotRemoteServiceConsts.RoutePrefix). */
