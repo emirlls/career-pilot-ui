@@ -298,6 +298,7 @@ export const en: Translation = {
     notFound: 'The record could not be found.',
     validation: 'Some of the information is invalid. Check the fields.',
     failedWithCode: 'Error code: {{code}}.',
+    giveConsent: 'Give consent',
   },
   notifications: {
     title: 'Notifications',
