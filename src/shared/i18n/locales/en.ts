@@ -539,6 +539,37 @@ export const en: Translation = {
         text: 'My resume and notes may be processed by local models on the CareerPilot server for analysis and suggestions.',
       },
     },
+    privacyNotice: {
+      read: 'Read the privacy notice',
+      title: 'Privacy notice (summary)',
+      intro:
+        'This notice summarizes how your personal data is processed while you use CareerPilot, under the Turkish Personal Data Protection Law No. 6698 (KVKK).',
+      accept: 'I have read it and accept',
+      data: {
+        title: 'What data we process',
+        text: 'Your account details (name, surname, e-mail), your profile (experience, education, skills, languages, preferences), the resumes you upload and their analysis, the jobs you save, your applications, your notes, the questions you ask the career assistant and your interview practice answers.',
+      },
+      purposes: {
+        title: 'Why',
+        text: 'To manage your account; analyse your resume and help you fill in your profile; score your fit with jobs; track your applications; provide the career assistant and interview practice; and keep the service secure.',
+      },
+      ai: {
+        title: 'Processing with AI',
+        text: 'Resume analysis, matching, the assistant and interview practice run on local AI models on the CareerPilot server; your data is not sent to any third-party AI service. You consent to this processing separately and can withdraw that consent at any time.',
+      },
+      sharing: {
+        title: 'Who it is shared with',
+        text: 'When you apply to a job and agree, a copy of your resume is shared only with that company and stays with it. Infrastructure providers we use to run the service, such as for sending e-mail, process only the data they need. Your data is never sold.',
+      },
+      retention: {
+        title: 'How long it is kept',
+        text: 'Your data is kept while your account is open. When you delete your personal data, your profile, resumes, applications, notes and analysis results are deleted for good; resume copies shared with companies stay with them. Notifications are deleted after 30 days.',
+      },
+      rights: {
+        title: 'Your rights',
+        text: 'You have the right to learn whether your data is processed, to request information, to have it corrected or deleted, and to object to its processing. You can correct your details on the Profile page, withdraw your consents on this page and delete your personal data in one step.',
+      },
+    },
     danger: {
       title: 'Close account',
       description: 'These actions cannot be undone.',
