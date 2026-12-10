@@ -287,6 +287,8 @@ export const en: Translation = {
     passwordsMismatch: 'The passwords do not match.',
     url: 'Enter a valid link (https://…).',
     years: 'Enter a whole number between 0 and 80.',
+    closingDatePassed:
+      'A published job cannot close on a day that has passed; choose today or later, or leave it empty.',
     rangeOrder: 'The upper limit cannot be below the lower limit.',
   },
   errors: {
@@ -750,6 +752,7 @@ export const en: Translation = {
     editTitle: 'Edit job',
     personalFormHint: 'Paste the job text; you can extract the requirements with AI afterwards.',
     companyFormHint: 'Saved as a draft; candidates can be matched before you publish.',
+    publishedFormHint: 'The job stays published; your changes show on it right away.',
     saved: 'Job saved.',
     deleted: 'Job deleted.',
     published: 'Job published.',

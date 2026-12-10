@@ -1,6 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { EmploymentType, JobWorkMode } from '@/shared/domain/enums';
-import { applyRequirements, emptyJobForm, fromJobForm } from './jobForm';
+import { applyRequirements, emptyJobForm, fromJobForm, isOpenOn } from './jobForm';
+
+describe('closing date of a published job', () => {
+  const today = new Date(2026, 11, 10, 15, 30);
+
+  it('may be today, a later day or left empty', () => {
+    expect(isOpenOn('2026-12-10', today)).toBe(true);
+    expect(isOpenOn('2027-01-05', today)).toBe(true);
+    expect(isOpenOn('', today)).toBe(true);
+  });
+
+  it('may not be a day that has passed', () => {
+    expect(isOpenOn('2026-12-09', today)).toBe(false);
+  });
+});
 
 describe('job form', () => {
   it('turns blanks into nulls and numbers', () => {

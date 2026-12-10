@@ -1,3 +1,4 @@
+import { format } from 'date-fns';
 import type { JobRequirements } from '@/features/aiTasks/types';
 import { EmploymentType, JobWorkMode } from '@/shared/domain/enums';
 import type { Job, JobSaveInput } from '../types';
@@ -69,6 +70,13 @@ export const fromJobForm = (values: JobFormValues): JobSaveInput => ({
   closingAt: values.closingAt ? new Date(`${values.closingAt}T23:59:59`).toISOString() : null,
   sourceUrl: values.sourceUrl.trim() || null,
 });
+
+/**
+ * Whether a published job may close on the given day (yyyy-MM-dd from the form): the job takes applications until the
+ * end of its closing day, so the day may be today or later, or left empty, but not one that has passed.
+ */
+export const isOpenOn = (closingAt: string, today: Date) =>
+  closingAt === '' || closingAt >= format(today, 'yyyy-MM-dd');
 
 /**
  * Applies an AI requirements draft to the form: lists and empty fields take the draft's values, while fields the

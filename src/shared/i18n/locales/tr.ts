@@ -286,6 +286,8 @@ export const tr = {
     url: 'Geçerli bir bağlantı gir (https://…).',
     years: '0 ile 80 arasında tam sayı gir.',
     rangeOrder: 'Üst sınır alt sınırdan küçük olamaz.',
+    closingDatePassed:
+      'Yayındaki ilanın son başvuru tarihi geçmiş olamaz; bugün ya da ileri bir tarih seç veya boş bırak.',
   },
   errors: {
     generic: 'Bir şeyler ters gitti. Tekrar dene.',
@@ -748,6 +750,7 @@ export const tr = {
     editTitle: 'İlanı düzenle',
     personalFormHint: 'İlan metnini yapıştır; gereksinimleri sonra yapay zekâyla çıkarabilirsin.',
     companyFormHint: 'Taslak olarak kaydedilir; yayınlayana kadar adaylarla eşleştirme yapılabilir.',
+    publishedFormHint: 'İlan yayında kalır; kaydettiğin değişiklikler ilanda hemen görünür.',
     saved: 'İlan kaydedildi.',
     deleted: 'İlan silindi.',
     published: 'İlan yayınlandı.',
