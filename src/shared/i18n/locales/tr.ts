@@ -295,6 +295,7 @@ export const tr = {
     forbidden: 'Bu işlem için yetkin yok.',
     notFound: 'Aradığın kayıt bulunamadı.',
     validation: 'Gönderilen bilgiler geçersiz. Alanları kontrol et.',
+    giveConsent: 'Onay ver',
     failedWithCode: 'Hata kodu: {{code}}.',
   },
   notifications: {

@@ -11,6 +11,7 @@ import {
   NotebookPen,
   Radar,
   Search,
+  Settings,
   UserRound,
   Users,
   UsersRound,
@@ -53,17 +54,21 @@ const visibleOnly = (entries: (NavEntry & { visible: boolean })[]): NavEntry[] =
 
 /**
  * The navigation the signed-in user may see, in display order: the company's pages when a company is selected,
- * otherwise the personal pages (and platform administration for the host admin). The sidebar, the mobile tab bar
- * and the drawer all read this one definition.
+ * otherwise the personal pages (and platform administration for the host admin), then the user's own account in
+ * either case. The sidebar, the mobile tab bar and the drawer all read this one definition.
  */
 export function useNavigation(): NavSection[] {
   const { t } = useTranslation();
   const { has } = usePermissions();
   const company = useCompanyPermissions();
   const { tenantId } = useCurrentCompany();
+  const account: NavSection = {
+    key: 'account',
+    items: [{ to: paths.account, label: t('nav.account'), icon: <Settings /> }],
+  };
 
   if (tenantId) {
-    return [
+    const companySections: NavSection[] = [
       {
         key: 'company',
         title: t('nav.companyGroup'),
@@ -99,6 +104,7 @@ export function useNavigation(): NavSection[] {
         ]),
       },
     ];
+    return [...companySections.filter((section) => section.items.length > 0), account];
   }
 
   const sections: NavSection[] = [
@@ -188,5 +194,5 @@ export function useNavigation(): NavSection[] {
     });
   }
 
-  return sections.filter((section) => section.items.length > 0);
+  return [...sections.filter((section) => section.items.length > 0), account];
 }

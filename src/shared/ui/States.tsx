@@ -1,10 +1,11 @@
-import { AlertTriangle, ArrowLeft, RotateCcw } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, RotateCcw, ShieldCheck } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { getErrorMessage } from '@/shared/api/errors';
+import { consentLink } from '@/shared/domain/consents';
 import { cn } from '@/shared/lib/cn';
-import { Button } from './Button';
+import { Button, ButtonLink } from './Button';
 
 export const EmptyState = ({
   icon,
@@ -50,6 +51,7 @@ export const ErrorState = ({
   className?: string;
 }) => {
   const { t } = useTranslation();
+  const consent = consentLink(error);
   return (
     <div
       role="alert"
@@ -60,10 +62,16 @@ export const ErrorState = ({
     >
       <AlertTriangle className="size-7 text-danger" />
       <p className="max-w-md text-sm text-foreground">{getErrorMessage(error)}</p>
-      {onRetry && (
-        <Button variant="secondary" size="sm" onClick={onRetry}>
-          <RotateCcw /> {t('common.retry')}
-        </Button>
+      {consent ? (
+        <ButtonLink to={consent} size="sm">
+          <ShieldCheck /> {t('errors.giveConsent')}
+        </ButtonLink>
+      ) : (
+        onRetry && (
+          <Button variant="secondary" size="sm" onClick={onRetry}>
+            <RotateCcw /> {t('common.retry')}
+          </Button>
+        )
       )}
     </div>
   );

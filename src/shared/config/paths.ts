@@ -1,3 +1,7 @@
+/** The account page's consents section, and the query parameter naming the consent to highlight in it. */
+export const CONSENTS_SECTION_ID = 'consents';
+export const CONSENT_QUERY_PARAM = 'consent';
+
 export const paths = {
   home: '/',
   welcome: '/welcome',
@@ -7,6 +11,9 @@ export const paths = {
   resetPassword: '/reset-password',
   confirmEmail: '/confirm-email',
   account: '/account',
+  /** The consents section of the account page, highlighting one consent when named. */
+  consents: (consent?: string | null) =>
+    `/account${consent ? `?${CONSENT_QUERY_PARAM}=${consent}` : ''}#${CONSENTS_SECTION_ID}`,
   profile: '/profile',
   resumes: '/resumes',
   resume: (id: string) => `/resumes/${id}`,
