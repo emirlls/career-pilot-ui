@@ -1,5 +1,5 @@
-import { ShieldCheck } from 'lucide-react';
-import { useEffect } from 'react';
+import { BookOpen, ShieldCheck } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 import { CONSENT_QUERY_PARAM, CONSENTS_SECTION_ID } from '@/shared/config/paths';
@@ -8,10 +8,12 @@ import { cn } from '@/shared/lib/cn';
 import { formatDate } from '@/shared/lib/datetime';
 import { enumName } from '@/shared/lib/enums';
 import { Badge } from '@/shared/ui/Badge';
+import { Button } from '@/shared/ui/Button';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { Switch } from '@/shared/ui/Switch';
 import { ErrorState, Skeleton } from '@/shared/ui/States';
 import { useAcceptConsent, useConsents, useWithdrawConsent } from '../queries';
+import { PrivacyNoticeDialog } from './PrivacyNoticeDialog';
 
 /**
  * Scrolls to the card when a refused request linked here (`#consents`) and returns the consent it named, to
@@ -40,6 +42,8 @@ export function ConsentCard() {
   const withdraw = useWithdrawConsent();
   const busy = accept.isPending || withdraw.isPending;
   const linkedConsent = useLinkedConsent(consents.isSuccess);
+  const [readingNotice, setReadingNotice] = useState(false);
+  const privacyNotice = consents.data?.find((c) => c.type === ConsentType.PrivacyNotice);
 
   return (
     <Card id={CONSENTS_SECTION_ID} className="scroll-mt-6">
@@ -77,7 +81,17 @@ export function ConsentCard() {
                   label={t(`account.consents.${name}.title`)}
                   description={t(`account.consents.${name}.text`)}
                 />
-                <div className="flex flex-wrap gap-2 text-xs text-muted">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+                  {consent.type === ConsentType.PrivacyNotice && (
+                    <Button
+                      variant="link"
+                      size="sm"
+                      className="text-xs"
+                      onClick={() => setReadingNotice(true)}
+                    >
+                      <BookOpen /> {t('account.privacyNotice.read')}
+                    </Button>
+                  )}
                   <Badge tone="outline">
                     {t('account.consents.version', { version: consent.currentVersion })}
                   </Badge>
@@ -91,6 +105,20 @@ export function ConsentCard() {
           })
         )}
       </CardContent>
+      <PrivacyNoticeDialog
+        open={readingNotice}
+        onOpenChange={setReadingNotice}
+        accepting={accept.isPending}
+        onAccept={
+          privacyNotice && !privacyNotice.isGranted
+            ? () =>
+                accept.mutate(
+                  { type: privacyNotice.type, version: privacyNotice.currentVersion },
+                  { onSuccess: () => setReadingNotice(false) },
+                )
+            : undefined
+        }
+      />
     </Card>
   );
 }

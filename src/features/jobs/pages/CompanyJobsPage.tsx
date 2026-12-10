@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { Can } from '@/features/auth/components/Can';
+import { useCompanyStore } from '@/features/company/companyStore';
 import { useTenantId } from '@/features/company/queries';
 import { paths } from '@/shared/config/paths';
 import { JobPermissions } from '@/shared/domain/permissions';
@@ -19,6 +20,7 @@ export default function CompanyJobsPage() {
   useDocumentTitle(t('nav.companyJobs'));
   const navigate = useNavigate();
   const tenantId = useTenantId();
+  const selectCompany = useCompanyStore((s) => s.select);
   const scope = useMemo<JobScope>(() => ({ kind: 'company', tenantId }), [tenantId]);
   const [page, setPage] = useState(1);
   const [creating, setCreating] = useState(false);
@@ -52,7 +54,11 @@ export default function CompanyJobsPage() {
         scope={scope}
         open={creating}
         onOpenChange={setCreating}
-        onSaved={(job) => navigate(paths.companyJob(job.id))}
+        onSaved={(job) => {
+          // The job may have been saved to another of the member's companies: open it there.
+          if (job.tenantId) selectCompany(job.tenantId);
+          navigate(paths.companyJob(job.id));
+        }}
       />
     </div>
   );

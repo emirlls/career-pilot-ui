@@ -286,6 +286,8 @@ export const tr = {
     url: 'Geçerli bir bağlantı gir (https://…).',
     years: '0 ile 80 arasında tam sayı gir.',
     rangeOrder: 'Üst sınır alt sınırdan küçük olamaz.',
+    closingDatePassed:
+      'Yayındaki ilanın son başvuru tarihi geçmiş olamaz; bugün ya da ileri bir tarih seç veya boş bırak.',
   },
   errors: {
     generic: 'Bir şeyler ters gitti. Tekrar dene.',
@@ -535,6 +537,37 @@ export const tr = {
         text: 'Özgeçmişim ve notlarım, analiz ve öneriler için CareerPilot sunucusundaki yerel modellerle işlenebilir.',
       },
     },
+    privacyNotice: {
+      read: 'Aydınlatma metnini oku',
+      title: 'Aydınlatma metni (özet)',
+      intro:
+        'Bu metin, CareerPilot kullanırken kişisel verilerinin nasıl işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında özetler.',
+      accept: 'Okudum, onaylıyorum',
+      data: {
+        title: 'Hangi verileri işliyoruz?',
+        text: 'Hesap bilgilerin (ad, soyad, e-posta), profil bilgilerin (deneyim, eğitim, yetkinlikler, diller, tercihler), yüklediğin özgeçmişler ve analiz sonuçları, kaydettiğin ilanlar, başvuruların, notların, kariyer asistanına sorduğun sorular ve mülakat provası yanıtların.',
+      },
+      purposes: {
+        title: 'Hangi amaçla?',
+        text: 'Hesabını yönetmek; özgeçmişini analiz edip profilini doldurmana yardım etmek; ilanlara uygunluğunu hesaplamak; başvurularını takip etmek; kariyer asistanı ve mülakat provasını sunmak; hizmetin güvenliğini sağlamak.',
+      },
+      ai: {
+        title: 'Yapay zekâ ile işleme',
+        text: 'Özgeçmiş analizi, eşleşme, asistan ve mülakat provası CareerPilot sunucusunda çalışan yerel yapay zekâ modelleriyle yapılır; verilerin üçüncü taraf bir yapay zekâ servisine gönderilmez. Bu işleme ayrıca onay verirsin ve onayını istediğin zaman geri çekebilirsin.',
+      },
+      sharing: {
+        title: 'Kimlerle paylaşılır?',
+        text: 'Bir ilana başvururken onay verirsen özgeçmişinin bir kopyası yalnızca o şirketle paylaşılır ve şirkette kalır. E-posta gönderimi gibi hizmeti sunmak için kullandığımız altyapı sağlayıcıları yalnızca gereken veriyi işler. Verilerin satılmaz.',
+      },
+      retention: {
+        title: 'Ne kadar saklanır?',
+        text: 'Verilerin hesabın açık olduğu sürece saklanır. Kişisel verilerini sildiğinde profilin, özgeçmişlerin, başvuruların, notların ve analiz sonuçların kalıcı olarak silinir; şirketlerle paylaşılmış özgeçmiş kopyaları şirkette kalır. Bildirimler 30 gün sonra silinir.',
+      },
+      rights: {
+        title: 'Hakların',
+        text: 'Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini ya da silinmesini isteme ve işlenmesine itiraz etme haklarına sahipsin. Bilgilerini Profil sayfasından düzeltebilir, onaylarını bu sayfadan geri çekebilir ve kişisel verilerini tek adımda silebilirsin.',
+      },
+    },
     danger: {
       title: 'Hesabı kapat',
       description: 'Bu işlemler geri alınamaz; dikkatli ilerle.',
@@ -748,6 +781,7 @@ export const tr = {
     editTitle: 'İlanı düzenle',
     personalFormHint: 'İlan metnini yapıştır; gereksinimleri sonra yapay zekâyla çıkarabilirsin.',
     companyFormHint: 'Taslak olarak kaydedilir; yayınlayana kadar adaylarla eşleştirme yapılabilir.',
+    publishedFormHint: 'İlan yayında kalır; kaydettiğin değişiklikler ilanda hemen görünür.',
     saved: 'İlan kaydedildi.',
     deleted: 'İlan silindi.',
     published: 'İlan yayınlandı.',

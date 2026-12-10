@@ -1,19 +1,26 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
-import { EmploymentType, JobWorkMode } from '@/shared/domain/enums';
+import { companyLabel } from '@/features/company/model/companyLabel';
+import { useCompanyNames, useMyMemberships } from '@/features/company/queries';
+import { EmploymentType, JobStatus, JobWorkMode } from '@/shared/domain/enums';
 import { enumName, enumValues } from '@/shared/lib/enums';
 import { Button } from '@/shared/ui/Button';
 import { Dialog, DialogContent } from '@/shared/ui/Dialog';
 import { Field, Input, Select, Textarea } from '@/shared/ui/Form';
 import { TagInput } from '@/shared/ui/TagInput';
-import { emptyJobForm, fromJobForm, type JobFormValues } from '../model/jobForm';
+import { jobCompanyChoices } from '../model/jobCompany';
+import { emptyJobForm, fromJobForm, isOpenOn, type JobFormValues } from '../model/jobForm';
 import { useSaveJob } from '../queries';
 import type { Job, JobScope } from '../types';
 
-/** Create or edit a job; `initial` pre-fills it (an existing job, or one with an AI requirements draft applied). */
+/**
+ * Create or edit a job; `initial` pre-fills it (an existing job, or one with an AI requirements draft applied).
+ * A personal job names its company freely; a company job is saved to one of the member's companies, chosen from a
+ * list (fixed to the job's own company when editing) and named after it.
+ */
 export function JobFormDialog({
   scope,
   job,
@@ -30,8 +37,22 @@ export function JobFormDialog({
   onSaved?: (job: Job) => void;
 }) {
   const { t } = useTranslation();
-  const save = useSaveJob(scope);
+  const memberships = useMyMemberships();
+  const names = useCompanyNames();
+  const ownTenantId = job?.tenantId ?? (scope.kind === 'company' ? scope.tenantId : null);
+  // Another company the member picked for a new job; cleared when the dialog closes.
+  const [pickedTenantId, setPickedTenantId] = useState<string | null>(null);
+  const tenantId = pickedTenantId ?? ownTenantId;
+  const companies =
+    scope.kind === 'company' ? jobCompanyChoices(memberships.data, names, job?.tenantId ?? undefined) : [];
+  const companyName = companies.find((c) => c.tenantId === tenantId)?.name ?? '';
+  const saveScope = useMemo<JobScope>(
+    () => (scope.kind === 'company' && tenantId ? { kind: 'company', tenantId } : scope),
+    [scope, tenantId],
+  );
+  const save = useSaveJob(saveScope);
 
+  const published = job?.status === JobStatus.Published;
   const schema = useMemo(() => {
     const max = (count: number) => t('validation.maxLength', { count });
     const years = z
@@ -62,14 +83,19 @@ export function JobFormDialog({
           v.maximumExperienceYears.trim() === '' ||
           Number(v.minimumExperienceYears) <= Number(v.maximumExperienceYears),
         { path: ['maximumExperienceYears'], message: t('validation.rangeOrder') },
-      );
-  }, [t]);
+      )
+      .refine((v) => !published || isOpenOn(v.closingAt, new Date()), {
+        path: ['closingAt'],
+        message: t('validation.closingDatePassed'),
+      });
+  }, [t, published]);
 
   const {
     register,
     control,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<JobFormValues>({ resolver: zodResolver(schema), defaultValues: initial ?? emptyJobForm() });
 
@@ -77,18 +103,33 @@ export function JobFormDialog({
     if (open) reset(initial ?? emptyJobForm());
   }, [open, initial, reset]);
 
+  // A company job carries the chosen company's name rather than one typed by hand; runs after the reset above.
+  useEffect(() => {
+    if (open && scope.kind === 'company') setValue('companyName', companyName);
+  }, [open, scope.kind, companyName, setValue]);
+
   const removeLabel = (tag: string) => t('common.removeItem', { item: tag });
+  const changeOpen = (next: boolean) => {
+    if (!next) setPickedTenantId(null);
+    onOpenChange(next);
+  };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={changeOpen}>
       <DialogContent
         size="lg"
         title={job ? t('jobs.editTitle') : t('jobs.createTitle')}
-        description={scope.kind === 'personal' ? t('jobs.personalFormHint') : t('jobs.companyFormHint')}
+        description={
+          scope.kind === 'personal'
+            ? t('jobs.personalFormHint')
+            : published
+              ? t('jobs.publishedFormHint')
+              : t('jobs.companyFormHint')
+        }
         dismissible={!save.isPending}
         footer={
           <>
-            <Button variant="secondary" onClick={() => onOpenChange(false)}>
+            <Button variant="secondary" onClick={() => changeOpen(false)}>
               {t('common.cancel')}
             </Button>
             <Button type="submit" form="job-form" loading={save.isPending}>
@@ -106,7 +147,7 @@ export function JobFormDialog({
               { id: job?.id, input: fromJobForm(values) },
               {
                 onSuccess: (saved) => {
-                  onOpenChange(false);
+                  changeOpen(false);
                   onSaved?.(saved);
                 },
               },
@@ -117,7 +158,21 @@ export function JobFormDialog({
             <Input autoFocus {...register('title')} />
           </Field>
           <Field label={t('jobs.fields.companyName')} error={errors.companyName?.message}>
-            <Input {...register('companyName')} />
+            {scope.kind === 'company' ? (
+              <Select
+                value={tenantId ?? ''}
+                onChange={(event) => setPickedTenantId(event.target.value)}
+                disabled={!!job || companies.length < 2}
+              >
+                {companies.map((company) => (
+                  <option key={company.tenantId} value={company.tenantId}>
+                    {companyLabel(company.tenantId, company.name)}
+                  </option>
+                ))}
+              </Select>
+            ) : (
+              <Input {...register('companyName')} />
+            )}
           </Field>
           <Field
             className="sm:col-span-2"
@@ -196,7 +251,7 @@ export function JobFormDialog({
           <Field label={t('jobs.fields.location')} error={errors.location?.message}>
             <Input {...register('location')} />
           </Field>
-          <Field label={t('jobs.fields.closingAt')}>
+          <Field label={t('jobs.fields.closingAt')} error={errors.closingAt?.message}>
             <Input type="date" {...register('closingAt')} />
           </Field>
           <Field
