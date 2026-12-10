@@ -6,18 +6,6 @@ Live: **https://careerpilot.com.tr**
 
 This repository contains the **React web client**. The API and the local AI service live in a separate repository: [career-pilot](https://github.com/emirlls/career-pilot).
 
-![Overview](docs/screenshots/overview.png)
-
-## Screens
-
-| Landing page | User guide |
-|---|---|
-| ![Landing page](docs/screenshots/landing.png) | ![User guide](docs/screenshots/user-guide.png) |
-| **Match report** | **Interview practice** |
-| ![Match report](docs/screenshots/match-report.png) | ![Interview practice](docs/screenshots/interview-practice.png) |
-
-![Company pipeline with AI scores](docs/screenshots/company-pipeline.png)
-
 ## What the client covers
 
 - **Job seekers:** profile, resume upload and reviewed AI analysis, saved and published jobs, fit reports, the application board, the career assistant, interview practice and notes.
