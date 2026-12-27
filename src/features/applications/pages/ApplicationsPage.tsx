@@ -124,7 +124,6 @@ export default function ApplicationsPage() {
           icon={<KanbanSquare />}
           title={t('applications.emptyTitle')}
           description={t('applications.emptyText')}
-          action={addButton}
         />
       ) : (
         <>
